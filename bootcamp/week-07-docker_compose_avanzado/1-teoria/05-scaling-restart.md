@@ -22,7 +22,7 @@ docker compose ps
 
 ---
 
-## deploy.replicas (Compose con Swarm Mode)
+## deploy.replicas
 
 La forma declarativa de definir réplicas es con `deploy:`:
 
@@ -38,7 +38,7 @@ services:
         max_attempts: 3
 ```
 
-> **Importante**: `deploy:` completo (con `resources`, `placement`, etc.) solo se respeta en Docker Swarm. En Compose standalone, solo `deploy.replicas` y `deploy.restart_policy` son soportados desde Compose v2.
+> **Importante**: Compose v2 standalone respeta `deploy.replicas`, `deploy.restart_policy` y `deploy.resources` (`limits` y `reservations` de CPU y memoria). Claves como `placement`, `update_config`, `rollback_config` o `endpoint_mode` solo tienen efecto en Docker Swarm; Compose las ignora.
 
 ---
 

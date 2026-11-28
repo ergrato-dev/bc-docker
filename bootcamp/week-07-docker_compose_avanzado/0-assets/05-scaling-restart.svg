@@ -72,7 +72,7 @@
   <text x="25" y="286" class="cmd">docker compose up -d --scale worker=3</text>
   <text x="25" y="306" class="note">Definir réplicas en compose.yml (deploy)</text>
   <text x="25" y="322" class="key" xml:space="preserve">    deploy:</text>
-  <text x="25" y="336" class="key" xml:space="preserve">      replicas: <tspan class="val">3</tspan><tspan class="sublabel">  # ideal con Docker Swarm</tspan></text>
+  <text x="25" y="336" class="key" xml:space="preserve">      replicas: <tspan class="val">3</tspan><tspan class="sublabel">  # también en Swarm (semana 09)</tspan></text>
   <text x="25" y="356" class="note">Sin conflicto de puertos: no mapear host ports en worker</text>
   <text x="25" y="370" class="sublabel">ports: ["5000"] en vez de ["5000:5000"]</text>
 
