@@ -85,7 +85,7 @@ bootcamp/week-XX/
 | [07](bootcamp/week-07-docker_compose_avanzado/README.md) | [**Advanced Docker Compose**](bootcamp/week-07-docker_compose_avanzado/README.md) | Profiles, extends, healthchecks, secrets, configs              |
 | [08](bootcamp/week-08-seguridad_produccion/README.md) | [**Security and Production**](bootcamp/week-08-seguridad_produccion/README.md) | Non-root users, vulnerability scanning, basic CI/CD            |
 | [09](bootcamp/week-09-docker_swarm/README.md) | [**Docker Swarm**](bootcamp/week-09-docker_swarm/README.md) | Cluster, managers and workers, services, overlay, routing mesh |
-| 10   | **Swarm in Production**     | Stacks, secrets, rolling updates, placement, cluster operations |
+| [10](bootcamp/week-10-swarm_produccion/README.md) | [**Swarm in Production**](bootcamp/week-10-swarm_produccion/README.md) | Stacks, secrets, rolling updates, placement, cluster operations |
 
 ---
 

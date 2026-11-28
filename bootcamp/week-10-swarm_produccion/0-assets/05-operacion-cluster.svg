@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#1f1405"/>
+    </linearGradient>
+    <style>
+      .title    { font-family:'Courier New',monospace; font-size:18px; font-weight:bold; fill:#f59e0b; }
+      .label    { font-family:'Courier New',monospace; font-size:11px; fill:#fff; font-weight:bold; }
+      .sublabel { font-family:'Courier New',monospace; font-size:9px; fill:#94a3b8; }
+      .cmd      { font-family:'Courier New',monospace; font-size:9px; fill:#4ade80; }
+      .note     { font-family:'Courier New',monospace; font-size:9px; fill:#fbbf24; }
+      .bad      { font-family:'Courier New',monospace; font-size:9px; fill:#f87171; }
+    </style>
+  </defs>
+  <rect width="900" height="340" fill="url(#bg)" rx="12"/>
+  <rect width="900" height="340" fill="none" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.5" rx="12"/>
+  <text x="450" y="28" class="title" text-anchor="middle">Operación: mantenimiento, backup y autolock</text>
+  <rect x="20" y="50" width="280" height="270" rx="8" fill="#071a26" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="160" y="72" class="label" text-anchor="middle">Mantenimiento de nodo</text>
+  <text x="40" y="100" class="cmd" text-anchor="start">1. drain worker1</text>
+  <text x="40" y="126" class="cmd" text-anchor="start">2. esperar: sin tareas</text>
+  <text x="40" y="152" class="cmd" text-anchor="start">3. parches / reinicio</text>
+  <text x="40" y="178" class="cmd" text-anchor="start">4. active worker1</text>
+  <text x="40" y="204" class="cmd" text-anchor="start">5. service update --force</text>
+  <text x="160" y="250" class="sublabel" text-anchor="middle">Workers primero, luego managers,</text>
+  <text x="160" y="266" class="sublabel" text-anchor="middle">de uno en uno (quórum)</text>
+  <rect x="310" y="50" width="280" height="270" rx="8" fill="#052e16" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="450" y="72" class="label" text-anchor="middle">Backup del estado</text>
+  <text x="330" y="100" class="sublabel" text-anchor="start">manager NO líder:</text>
+  <text x="330" y="122" class="cmd" text-anchor="start">systemctl stop docker</text>
+  <text x="330" y="144" class="cmd" text-anchor="start">tar /var/lib/docker/swarm</text>
+  <text x="330" y="166" class="cmd" text-anchor="start">systemctl start docker</text>
+  <text x="450" y="210" class="note" text-anchor="middle">Restaurar:</text>
+  <text x="450" y="228" class="cmd" text-anchor="middle">swarm init --force-new-cluster</text>
+  <text x="450" y="260" class="sublabel" text-anchor="middle">Volúmenes: backup aparte</text>
+  <text x="450" y="276" class="sublabel" text-anchor="middle">(pg_dump, semana 05)</text>
+  <rect x="600" y="50" width="280" height="270" rx="8" fill="#2a1e05" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="740" y="72" class="label" text-anchor="middle">Autolock</text>
+  <text x="740" y="100" class="cmd" text-anchor="middle">swarm update --autolock=true</text>
+  <text x="740" y="126" class="sublabel" text-anchor="middle">manager reiniciado:</text>
+  <text x="740" y="144" class="bad" text-anchor="middle">"Swarm is encrypted and</text>
+  <text x="740" y="158" class="bad" text-anchor="middle">needs to be unlocked"</text>
+  <text x="740" y="184" class="cmd" text-anchor="middle">docker swarm unlock</text>
+  <text x="740" y="214" class="sublabel" text-anchor="middle">disco robado ≠ secrets leídos</text>
+  <text x="740" y="240" class="note" text-anchor="middle">Guarda la clave con el backup</text>
+  <circle cx="740" cy="285" r="16" fill="none" stroke="#fbbf24" stroke-width="1.5"><animate attributeName="r" values="12;20;12" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.2;0.9" dur="3s" repeatCount="indefinite"/></circle>
+  <text x="740" y="290" class="sublabel" text-anchor="middle">🔒</text>
+</svg>

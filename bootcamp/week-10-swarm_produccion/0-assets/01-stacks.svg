@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#1f1405"/>
+    </linearGradient>
+    <style>
+      .title    { font-family:'Courier New',monospace; font-size:18px; font-weight:bold; fill:#f59e0b; }
+      .label    { font-family:'Courier New',monospace; font-size:11px; fill:#fff; font-weight:bold; }
+      .sublabel { font-family:'Courier New',monospace; font-size:9px; fill:#94a3b8; }
+      .cmd      { font-family:'Courier New',monospace; font-size:9px; fill:#4ade80; }
+      .note     { font-family:'Courier New',monospace; font-size:9px; fill:#fbbf24; }
+      .bad      { font-family:'Courier New',monospace; font-size:9px; fill:#f87171; }
+    </style>
+  </defs>
+  <rect width="900" height="340" fill="url(#bg)" rx="12"/>
+  <rect width="900" height="340" fill="none" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.5" rx="12"/>
+  <text x="450" y="28" class="title" text-anchor="middle">stack.yml → docker stack deploy → clúster</text>
+  <rect x="20" y="50" width="250" height="260" rx="8" fill="#1a1205" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="145" y="70" class="label" text-anchor="middle">stack.yml</text>
+  <text x="35" y="95" class="cmd" text-anchor="start">services: proxy, api,</text>
+  <text x="35" y="113" class="cmd" text-anchor="start">  worker, db, cache</text>
+  <text x="35" y="131" class="cmd" text-anchor="start">networks: front, back</text>
+  <text x="35" y="149" class="cmd" text-anchor="start">volumes: db-data</text>
+  <text x="35" y="167" class="cmd" text-anchor="start">configs: nginx_conf_v1</text>
+  <text x="35" y="185" class="cmd" text-anchor="start">secrets: db_password_v1</text>
+  <text x="35" y="203" class="cmd" text-anchor="start">deploy: (se aplica)</text>
+  <text x="145" y="240" class="bad" text-anchor="middle">build · restart · container_name</text>
+  <text x="145" y="256" class="bad" text-anchor="middle">depends_on → ignorados</text>
+  <text x="145" y="282" class="note" text-anchor="middle">.env no se lee: exporta variables</text>
+  <line x1="270" y1="160" x2="330" y2="160" stroke="#f59e0b" stroke-width="2"><animate attributeName="stroke-dasharray" values="0,70;60,0" dur="2s" repeatCount="indefinite"/></line>
+  <polygon points="325,155 333,160 325,165" fill="#f59e0b"/>
+  <rect x="335" y="120" width="150" height="80" rx="8" fill="#140a26" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="410" y="145" class="label" text-anchor="middle">manager</text>
+  <text x="410" y="165" class="cmd" text-anchor="middle">stack deploy</text>
+  <text x="410" y="182" class="sublabel" text-anchor="middle">solo cambia lo nuevo</text>
+  <line x1="485" y1="160" x2="560" y2="70" stroke="#a78bfa" stroke-width="1"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="0s" repeatCount="indefinite"/></line>
+  <rect x="560" y="50" width="310" height="40" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="715" y="75" class="label" text-anchor="middle">shop_proxy ×2</text>
+  <line x1="485" y1="160" x2="560" y2="122" stroke="#a78bfa" stroke-width="1"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="0.3s" repeatCount="indefinite"/></line>
+  <rect x="560" y="102" width="310" height="40" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="715" y="127" class="label" text-anchor="middle">shop_api ×3</text>
+  <line x1="485" y1="160" x2="560" y2="174" stroke="#a78bfa" stroke-width="1"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="0.6s" repeatCount="indefinite"/></line>
+  <rect x="560" y="154" width="310" height="40" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="715" y="179" class="label" text-anchor="middle">shop_worker ×2</text>
+  <line x1="485" y1="160" x2="560" y2="226" stroke="#a78bfa" stroke-width="1"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="0.8999999999999999s" repeatCount="indefinite"/></line>
+  <rect x="560" y="206" width="310" height="40" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="715" y="231" class="label" text-anchor="middle">shop_db ×1</text>
+  <line x1="485" y1="160" x2="560" y2="278" stroke="#a78bfa" stroke-width="1"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="1.2s" repeatCount="indefinite"/></line>
+  <rect x="560" y="258" width="310" height="40" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="715" y="283" class="label" text-anchor="middle">shop_cache ×1</text>
+</svg>

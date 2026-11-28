@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#1f1405"/>
+    </linearGradient>
+    <style>
+      .title    { font-family:'Courier New',monospace; font-size:18px; font-weight:bold; fill:#f59e0b; }
+      .label    { font-family:'Courier New',monospace; font-size:11px; fill:#fff; font-weight:bold; }
+      .sublabel { font-family:'Courier New',monospace; font-size:9px; fill:#94a3b8; }
+      .cmd      { font-family:'Courier New',monospace; font-size:9px; fill:#4ade80; }
+      .note     { font-family:'Courier New',monospace; font-size:9px; fill:#fbbf24; }
+      .bad      { font-family:'Courier New',monospace; font-size:9px; fill:#f87171; }
+    </style>
+  </defs>
+  <rect width="900" height="350" fill="url(#bg)" rx="12"/>
+  <rect width="900" height="350" fill="none" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.5" rx="12"/>
+  <text x="450" y="28" class="title" text-anchor="middle">Rolling update start-first con rollback automático</text>
+  <rect x="20" y="50" width="160" height="150" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="100" y="70" class="label" text-anchor="middle">inicio</text>
+  <rect x="32" y="82" width="64" height="24" rx="4" fill="#475569"/>
+  <text x="64" y="98" class="sublabel" text-anchor="middle" fill="#fff">1.0</text>
+  <rect x="32" y="112" width="64" height="24" rx="4" fill="#475569"/>
+  <text x="64" y="128" class="sublabel" text-anchor="middle" fill="#fff">1.0</text>
+  <rect x="32" y="142" width="64" height="24" rx="4" fill="#475569"/>
+  <text x="64" y="158" class="sublabel" text-anchor="middle" fill="#fff">1.0</text>
+  <polygon points="183,122 192,127 183,132" fill="#f59e0b"/>
+  <rect x="196" y="50" width="160" height="150" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="276" y="70" class="label" text-anchor="middle">lote 1</text>
+  <rect x="208" y="82" width="64" height="24" rx="4" fill="#475569"/>
+  <text x="240" y="98" class="sublabel" text-anchor="middle" fill="#fff">1.0</text>
+  <rect x="208" y="112" width="64" height="24" rx="4" fill="#475569"/>
+  <text x="240" y="128" class="sublabel" text-anchor="middle" fill="#fff">1.0</text>
+  <rect x="208" y="142" width="64" height="24" rx="4" fill="#475569"/>
+  <text x="240" y="158" class="sublabel" text-anchor="middle" fill="#fff">1.0</text>
+  <rect x="282" y="82" width="64" height="24" rx="4" fill="#0369a1" stroke="#4ade80" stroke-width="1.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/></rect>
+  <text x="314" y="98" class="sublabel" text-anchor="middle" fill="#fff">+1.1</text>
+  <text x="314" y="125" class="sublabel" text-anchor="middle">arranca,</text>
+  <text x="314" y="138" class="sublabel" text-anchor="middle">healthy →</text>
+  <text x="314" y="151" class="sublabel" text-anchor="middle">para 1 vieja</text>
+  <polygon points="359,122 368,127 359,132" fill="#f59e0b"/>
+  <rect x="372" y="50" width="160" height="150" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="452" y="70" class="label" text-anchor="middle">lote 2</text>
+  <rect x="384" y="82" width="64" height="24" rx="4" fill="#0369a1"/>
+  <text x="416" y="98" class="sublabel" text-anchor="middle" fill="#fff">1.1</text>
+  <rect x="384" y="112" width="64" height="24" rx="4" fill="#475569"/>
+  <text x="416" y="128" class="sublabel" text-anchor="middle" fill="#fff">1.0</text>
+  <rect x="384" y="142" width="64" height="24" rx="4" fill="#475569"/>
+  <text x="416" y="158" class="sublabel" text-anchor="middle" fill="#fff">1.0</text>
+  <rect x="458" y="82" width="64" height="24" rx="4" fill="#0369a1" stroke="#4ade80" stroke-width="1.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/></rect>
+  <text x="490" y="98" class="sublabel" text-anchor="middle" fill="#fff">+1.1</text>
+  <text x="490" y="125" class="sublabel" text-anchor="middle">arranca,</text>
+  <text x="490" y="138" class="sublabel" text-anchor="middle">healthy →</text>
+  <text x="490" y="151" class="sublabel" text-anchor="middle">para 1 vieja</text>
+  <polygon points="535,122 544,127 535,132" fill="#f59e0b"/>
+  <rect x="548" y="50" width="160" height="150" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="628" y="70" class="label" text-anchor="middle">lote 3</text>
+  <rect x="560" y="82" width="64" height="24" rx="4" fill="#0369a1"/>
+  <text x="592" y="98" class="sublabel" text-anchor="middle" fill="#fff">1.1</text>
+  <rect x="560" y="112" width="64" height="24" rx="4" fill="#0369a1"/>
+  <text x="592" y="128" class="sublabel" text-anchor="middle" fill="#fff">1.1</text>
+  <rect x="560" y="142" width="64" height="24" rx="4" fill="#475569"/>
+  <text x="592" y="158" class="sublabel" text-anchor="middle" fill="#fff">1.0</text>
+  <rect x="634" y="82" width="64" height="24" rx="4" fill="#0369a1" stroke="#4ade80" stroke-width="1.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/></rect>
+  <text x="666" y="98" class="sublabel" text-anchor="middle" fill="#fff">+1.1</text>
+  <text x="666" y="125" class="sublabel" text-anchor="middle">arranca,</text>
+  <text x="666" y="138" class="sublabel" text-anchor="middle">healthy →</text>
+  <text x="666" y="151" class="sublabel" text-anchor="middle">para 1 vieja</text>
+  <polygon points="711,122 720,127 711,132" fill="#f59e0b"/>
+  <rect x="724" y="50" width="160" height="150" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="804" y="70" class="label" text-anchor="middle">fin</text>
+  <rect x="736" y="82" width="64" height="24" rx="4" fill="#0369a1"/>
+  <text x="768" y="98" class="sublabel" text-anchor="middle" fill="#fff">1.1</text>
+  <rect x="736" y="112" width="64" height="24" rx="4" fill="#0369a1"/>
+  <text x="768" y="128" class="sublabel" text-anchor="middle" fill="#fff">1.1</text>
+  <rect x="736" y="142" width="64" height="24" rx="4" fill="#0369a1"/>
+  <text x="768" y="158" class="sublabel" text-anchor="middle" fill="#fff">1.1</text>
+  <text x="450" y="222" class="cmd" text-anchor="middle">parallelism: 1 · delay: 5s · order: start-first · monitor: 20s</text>
+  <text x="450" y="238" class="note" text-anchor="middle">Capacidad completa en todo momento: 0 errores para el cliente</text>
+  <rect x="20" y="255" width="860" height="80" rx="8" fill="#1a0505" stroke="#f87171" stroke-width="1.5"/>
+  <text x="450" y="276" class="label" text-anchor="middle">Versión rota (healthcheck falla) → failure_action: rollback</text>
+  <text x="450" y="296" class="bad" text-anchor="middle">1.2 unhealthy → Swarm detiene la actualización → vuelve a 1.1 (rollback_config)</text>
+  <text x="450" y="316" class="cmd" text-anchor="middle">docker service inspect shop_api → rollback_completed | rollback completed</text>
+</svg>
