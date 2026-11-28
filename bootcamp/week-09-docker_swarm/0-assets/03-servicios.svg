@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#04202e"/>
+    </linearGradient>
+    <style>
+      .title    { font-family:'Courier New',monospace; font-size:18px; font-weight:bold; fill:#38bdf8; }
+      .label    { font-family:'Courier New',monospace; font-size:11px; fill:#fff; font-weight:bold; }
+      .sublabel { font-family:'Courier New',monospace; font-size:9px; fill:#94a3b8; }
+      .cmd      { font-family:'Courier New',monospace; font-size:9px; fill:#4ade80; }
+      .note     { font-family:'Courier New',monospace; font-size:9px; fill:#fbbf24; }
+      .bad      { font-family:'Courier New',monospace; font-size:9px; fill:#f87171; }
+    </style>
+  </defs>
+  <rect width="900" height="360" fill="url(#bg)" rx="12"/>
+  <rect width="900" height="360" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.5" rx="12"/>
+  <text x="450" y="28" class="title" text-anchor="middle">Servicio → Tareas → Contenedores</text>
+  <rect x="20" y="55" width="230" height="250" rx="8" fill="#071a26" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="135" y="75" class="label" text-anchor="middle">Servicio: web</text>
+  <text x="135" y="90" class="sublabel" text-anchor="middle">estado deseado</text>
+  <text x="40" y="115" class="cmd" text-anchor="start">image: hello:1.0</text>
+  <text x="40" y="133" class="cmd" text-anchor="start">replicas: 3</text>
+  <text x="40" y="151" class="cmd" text-anchor="start">network: app-net</text>
+  <text x="40" y="169" class="cmd" text-anchor="start">publish: 8080:8080</text>
+  <text x="135" y="210" class="note" text-anchor="middle">docker service create</text>
+  <text x="135" y="226" class="note" text-anchor="middle">docker service scale web=3</text>
+  <rect x="35" y="245" width="200" height="45" rx="8" fill="#052e16" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="135" y="264" class="label" text-anchor="middle">Reconciliación</text>
+  <text x="135" y="280" class="sublabel" text-anchor="middle">real ≠ deseado → crea tarea</text>
+  <rect x="290" y="55" width="200" height="250" rx="8" fill="#140a26" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="390" y="75" class="label" text-anchor="middle">Scheduler</text>
+  <text x="390" y="90" class="sublabel" text-anchor="middle">(en el manager líder)</text>
+  <text x="390" y="125" class="sublabel" text-anchor="middle">¿nodo disponible?</text>
+  <text x="390" y="147" class="sublabel" text-anchor="middle">¿cumple constraints?</text>
+  <text x="390" y="169" class="sublabel" text-anchor="middle">¿hay CPU/RAM reservable?</text>
+  <text x="390" y="191" class="sublabel" text-anchor="middle">reparte (spread)</text>
+  <line x1="250" y1="170" x2="290" y2="170" stroke="#38bdf8" stroke-width="2"/><polygon points="285,165 292,170 285,175" fill="#38bdf8"/>
+  <line x1="490" y1="170" x2="530" y2="95" stroke="#a78bfa" stroke-width="1.5"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="0s" repeatCount="indefinite"/></line>
+  <rect x="530" y="70" width="340" height="55" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="600" y="92" class="label" text-anchor="middle">web.1</text>
+  <text x="600" y="110" class="sublabel" text-anchor="middle">tarea</text>
+  <rect x="690" y="82" width="80" height="30" rx="4" fill="#0369a1"/>
+  <text x="730" y="101" class="sublabel" text-anchor="middle" fill="#fff">contenedor</text>
+  <text x="820" y="101" class="cmd" text-anchor="middle">manager1</text>
+  <line x1="490" y1="170" x2="530" y2="185" stroke="#a78bfa" stroke-width="1.5"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="0.4s" repeatCount="indefinite"/></line>
+  <rect x="530" y="160" width="340" height="55" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="600" y="182" class="label" text-anchor="middle">web.2</text>
+  <text x="600" y="200" class="sublabel" text-anchor="middle">tarea</text>
+  <rect x="690" y="172" width="80" height="30" rx="4" fill="#0369a1"/>
+  <text x="730" y="191" class="sublabel" text-anchor="middle" fill="#fff">contenedor</text>
+  <text x="820" y="191" class="cmd" text-anchor="middle">worker1</text>
+  <line x1="490" y1="170" x2="530" y2="275" stroke="#a78bfa" stroke-width="1.5"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="0.8s" repeatCount="indefinite"/></line>
+  <rect x="530" y="250" width="340" height="55" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="600" y="272" class="label" text-anchor="middle">web.3</text>
+  <text x="600" y="290" class="sublabel" text-anchor="middle">tarea</text>
+  <rect x="690" y="262" width="80" height="30" rx="4" fill="#0369a1"/>
+  <text x="730" y="281" class="sublabel" text-anchor="middle" fill="#fff">contenedor</text>
+  <text x="820" y="281" class="cmd" text-anchor="middle">worker2</text>
+  <text x="450" y="335" class="sublabel" text-anchor="middle">Una tarea no se mueve: si su contenedor falla, se crea una tarea NUEVA (posiblemente en otro nodo)</text>
+</svg>

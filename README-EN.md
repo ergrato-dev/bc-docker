@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License MIT"></a>
-  <a href="#"><img src="https://img.shields.io/badge/weeks-8-yellow.svg" alt="8 Weeks"></a>
-  <a href="#"><img src="https://img.shields.io/badge/hours-48-orange.svg" alt="48 Hours"></a>
+  <a href="#"><img src="https://img.shields.io/badge/weeks-10-yellow.svg" alt="10 Weeks"></a>
+  <a href="#"><img src="https://img.shields.io/badge/hours-60-orange.svg" alt="60 Hours"></a>
   <a href="#"><img src="https://img.shields.io/badge/Docker-27+-2496ED?logo=docker&logoColor=white" alt="Docker 27+"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square" alt="PRs Welcome"></a>
 </p>
@@ -18,7 +18,7 @@
 
 ## 📋 Description
 
-**Docker Zero to Hero Bootcamp** is an intensive **8-week** training program designed to take you from container basics to deploying production-ready applications with Docker.
+**Docker Zero to Hero Bootcamp** is an intensive **10-week** training program designed to take you from container basics to deploying production-ready applications with Docker, including a Docker Swarm cluster.
 
 This bootcamp is part of the **Zero to Hero** series and serves as ideal preparation for the next level: **Kubernetes**.
 
@@ -47,8 +47,9 @@ Upon completing the bootcamp, students will be able to:
 |  **Persistence**  |   5   |  6h   | Volumes, bind mounts, backups                    |
 | **Orchestration** |  6-7  |  12h  | Basic and advanced Docker Compose                |
 |  **Production**   |   8   |  6h   | Security, best practices, CI/CD                  |
+|    **Cluster**    | 9-10  |  12h  | Docker Swarm: nodes, services, stacks, operations |
 
-**Total: 8 weeks** | **48 hours** of intensive training
+**Total: 10 weeks** | **60 hours** of intensive training
 
 ---
 
@@ -75,14 +76,16 @@ bootcamp/week-XX/
 
 | Week | Topic                       | Description                                                    |
 | ---- | --------------------------- | -------------------------------------------------------------- |
-| 01   | **Docker Fundamentals**     | Basic concepts, architecture, installation, essential commands |
-| 02   | **Docker Images**           | Dockerfile, layers, building, optimization, multi-stage builds |
-| 03   | **Container Management**    | Lifecycle, logs, exec, environment variables, resources        |
-| 04   | **Docker Networks**         | Bridge, host, overlay, internal DNS, port mapping              |
-| 05   | **Volumes and Persistence** | Named volumes, bind mounts, tmpfs, backup and restore          |
-| 06   | **Basic Docker Compose**    | Multiple services, dependencies, override files                |
-| 07   | **Advanced Docker Compose** | Profiles, extends, healthchecks, secrets, configs              |
-| 08   | **Security and Production** | Non-root users, vulnerability scanning, basic CI/CD            |
+| [01](bootcamp/week-01-fundamentos_docker/README.md) | [**Docker Fundamentals**](bootcamp/week-01-fundamentos_docker/README.md) | Basic concepts, architecture, installation, essential commands |
+| [02](bootcamp/week-02-imagenes_docker/README.md) | [**Docker Images**](bootcamp/week-02-imagenes_docker/README.md) | Dockerfile, layers, building, optimization, multi-stage builds |
+| [03](bootcamp/week-03-gestion_contenedores/README.md) | [**Container Management**](bootcamp/week-03-gestion_contenedores/README.md) | Lifecycle, logs, exec, environment variables, resources        |
+| [04](bootcamp/week-04-redes_docker/README.md) | [**Docker Networks**](bootcamp/week-04-redes_docker/README.md) | Bridge, host, overlay, internal DNS, port mapping              |
+| [05](bootcamp/week-05-volumenes_persistencia/README.md) | [**Volumes and Persistence**](bootcamp/week-05-volumenes_persistencia/README.md) | Named volumes, bind mounts, tmpfs, backup and restore          |
+| [06](bootcamp/week-06-docker_compose_basico/README.md) | [**Basic Docker Compose**](bootcamp/week-06-docker_compose_basico/README.md) | Multiple services, dependencies, override files                |
+| [07](bootcamp/week-07-docker_compose_avanzado/README.md) | [**Advanced Docker Compose**](bootcamp/week-07-docker_compose_avanzado/README.md) | Profiles, extends, healthchecks, secrets, configs              |
+| [08](bootcamp/week-08-seguridad_produccion/README.md) | [**Security and Production**](bootcamp/week-08-seguridad_produccion/README.md) | Non-root users, vulnerability scanning, basic CI/CD            |
+| [09](bootcamp/week-09-docker_swarm/README.md) | [**Docker Swarm**](bootcamp/week-09-docker_swarm/README.md) | Cluster, managers and workers, services, overlay, routing mesh |
+| 10   | **Swarm in Production**     | Stacks, secrets, rolling updates, placement, cluster operations |
 
 ---
 

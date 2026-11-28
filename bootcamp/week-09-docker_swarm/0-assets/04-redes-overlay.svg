@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#04202e"/>
+    </linearGradient>
+    <style>
+      .title    { font-family:'Courier New',monospace; font-size:18px; font-weight:bold; fill:#38bdf8; }
+      .label    { font-family:'Courier New',monospace; font-size:11px; fill:#fff; font-weight:bold; }
+      .sublabel { font-family:'Courier New',monospace; font-size:9px; fill:#94a3b8; }
+      .cmd      { font-family:'Courier New',monospace; font-size:9px; fill:#4ade80; }
+      .note     { font-family:'Courier New',monospace; font-size:9px; fill:#fbbf24; }
+      .bad      { font-family:'Courier New',monospace; font-size:9px; fill:#f87171; }
+    </style>
+  </defs>
+  <rect width="900" height="380" fill="url(#bg)" rx="12"/>
+  <rect width="900" height="380" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.5" rx="12"/>
+  <text x="450" y="28" class="title" text-anchor="middle">Routing mesh y red overlay</text>
+  <rect x="360" y="45" width="180" height="40" rx="8" fill="#2a1e05" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="450" y="70" class="label" text-anchor="middle">Cliente → :8080</text>
+  <rect x="40" y="120" width="220" height="125" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="150" y="140" class="label" text-anchor="middle">manager1</text>
+  <text x="150" y="156" class="cmd" text-anchor="middle">:8080 abierto (ingress)</text>
+  <rect x="340" y="120" width="220" height="125" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="450" y="140" class="label" text-anchor="middle">worker1</text>
+  <text x="450" y="156" class="cmd" text-anchor="middle">:8080 abierto (ingress)</text>
+  <rect x="640" y="120" width="220" height="125" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="750" y="140" class="label" text-anchor="middle">worker2</text>
+  <text x="750" y="156" class="cmd" text-anchor="middle">:8080 abierto (ingress)</text>
+  <line x1="450" y1="85" x2="450" y2="120" stroke="#fbbf24" stroke-width="2"><animate attributeName="stroke-dasharray" values="0,40;35,0" dur="1.5s" repeatCount="indefinite"/></line>
+  <rect x="70" y="175" width="160" height="34" rx="4" fill="#0369a1"/>
+  <text x="150" y="196" class="sublabel" text-anchor="middle" fill="#fff">web.1  10.0.1.6</text>
+  <rect x="670" y="175" width="160" height="34" rx="4" fill="#0369a1"/>
+  <text x="750" y="196" class="sublabel" text-anchor="middle" fill="#fff">web.2  10.0.1.7</text>
+  <text x="450" y="196" class="bad" text-anchor="middle">sin réplicas de web</text>
+  <text x="450" y="212" class="sublabel" text-anchor="middle">y aun así responde</text>
+  <path d="M450,225 Q300,250 150,212" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,4"><animate attributeName="stroke-dashoffset" values="18;0" dur="1s" repeatCount="indefinite"/></path>
+  <path d="M450,225 Q600,250 750,212" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,4"><animate attributeName="stroke-dashoffset" values="18;0" dur="1s" repeatCount="indefinite"/></path>
+  <rect x="40" y="255" width="820" height="26" rx="4" fill="#0c4a6e" fill-opacity="0.6" stroke="#38bdf8" stroke-dasharray="4,3"/>
+  <text x="450" y="272" class="label" text-anchor="middle">overlay "app-net" (VXLAN, UDP 4789) — atraviesa todos los nodos</text>
+  <rect x="40" y="300" width="400" height="60" rx="8" fill="#071a26" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="240" y="320" class="label" text-anchor="middle">DNS dentro de la overlay</text>
+  <text x="240" y="337" class="cmd" text-anchor="middle">web       → 10.0.1.2 (VIP, balanceada)</text>
+  <text x="240" y="352" class="cmd" text-anchor="middle">tasks.web → 10.0.1.6, 10.0.1.7</text>
+  <rect x="460" y="300" width="400" height="60" rx="8" fill="#111827" stroke="#64748b" stroke-width="1.5"/>
+  <text x="660" y="320" class="label" text-anchor="middle">Publicación</text>
+  <text x="660" y="337" class="sublabel" text-anchor="middle">ingress: todos los nodos, se pierde IP cliente</text>
+  <text x="660" y="352" class="sublabel" text-anchor="middle">mode=host: solo nodos con réplica, IP real</text>
+</svg>

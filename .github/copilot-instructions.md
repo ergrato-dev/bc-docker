@@ -9,8 +9,8 @@ Este archivo configura el comportamiento de GitHub Copilot al trabajar en el **B
 | Atributo               | Valor                        |
 | ---------------------- | ---------------------------- |
 | **Nombre**             | Bootcamp Docker Zero to Hero |
-| **Duración**           | 8 semanas                    |
-| **Horas totales**      | 48 horas (6 horas/semana)    |
+| **Duración**           | 10 semanas                   |
+| **Horas totales**      | 60 horas (6 horas/semana)    |
 | **Nivel**              | Principiante a Intermedio    |
 | **Idioma principal**   | Español                      |
 | **Siguiente bootcamp** | Kubernetes                   |
@@ -29,6 +29,8 @@ Este archivo configura el comportamiento de GitHub Copilot al trabajar en el **B
 | 6      | Docker Compose Básico    | Multi-contenedor, servicios, dependencias           |
 | 7      | Docker Compose Avanzado  | Profiles, extends, healthchecks, secrets            |
 | 8      | Seguridad y Producción   | Buenas prácticas, usuarios no-root, CI/CD básico    |
+| 9      | Docker Swarm             | Clúster, nodos, servicios, overlay, routing mesh    |
+| 10     | Swarm en Producción      | Stacks, secrets, rolling updates, placement, operación |
 
 ---
 
@@ -426,6 +428,20 @@ docker compose up -d --build
 - Escaneo de vulnerabilidades
 - Buenas prácticas de seguridad
 - Introducción a CI/CD
+
+### Semana 9: Docker Swarm
+
+- Managers, workers y quórum Raft
+- Servicios replicated y global
+- Redes overlay y routing mesh
+- Imágenes en registro (build → push → deploy)
+
+### Semana 10: Swarm en Producción
+
+- Stacks (`docker stack deploy`)
+- Secrets y configs del clúster
+- Rolling updates y rollback
+- Placement, recursos y operación (drain, backup, autolock)
 
 ---
 

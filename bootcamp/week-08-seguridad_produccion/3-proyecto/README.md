@@ -1,4 +1,4 @@
-# 🏆 Proyecto Final — Aplicación Production-Ready
+# 🏆 Proyecto Semana 08 — Aplicación Production-Ready
 
 ## 📋 Información del Proyecto
 
@@ -7,13 +7,13 @@
 | **Nombre**   | SecureShop — E-Commerce Docker Production-Ready |
 | **Duración** | 1.5 horas                                       |
 | **Nivel**    | Avanzado                                        |
-| **Semana**   | 08 — Proyecto Final del Bootcamp                |
+| **Semana**   | 08 — Seguridad y Producción                     |
 
 ---
 
 ## 🎯 Descripción
 
-SecureShop es la culminación de todo lo aprendido en el bootcamp. Construirás un stack e-commerce completo que aplique **todas** las buenas prácticas de seguridad y producción:
+SecureShop reúne todo lo aprendido hasta la semana 08. Construirás un stack e-commerce completo que aplique **todas** las buenas prácticas de seguridad y producción:
 
 | Servicio | Imagen            | Seguridad                         |
 | -------- | ----------------- | --------------------------------- |
@@ -205,16 +205,7 @@ networks:
 
 ---
 
-## 📊 Evaluación Final del Bootcamp
-
-| Semana               | Competencia                     | Peso    |
-| -------------------- | ------------------------------- | ------- |
-| 1-3: Fundamentos     | Contenedores, imágenes, gestión | 15%     |
-| 4-5: Infraestructura | Redes y volúmenes               | 15%     |
-| 6-7: Compose         | Multi-servicio, avanzado        | 30%     |
-| **8: Seguridad**     | **Production-ready, CI/CD**     | **40%** |
-
-### Rúbrica Proyecto Final
+## 📊 Rúbrica del Proyecto
 
 | Criterio                        | Puntos  |
 | ------------------------------- | ------- |
@@ -237,7 +228,7 @@ Al completar este proyecto habrás dominado:
 - ✅ Orquestación con Docker Compose
 - ✅ Seguridad, secrets y CI/CD
 
-**Siguiente paso**: [Bootcamp Kubernetes →](https://github.com/ergrato-dev/bc-kubernetes)
+**Siguiente paso**: en la [Semana 09 →](../../week-09-docker_swarm/README.md) montarás un clúster Docker Swarm, y en la semana 10 desplegarás este mismo SecureShop en él. Guarda tu proyecto.
 
 ---
 

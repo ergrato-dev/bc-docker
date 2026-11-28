@@ -45,10 +45,8 @@ week-08-seguridad_produccion/
 │   ├── 01-usuarios-no-root/
 │   ├── 02-escaneo-imagenes/
 │   └── 03-pipeline-cicd/
-├── 3-proyecto/                  # Proyecto final
-│   ├── README.md
-│   ├── starter/
-│   └── solution/
+├── 3-proyecto/                  # Proyecto semanal
+│   └── README.md
 ├── 4-recursos/                  # Material adicional
 │   ├── ebooks-free/
 │   ├── videografia/
@@ -79,7 +77,7 @@ week-08-seguridad_produccion/
 | 2   | Escaneo de Imágenes | 45 min   | [02-escaneo-imagenes/](2-ejercicios/02-escaneo-imagenes/) |
 | 3   | Pipeline CI/CD      | 55 min   | [03-pipeline-cicd/](2-ejercicios/03-pipeline-cicd/)       |
 
-### 🚀 Proyecto Final
+### 🚀 Proyecto Semanal
 
 **Aplicación Production-Ready**
 
@@ -103,7 +101,7 @@ Crear una aplicación completa lista para producción: imagen optimizada, usuari
 ## 📌 Entregables
 
 - [ ] Ejercicios 01, 02 y 03 completados
-- [ ] Proyecto final production-ready
+- [ ] Proyecto production-ready
 - [ ] Dockerfile con usuario no-root
 - [ ] Reporte de escaneo de vulnerabilidades
 - [ ] Pipeline CI/CD funcional
@@ -135,15 +133,9 @@ Crear una aplicación completa lista para producción: imagen optimizada, usuari
 
 ---
 
-## 🎓 Certificación del Bootcamp
+## ➡️ Próximos Pasos
 
-Al completar esta semana y el proyecto final, habrás terminado el **Bootcamp Docker Zero to Hero**.
-
-### Próximos Pasos
-
-- 🚀 **Bootcamp Kubernetes**: Continúa tu aprendizaje
-- 📜 **Certificaciones**: Docker Certified Associate (DCA)
-- 💼 **Portfolio**: Usa los proyectos como evidencia
+En las semanas 09 y 10 llevarás estas imágenes seguras a un **clúster Docker Swarm**: varios servidores, alta disponibilidad y despliegues sin corte de servicio.
 
 ---
 
@@ -151,7 +143,7 @@ Al completar esta semana y el proyecto final, habrás terminado el **Bootcamp Do
 
 | ⬅️ Anterior                       | 🏠 Inicio                   | Siguiente ➡️    |
 | --------------------------------- | --------------------------- | --------------- |
-| [Semana 07](../week-07-docker_compose_avanzado/README.md) | [Bootcamp](../../README.md) | 🎓 ¡Completado! |
+| [Semana 07](../week-07-docker_compose_avanzado/README.md) | [Bootcamp](../../README.md) | [Semana 09](../week-09-docker_swarm/README.md) |
 
 ---
 

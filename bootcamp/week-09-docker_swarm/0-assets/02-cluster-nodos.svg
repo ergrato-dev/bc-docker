@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#04202e"/>
+    </linearGradient>
+    <style>
+      .title    { font-family:'Courier New',monospace; font-size:18px; font-weight:bold; fill:#38bdf8; }
+      .label    { font-family:'Courier New',monospace; font-size:11px; fill:#fff; font-weight:bold; }
+      .sublabel { font-family:'Courier New',monospace; font-size:9px; fill:#94a3b8; }
+      .cmd      { font-family:'Courier New',monospace; font-size:9px; fill:#4ade80; }
+      .note     { font-family:'Courier New',monospace; font-size:9px; fill:#fbbf24; }
+      .bad      { font-family:'Courier New',monospace; font-size:9px; fill:#f87171; }
+    </style>
+  </defs>
+  <rect width="900" height="380" fill="url(#bg)" rx="12"/>
+  <rect width="900" height="380" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.5" rx="12"/>
+  <text x="450" y="28" class="title" text-anchor="middle">Managers (Raft) y Workers</text>
+  <rect x="20" y="48" width="860" height="150" rx="8" fill="#071a26" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="450" y="66" class="label" text-anchor="middle">Plano de control: 3 managers replican el estado con Raft</text>
+  <rect x="70" y="80" width="200" height="70" rx="8" fill="#0b1220" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="170" y="102" class="label" text-anchor="middle">manager1</text>
+  <text x="170" y="118" class="note" text-anchor="middle">Leader</text>
+  <text x="170" y="136" class="sublabel" text-anchor="middle">estado del clúster (Raft log)</text>
+  <rect x="350" y="80" width="200" height="70" rx="8" fill="#0b1220" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="450" y="102" class="label" text-anchor="middle">manager2</text>
+  <text x="450" y="118" class="sublabel" text-anchor="middle">Reachable</text>
+  <text x="450" y="136" class="sublabel" text-anchor="middle">estado del clúster (Raft log)</text>
+  <rect x="630" y="80" width="200" height="70" rx="8" fill="#0b1220" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="730" y="102" class="label" text-anchor="middle">manager3</text>
+  <text x="730" y="118" class="sublabel" text-anchor="middle">Reachable</text>
+  <text x="730" y="136" class="sublabel" text-anchor="middle">estado del clúster (Raft log)</text>
+  <line x1="270" y1="115" x2="350" y2="115" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3"><animate attributeName="stroke-dashoffset" values="14;0" dur="1s" repeatCount="indefinite"/></line>
+  <line x1="550" y1="115" x2="630" y2="115" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3"><animate attributeName="stroke-dashoffset" values="14;0" dur="1s" repeatCount="indefinite"/></line>
+  <text x="450" y="176" class="note" text-anchor="middle">3 managers: mayoría = 2 · tolera 1 caída     5 managers: mayoría = 3 · tolera 2</text>
+  <text x="450" y="190" class="bad" text-anchor="middle">2 managers: mayoría = 2 · tolera 0 caídas (peor que 1)</text>
+  <rect x="70" y="225" width="200" height="80" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="170" y="246" class="label" text-anchor="middle">worker1</text>
+  <text x="170" y="262" class="cmd" text-anchor="middle">Active</text>
+  <text x="170" y="282" class="sublabel" text-anchor="middle">ejecuta tareas asignadas</text>
+  <rect x="350" y="225" width="200" height="80" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="450" y="246" class="label" text-anchor="middle">worker2</text>
+  <text x="450" y="262" class="cmd" text-anchor="middle">Active</text>
+  <text x="450" y="282" class="sublabel" text-anchor="middle">ejecuta tareas asignadas</text>
+  <rect x="630" y="225" width="200" height="80" rx="8" fill="#0b1220" stroke="#f87171" stroke-width="1.5"/>
+  <text x="730" y="246" class="label" text-anchor="middle">worker3</text>
+  <text x="730" y="262" class="bad" text-anchor="middle">Drain</text>
+  <text x="730" y="282" class="sublabel" text-anchor="middle">sin tareas: mantenimiento</text>
+  <line x1="170" y1="198" x2="170" y2="225" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="450" y1="198" x2="450" y2="225" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="730" y1="198" x2="730" y2="225" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="450" y="330" class="sublabel" text-anchor="middle">Puertos entre nodos: 2377/tcp (gestión) · 7946/tcp+udp (descubrimiento) · 4789/udp (overlay)</text>
+  <text x="450" y="350" class="cmd" text-anchor="middle">docker swarm join --token SWMTKN-1-… manager1:2377   ·   docker node update --availability drain worker3</text>
+</svg>

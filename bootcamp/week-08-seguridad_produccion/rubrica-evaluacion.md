@@ -60,7 +60,7 @@
 
 ## 📦 Producto (30 pts)
 
-### Proyecto Final: Aplicación Production-Ready
+### Proyecto: Aplicación Production-Ready
 
 | Criterio                    | Puntos | Descripción                 |
 | --------------------------- | ------ | --------------------------- |
@@ -91,33 +91,8 @@
 
 ---
 
-## 🎓 Evaluación Final del Bootcamp
-
-### Resumen de Semanas
-
-| Semana | Tema                     | Completado |
-| ------ | ------------------------ | ---------- |
-| 01     | Fundamentos de Docker    | ☐          |
-| 02     | Imágenes Docker          | ☐          |
-| 03     | Gestión de Contenedores  | ☐          |
-| 04     | Redes en Docker          | ☐          |
-| 05     | Volúmenes y Persistencia | ☐          |
-| 06     | Docker Compose Básico    | ☐          |
-| 07     | Docker Compose Avanzado  | ☐          |
-| 08     | Seguridad y Producción   | ☐          |
-
-### Certificación
-
-Para obtener la certificación del **Bootcamp Docker Zero to Hero**:
-
-- ✅ Aprobar **todas** las semanas con mínimo 70 pts
-- ✅ Completar el **proyecto final** de la semana 08
-- ✅ Promedio general **≥ 75 pts**
-
----
-
 ## 🔗 Navegación
 
 | ← Anterior                                          | Actual              | Siguiente →              |
 | --------------------------------------------------- | ------------------- | ------------------------ |
-| [Rúbrica Week-07](../week-07-docker_compose_avanzado/rubrica-evaluacion.md) | **Rúbrica Week-08** | 🎓 ¡Bootcamp Completado! |
+| [Rúbrica Week-07](../week-07-docker_compose_avanzado/rubrica-evaluacion.md) | **Rúbrica Week-08** | [Rúbrica Week-09](../week-09-docker_swarm/rubrica-evaluacion.md) |

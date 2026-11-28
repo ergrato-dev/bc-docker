@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#04202e"/>
+    </linearGradient>
+    <style>
+      .title    { font-family:'Courier New',monospace; font-size:18px; font-weight:bold; fill:#38bdf8; }
+      .label    { font-family:'Courier New',monospace; font-size:11px; fill:#fff; font-weight:bold; }
+      .sublabel { font-family:'Courier New',monospace; font-size:9px; fill:#94a3b8; }
+      .cmd      { font-family:'Courier New',monospace; font-size:9px; fill:#4ade80; }
+      .note     { font-family:'Courier New',monospace; font-size:9px; fill:#fbbf24; }
+      .bad      { font-family:'Courier New',monospace; font-size:9px; fill:#f87171; }
+    </style>
+  </defs>
+  <rect width="900" height="360" fill="url(#bg)" rx="12"/>
+  <rect width="900" height="360" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.5" rx="12"/>
+  <text x="450" y="28" class="title" text-anchor="middle">Compose (1 host) frente a Swarm (clúster)</text>
+  <rect x="20" y="50" width="300" height="280" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="170" y="70" class="label" text-anchor="middle">Docker Compose</text>
+  <text x="170" y="85" class="sublabel" text-anchor="middle">un solo host</text>
+  <rect x="45" y="100" width="250" height="150" rx="8" fill="#111827" stroke="#64748b" stroke-width="1.5"/>
+  <text x="170" y="118" class="sublabel" text-anchor="middle">host único</text>
+  <rect x="65" y="140" width="60" height="30" rx="4" fill="#1e3a8a"/>
+  <text x="95" y="159" class="sublabel" text-anchor="middle" fill="#fff">api</text>
+  <rect x="140" y="140" width="60" height="30" rx="4" fill="#1e3a8a"/>
+  <text x="170" y="159" class="sublabel" text-anchor="middle" fill="#fff">api</text>
+  <rect x="215" y="140" width="60" height="30" rx="4" fill="#1e3a8a"/>
+  <text x="245" y="159" class="sublabel" text-anchor="middle" fill="#fff">db</text>
+  <text x="170" y="200" class="bad" text-anchor="middle">si el host cae, cae todo</text>
+  <text x="170" y="280" class="cmd" text-anchor="middle">docker compose up -d</text>
+  <text x="170" y="300" class="sublabel" text-anchor="middle">ideal: desarrollo, 1 servidor</text>
+  <line x1="330" y1="190" x2="370" y2="190" stroke="#38bdf8" stroke-width="2"><animate attributeName="stroke-dasharray" values="0,60;40,0;0,60" dur="2s" repeatCount="indefinite"/></line>
+  <polygon points="370,185 380,190 370,195" fill="#38bdf8"/>
+  <rect x="390" y="50" width="490" height="280" rx="8" fill="#0b1220" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="635" y="70" class="label" text-anchor="middle">Docker Swarm</text>
+  <text x="635" y="85" class="sublabel" text-anchor="middle">varios hosts, un solo clúster</text>
+  <rect x="400" y="100" width="180" height="110" rx="8" fill="#0b1220" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="490" y="118" class="label" text-anchor="middle">manager1</text>
+  <text x="490" y="132" class="sublabel" text-anchor="middle">manager · líder</text>
+  <rect x="412" y="146" width="48" height="26" rx="4" fill="#0369a1"/>
+  <text x="436" y="163" class="sublabel" text-anchor="middle" fill="#fff">api</text>
+  <rect x="468" y="146" width="48" height="26" rx="4" fill="#7c2d12"/>
+  <text x="492" y="163" class="sublabel" text-anchor="middle" fill="#fff">db</text>
+  <rect x="590" y="100" width="180" height="110" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="680" y="118" class="label" text-anchor="middle">worker1</text>
+  <text x="680" y="132" class="sublabel" text-anchor="middle">worker</text>
+  <rect x="602" y="146" width="48" height="26" rx="4" fill="#0369a1"/>
+  <text x="626" y="163" class="sublabel" text-anchor="middle" fill="#fff">api</text>
+  <rect x="400" y="220" width="180" height="110" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="1.5"/>
+  <text x="490" y="238" class="label" text-anchor="middle">worker2</text>
+  <text x="490" y="252" class="sublabel" text-anchor="middle">worker</text>
+  <rect x="412" y="266" width="48" height="26" rx="4" fill="#0369a1"/>
+  <text x="436" y="283" class="sublabel" text-anchor="middle" fill="#fff">api</text>
+  <rect x="590" y="220" width="180" height="90" rx="8" fill="#052e16" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="680" y="240" class="label" text-anchor="middle">Estado deseado</text>
+  <text x="680" y="258" class="cmd" text-anchor="middle">api: 3 réplicas</text>
+  <text x="680" y="274" class="cmd" text-anchor="middle">db: 1 réplica</text>
+  <text x="680" y="294" class="note" text-anchor="middle">Swarm lo mantiene</text>
+  <circle cx="830" cy="150" r="22" fill="none" stroke="#38bdf8" stroke-width="1.5"><animate attributeName="r" values="16;26;16" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0.1;0.8" dur="3s" repeatCount="indefinite"/></circle>
+  <text x="830" y="154" class="sublabel" text-anchor="middle" fill="#fff">reconcilia</text>
+  <text x="635" y="322" class="cmd" text-anchor="middle">docker swarm init · docker service create</text>
+</svg>

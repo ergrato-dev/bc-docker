@@ -128,7 +128,7 @@
   <text x="620" y="220" class="hint good">✅ healthcheck</text>
   <text x="700" y="220" class="hint good">✅ limits CPU/RAM</text>
   <text x="800" y="220" class="hint good">✅ .dockerignore</text>
-  <text x="525" y="236" class="hint" fill="#f59e0b">🏆  Semana Final del Bootcamp — Production-Ready Docker</text>
+  <text x="525" y="236" class="hint" fill="#f59e0b">🏆  Production-Ready Docker — siguiente: clúster Swarm</text>
 
   <!-- Pulse en el shield -->
   <circle cx="467" cy="150" r="35" fill="none" stroke="#ef4444" stroke-width="1.5" opacity="0.3">

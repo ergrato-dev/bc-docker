@@ -258,6 +258,6 @@ Impact: Images are scanned for vulnerabilities before publishing to GHCR"
 
 ---
 
-## 🔗 Ir al Proyecto Final
+## 🔗 Ir al Proyecto
 
-[→ Proyecto Final: Aplicación Production-Ready](../../3-proyecto/README.md)
+[→ Proyecto: Aplicación Production-Ready](../../3-proyecto/README.md)
