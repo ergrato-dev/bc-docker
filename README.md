@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg" alt="License CC BY-NC-SA 4.0"></a>
   <a href="#"><img src="https://img.shields.io/badge/semanas-10-yellow.svg" alt="10 Semanas"></a>
   <a href="#"><img src="https://img.shields.io/badge/horas-60-orange.svg" alt="60 Horas"></a>
   <a href="#"><img src="https://img.shields.io/badge/Docker-27+-2496ED?logo=docker&logoColor=white" alt="Docker 27+"></a>
@@ -211,7 +211,7 @@ Cada semana contiene un `README.md` con instrucciones detalladas.
 
 ## 📄 Licencia
 
-Este proyecto está licenciado bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
+Este proyecto está licenciado bajo la licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0) - ver el archivo [LICENSE](LICENSE) para más detalles.
 
 ---
 
@@ -246,7 +246,7 @@ Después de completar este bootcamp, estarás preparado para:
 
 <p align="center">
   <strong>🐳 Bootcamp Docker - Zero to Hero</strong><br>
-  <em>De cero a experto en contenedores en 2 meses</em>
+  <em>De cero a experto en contenedores en 10 semanas</em>
 </p>
 
 <p align="center">
