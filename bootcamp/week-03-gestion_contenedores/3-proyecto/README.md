@@ -1,5 +1,11 @@
 # 🚀 Proyecto Semana 03: Sistema de Monitoreo de Contenedores
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 📋 Descripción
 
 En este proyecto construirás un **Sistema de Monitoreo de Contenedores** que permite supervisar múltiples servicios, gestionar su ciclo de vida, y diagnosticar problemas. Aplicarás todos los conceptos aprendidos durante la semana.

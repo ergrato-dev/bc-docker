@@ -1,5 +1,11 @@
 # 🚀 Proyecto Semana 04: Microservicios con Redes Docker
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 📋 Descripción del Proyecto
 
 En este proyecto construirás una **arquitectura de microservicios** completa utilizando redes Docker para implementar comunicación segura y aislamiento entre componentes.

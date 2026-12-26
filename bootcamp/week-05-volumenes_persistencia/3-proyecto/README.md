@@ -1,5 +1,11 @@
 # 🚀 Proyecto Semana 05: Sistema de Archivos y Base de Datos Persistente
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 📋 Descripción del Proyecto
 
 Construirás un sistema de **gestión de archivos y base de datos** completamente persistente usando Docker con volúmenes nombrados y bind mounts. El sistema incluirá un respaldo automático periódico y garantizará que ningún dato se pierda ante reinicios o fallos.
