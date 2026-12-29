@@ -103,6 +103,11 @@ creó la práctica, por nombre: nunca `docker system prune` ni `docker rm -f $(d
 Conocimiento: el quiz (10 preguntas, 10 minutos) con la tabla de temas que evalúa, y 5 preguntas de
 sustentación sin respuesta publicada. La rúbrica no dice dónde está el banco.
 
+### Recursos
+
+Ningún video publicado hace más de un año. Su fecha (`uploadDate` de la página) se comprueba y va en la
+tabla. Si no hay uno reciente que valga la pena, se dice y se enlaza documentación oficial.
+
 ### Navegación al pie
 
 Todo archivo termina con la tabla `← Anterior | Siguiente →`. Orden: README → teoría → prácticas →

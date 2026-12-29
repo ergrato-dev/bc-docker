@@ -3,6 +3,7 @@
 
 import re
 import sys
+from datetime import date, timedelta
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote
@@ -94,6 +95,18 @@ def horas(texto):
     return sum(float(f.replace(",", ".")) for f in filas)
 
 
+def videos(carpeta, errores):
+    ruta = carpeta / "4-recursos/videografia/README.md"
+    for n, linea in enumerate(ruta.read_text().splitlines() if ruta.exists() else [], 1):
+        if not re.search(r"youtube\.com/watch|youtu\.be/|vimeo\.com/\d", linea):
+            continue
+        fecha = re.search(r"\b20\d\d-\d\d-\d\d\b", linea)
+        if not fecha:
+            errores.append(f"{ruta.relative_to(RAIZ)}:{n}: video sin fecha de publicación")
+        elif date.fromisoformat(fecha[0]) < date.today() - timedelta(days=365):
+            errores.append(f"{ruta.relative_to(RAIZ)}:{n}: video de hace más de un año ({fecha[0]})")
+
+
 def semana(carpeta, errores):
     def leer(relativa):
         ruta = carpeta / relativa
@@ -141,6 +154,7 @@ def main():
                 errores.append(f"semana {numero}: publicada sin una carpeta única")
     for carpeta in sorted(publicadas):
         semana(carpeta, errores)
+        videos(carpeta, errores)
 
     for ruta in sorted(RAIZ.rglob("*")):
         relativa = ruta.relative_to(RAIZ)

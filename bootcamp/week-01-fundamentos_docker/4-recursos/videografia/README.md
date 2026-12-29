@@ -1,15 +1,16 @@
 # 🎬 Videografía — Semana 01
 
-Con uno basta: elige según lo que te falte. Enlaces comprobados el 2026-12-29.
+Con uno basta: elige según lo que te falte. Ningún video tiene más de un año. Fechas y enlaces comprobados
+el 2026-12-29.
 
-| Video | Idioma | Por qué vale la pena |
-|---|:--:|---|
-| [Introducción a Docker](https://www.youtube.com/watch?v=UZpyvK6UGFo) — Pelado Nerd | Español | Explica desde cero para qué sirve un contenedor. Buen complemento de la teoría 01 |
-| [Aprende Docker ahora, curso completo](https://www.youtube.com/watch?v=4Dko5W96WHg) — HolaMundo | Español | Recorrido guiado si prefieres ver los comandos antes de escribirlos |
-| [Docker in 100 Seconds](https://www.youtube.com/watch?v=Gjnup-PuquQ) — Fireship | Inglés | Un repaso rapidísimo de las palabras clave, ideal antes del quiz |
-| [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=3c-iBn73dDE) — TechWorld with Nana | Inglés | Curso largo y ordenado; mira solo la parte de contenedores e imágenes |
-| [Containers From Scratch](https://www.youtube.com/watch?v=8fi7uSYlOdc) — Liz Rice, GOTO 2018 | Inglés | Construye un contenedor en directo con unas líneas de Go. Verás aparecer cada namespace de la práctica 04 |
-| [Cgroups, namespaces, and beyond](https://www.youtube.com/watch?v=sK5i-N34im8) — Docker | Inglés | De qué piezas del kernel está hecho un contenedor. Para quien se quedó con ganas de más tras la teoría 02 |
+| Video | Publicado | Idioma | Duración | Cuándo elegirlo |
+|---|:--:|:--:|:--:|---|
+| [Curso de Docker desde cero hasta despliegue a producción](https://www.youtube.com/watch?v=wZnddhLrmiM) — midudev | 2026-07-02 | Español | 111 min | Prefieres ver los comandos antes de escribirlos |
+| [Curso de Docker desde cero (completo)](https://www.youtube.com/watch?v=aYwcDTJdczQ) — Soy Dalto | 2026-11-06 | Español | 175 min | Quieres un curso largo para consultar por partes |
+| [Give Me 8 Minutes and Docker Will Finally Make Sense](https://www.youtube.com/watch?v=0spp_CRM3tQ) — TechWorld with Nana | 2026-12-08 | Inglés | 8 min | Un repaso corto antes del quiz |
+| [Docker Explained for Absolute Beginners](https://www.youtube.com/watch?v=ZZ10b63xnQc) — KodeKloud | 2026-06-24 | Inglés | 47 min | Buscas otra explicación de las teorías 01 a 03 |
+| [How Docker Containers Really Work: Namespaces & cgroups](https://www.youtube.com/watch?v=dFGPOr_gInY) — Bit Byte Talks | 2026-11-06 | Inglés | 11 min | Quieres reforzar la teoría 02 y la práctica 04 |
+| [Build a Linux Container from Scratch](https://www.youtube.com/watch?v=7IhRc94_8fg) — Techi Nik | 2026-03-12 | Inglés | 18 min | Te quedaste con ganas de más tras la práctica 04 |
 
 ---
 
