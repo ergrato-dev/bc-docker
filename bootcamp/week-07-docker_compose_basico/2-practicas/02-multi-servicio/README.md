@@ -26,7 +26,7 @@
 Construirás el stack de una API REST con:
 - **FastAPI** (Python) como backend
 - **PostgreSQL** como base de datos
-- **Redis** como cache de sesiones
+- **Valkey** como cache de sesiones
 - **Nginx** como reverse proxy
 
 ---
@@ -62,14 +62,14 @@ cd multi-servicio
 cat > api/main.py << 'EOF'
 from fastapi import FastAPI
 from datetime import datetime
-import redis
+import valkey
 import os
 
 app = FastAPI(title="Bootcamp Docker API")
 
-# Conexión a Redis
+# Conexión a Valkey
 try:
-    r = redis.Redis(host=os.getenv("REDIS_HOST", "cache"), 
+    r = valkey.Valkey(host=os.getenv("VALKEY_HOST", "cache"), 
                     port=6379, decode_responses=True)
 except:
     r = None
@@ -86,14 +86,14 @@ def health():
 def hits():
     if r:
         count = r.incr("page_hits")
-        return {"hits": count, "source": "redis"}
+        return {"hits": count, "source": "valkey"}
     return {"hits": -1, "source": "unavailable"}
 
 @app.get("/info")
 def info():
     return {
         "db_host": os.getenv("DB_HOST", "unknown"),
-        "redis_host": os.getenv("REDIS_HOST", "unknown"),
+        "valkey_host": os.getenv("VALKEY_HOST", "unknown"),
         "environment": os.getenv("ENVIRONMENT", "unknown")
     }
 EOF
@@ -105,7 +105,7 @@ EOF
 cat > api/requirements.txt << 'EOF'
 fastapi==0.115.0
 uvicorn[standard]==0.30.0
-redis==5.0.0
+valkey==6.2.0
 psycopg2-binary==2.9.9
 EOF
 ```
@@ -170,9 +170,9 @@ DB_NAME=appdb
 DB_USER=appuser
 DB_PASS=dev_pass_123
 
-# Redis
-REDIS_HOST=cache
-REDIS_PORT=6379
+# Valkey
+VALKEY_HOST=cache
+VALKEY_PORT=6379
 
 # App
 APP_VERSION=1.0
@@ -206,7 +206,7 @@ services:
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASS: ${DB_PASS}
-      REDIS_HOST: ${REDIS_HOST}
+      VALKEY_HOST: ${VALKEY_HOST}
       ENVIRONMENT: ${ENVIRONMENT}
     depends_on:
       db:
@@ -237,9 +237,9 @@ services:
     restart: unless-stopped
 
   cache:
-    image: redis:7-alpine
+    image: valkey/valkey:9.2.2-alpine
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "valkey-cli", "ping"]
       interval: 10s
       timeout: 3s
       retries: 3
@@ -283,7 +283,7 @@ curl http://localhost:8080/
 curl http://localhost:8080/health
 curl http://localhost:8080/info
 
-# Probar el contador de Redis
+# Probar el contador de Valkey
 curl http://localhost:8080/hits   # hits: 1
 curl http://localhost:8080/hits   # hits: 2
 curl http://localhost:8080/hits   # hits: 3
@@ -310,7 +310,7 @@ docker compose exec api ping db
 
 - [ ] La API responde en `http://localhost:8080`
 - [ ] El healthcheck de todos los servicios muestra "healthy"
-- [ ] Redis incrementa el contador en `/hits`
+- [ ] Valkey incrementa el contador en `/hits`
 - [ ] nginx NO puede alcanzar `db` (aislamiento de redes verificado)
 - [ ] api SÍ puede alcanzar `db` y `cache`
 - [ ] Los logs muestran el orden correcto de inicio

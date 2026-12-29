@@ -106,7 +106,7 @@ la tuya sin que hagas nada.
 
 ### Para qué se usa
 
-- **Desarrollo**: levantas PostgreSQL y Redis en segundos, y los borras al terminar sin dejar rastro en
+- **Desarrollo**: levantas PostgreSQL y Valkey en segundos, y los borras al terminar sin dejar rastro en
   el sistema. Es el proyecto de esta semana.
 - **Pruebas**: cada ejecución arranca con una base de datos vacía y conocida.
 - **Entrega**: lo que se probó es exactamente el paquete que se despliega.

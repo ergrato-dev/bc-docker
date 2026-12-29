@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 344" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>La etapa de build contiene el compilador; solo el binario pasa a la etapa final, que es la que se publica</title>
+  <defs>
+    <marker id="m8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8b949e"/></marker>
+    <marker id="m79c0ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#79c0ff"/></marker>
+    <marker id="m3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3fb950"/></marker>
+    <marker id="mf85149" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f85149"/></marker>
+  </defs>
+  <rect width="800" height="344" fill="#0d1117"/>
+  <text x="400" y="34" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Se construye en una etapa y se publica otra</text>
+  <rect x="40" y="64" width="300" height="230" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="190" y="92" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Etapa build: 490 MB</text>
+  <rect x="64" y="108" width="252" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="190" y="131" fill="#8b949e" font-size="14" text-anchor="middle">Compilador de Go</text>
+  <rect x="64" y="152" width="252" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="190" y="175" fill="#8b949e" font-size="14" text-anchor="middle">Código fuente</text>
+  <rect x="64" y="196" width="252" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="190" y="219" fill="#8b949e" font-size="14" text-anchor="middle">Shell y gestor de paquetes</text>
+  <rect x="64" y="240" width="252" height="38" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="190" y="264" fill="#3fb950" font-size="14" font-weight="600" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">/check</text>
+  <rect x="470" y="64" width="290" height="230" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="615" y="92" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Etapa final: 15 MB</text>
+  <rect x="494" y="150" width="242" height="56" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="615" y="173" fill="#f0f6fc" font-size="14" text-anchor="middle">distroless static</text>
+  <text x="615" y="193" fill="#8b949e" font-size="12" text-anchor="middle">certificados, zonas, usuario</text>
+  <rect x="494" y="240" width="242" height="38" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="615" y="264" fill="#3fb950" font-size="14" font-weight="600" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">/check</text>
+  <path d="M318 259 H490" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <text x="405" y="226" fill="#3fb950" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">COPY</text>
+  <text x="405" y="244" fill="#3fb950" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">--from=build</text>
+  <text x="190" y="320" fill="#f85149" font-size="13" text-anchor="middle">No se publica</text>
+  <text x="615" y="320" fill="#3fb950" font-size="13" text-anchor="middle">Es lo único que viaja al registro</text>
+</svg>

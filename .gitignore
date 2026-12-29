@@ -89,7 +89,7 @@ db-data/
 mysql-data/
 postgres-data/
 mongo-data/
-redis-data/
+valkey-data/
 volumes/
 
 # Logs de contenedores

@@ -62,7 +62,7 @@ Salida típica:
 DRIVER    VOLUME NAME
 local     datos-postgres
 local     app-uploads
-local     redis-data
+local     valkey-data
 ```
 
 ### Inspeccionar un volumen
@@ -187,10 +187,10 @@ services:
     networks:
       - app-network
 
-  redis:
-    image: redis:7-alpine
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
     volumes:
-      - datos-redis:/data
+      - datos-valkey:/data
     networks:
       - app-network
 
@@ -198,9 +198,9 @@ services:
 volumes:
   datos-postgres:
     # Sin configuración extra = volumen local gestionado por Docker
-  datos-redis:
+  datos-valkey:
     labels:
-      descripcion: "Cache de sesiones Redis"
+      descripcion: "Cache de sesiones Valkey"
 
 networks:
   app-network:
@@ -248,7 +248,7 @@ Drivers populares de terceros:
 ```bash
 # ✅ Bueno: nombre descriptivo del proyecto y propósito
 docker volume create myapp-postgres-data
-docker volume create myapp-redis-sessions
+docker volume create myapp-valkey-sessions
 
 # ❌ Evitar nombres genéricos
 docker volume create data
@@ -261,7 +261,7 @@ docker volume create vol1
 # ✅ Declarar explícitamente
 volumes:
   postgres-data:
-  redis-data:
+  valkey-data:
 
 # ❌ Evitar volúmenes anónimos (difíciles de gestionar)
 services:

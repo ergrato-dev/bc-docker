@@ -53,8 +53,8 @@ test_connection "nginx" "api-gateway" "yes" || ((ERRORS++))
 # nginx -> postgres (NO - aislamiento)
 test_connection "nginx" "postgres" "no" || ((ERRORS++))
 
-# nginx -> redis (NO - aislamiento)
-test_connection "nginx" "redis" "no" || ((ERRORS++))
+# nginx -> valkey (NO - aislamiento)
+test_connection "nginx" "valkey" "no" || ((ERRORS++))
 
 echo ""
 
@@ -82,14 +82,14 @@ echo "📡 Red DATA (data-net):"
 # api-gateway -> postgres (sí)
 test_connection "api-gateway" "postgres" "yes" || ((ERRORS++))
 
-# api-gateway -> redis (sí)
-test_connection "api-gateway" "redis" "yes" || ((ERRORS++))
+# api-gateway -> valkey (sí)
+test_connection "api-gateway" "valkey" "yes" || ((ERRORS++))
 
 # users-service -> postgres (sí)
 test_connection "users-service" "postgres" "yes" || ((ERRORS++))
 
-# products-service -> redis (sí)
-test_connection "products-service" "redis" "yes" || ((ERRORS++))
+# products-service -> valkey (sí)
+test_connection "products-service" "valkey" "yes" || ((ERRORS++))
 
 echo ""
 

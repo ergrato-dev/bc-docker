@@ -33,14 +33,14 @@ mkdir api
 
 ```python
 from fastapi import FastAPI
-import redis, os, psycopg2
+import valkey, os, psycopg2
 from datetime import datetime
 
 app = FastAPI()
 
-def check_redis():
+def check_valkey():
     try:
-        r = redis.Redis(host=os.getenv("REDIS_HOST", "cache"), port=6379)
+        r = valkey.Valkey(host=os.getenv("VALKEY_HOST", "cache"), port=6379)
         return r.ping()
     except:
         return False
@@ -65,7 +65,7 @@ def root():
 @app.get("/health")
 def health():
     db_ok = check_db()
-    cache_ok = check_redis()
+    cache_ok = check_valkey()
     status = "healthy" if (db_ok and cache_ok) else "degraded"
     return {
         "status": status,
@@ -79,7 +79,7 @@ def health():
 ```
 fastapi==0.115.0
 uvicorn==0.30.0
-redis==5.0.0
+valkey==6.2.0
 psycopg2-binary==2.9.9
 ```
 
@@ -116,9 +116,9 @@ services:
       start_period: 30s
 
   cache:
-    image: redis:7-alpine
+    image: valkey/valkey:9.2.2-alpine
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "valkey-cli", "ping"]
       interval: 10s
       timeout: 3s
       retries: 3
@@ -132,7 +132,7 @@ services:
       DB_NAME: appdb
       DB_USER: user
       DB_PASS: pass
-      REDIS_HOST: cache
+      VALKEY_HOST: cache
     depends_on:
       db:
         condition: service_healthy
@@ -180,7 +180,7 @@ for log in health['Log'][-3:]:
 ### Parte 3: Simular un Fallo (10 min)
 
 ```bash
-# Pausar Redis (simulará fallo de healthcheck)
+# Pausar Valkey (simulará fallo de healthcheck)
 docker compose pause cache
 
 # Esperar unos segundos y ver el estado
@@ -215,8 +215,8 @@ cd .. && rm -rf healthchecks-lab
 - [ ] Todos los servicios muestran `(healthy)` en `docker compose ps`
 - [ ] La API solo arranca después de que db y cache están healthy
 - [ ] `curl /health` muestra el estado de las dependencias
-- [ ] Al pausar Redis, el status cambia a `unhealthy`
-- [ ] Al restaurar Redis, el status vuelve a `healthy`
+- [ ] Al pausar Valkey, el status cambia a `unhealthy`
+- [ ] Al restaurar Valkey, el status vuelve a `healthy`
 - [ ] vi el historial de chequeos con `docker inspect`
 
 ---

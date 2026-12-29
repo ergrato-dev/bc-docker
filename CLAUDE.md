@@ -18,7 +18,7 @@ El formato es el de los `bc-*` más recientes (modelo: `bc-github-actions`).
 | Semana | Tema | Estado |
 |:--:|---|:--:|
 | [01](bootcamp/week-01-fundamentos_docker/README.md) | [Fundamentos de Docker](bootcamp/week-01-fundamentos_docker/README.md) | ✅ |
-| 02 | Imágenes y Dockerfile | ⬜ |
+| [02](bootcamp/week-02-imagenes_docker/README.md) | [Imágenes y Dockerfile](bootcamp/week-02-imagenes_docker/README.md) | ✅ |
 | 03 | BuildKit: caché, secretos, multiplataforma y bake | ⬜ |
 | 04 | Gestión de contenedores | ⬜ |
 | 05 | Redes en Docker | ⬜ |
@@ -123,6 +123,7 @@ enlaza al índice.
 | Python con uv: `pyproject.toml`, `uv.lock`, `uv sync --locked` | `pip install`, `requirements.txt` |
 | Node con pnpm | `npm`, `npx` |
 | PostgreSQL, con `COMMENT ON` en toda tabla y columna | MySQL, MariaDB |
+| Valkey para caché y colas | Redis, ni como mención |
 | `docker compose` y `compose.yaml`, sin clave `version:` | `docker-compose` |
 | Tuteo | voseo |
 

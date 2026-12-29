@@ -70,9 +70,9 @@ DB_NAME=appdb
 DB_USER=appuser
 DB_PASS=dev_password_123
 
-# Redis
-REDIS_HOST=cache
-REDIS_PORT=6379
+# Valkey
+VALKEY_HOST=cache
+VALKEY_PORT=6379
 
 # NUNCA commitear secretos reales – usar .env.example como plantilla
 ```

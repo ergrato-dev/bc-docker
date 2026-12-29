@@ -190,7 +190,7 @@ services:
     # SIN puertos expuestos (solo nginx puede acceder)
     environment:
       DB_HOST: db
-      REDIS_HOST: cache
+      VALKEY_HOST: cache
     networks:
       - dmz         # Recibe tráfico de nginx
       - app-tier    # Habla con servicios internos
@@ -199,7 +199,7 @@ services:
     build: ./worker
     environment:
       DB_HOST: db
-      REDIS_HOST: cache
+      VALKEY_HOST: cache
     networks:
       - app-tier    # Solo red interna, nunca pública
 
@@ -215,7 +215,7 @@ services:
       - app-tier    # Solo accesible desde api y worker
 
   cache:
-    image: redis:7-alpine
+    image: valkey/valkey:9.2.2-alpine
     networks:
       - app-tier
 

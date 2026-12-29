@@ -17,6 +17,7 @@ CRITICOS = {
     "script remoto a un shell": r"curl [^|\n]*\|\s*(sudo\s+)?(ba)?sh\b",
     "imagen :latest": r"[\w./}-]+:latest\b",
     "carpeta solution/": r"\bsolution/",
+    "Redis en lugar de Valkey": r"(?i)redis(?!tri)",
     "trivy comprometido": r"trivy[^\n]*0\.69\.4",
 }
 # Solo en semanas publicadas y en docs/.

@@ -175,14 +175,14 @@ services:
     depends_on:
       # Forma simple: esperar que el contenedor ESTÉ CORRIENDO
       - db
-      - redis
+      - valkey
 
   worker:
     depends_on:
       # Forma con condición: esperar que el servicio esté HEALTHY
       db:
         condition: service_healthy
-      redis:
+      valkey:
         condition: service_started  # Por defecto
 ```
 

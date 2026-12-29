@@ -36,7 +36,7 @@ services:
 ```yaml
 # Forma 1: CMD (lista, sin shell)
 healthcheck:
-  test: ["CMD", "redis-cli", "ping"]
+  test: ["CMD", "valkey-cli", "ping"]
 
 # Forma 2: CMD-SHELL (string, con /bin/sh)
 healthcheck:
@@ -47,7 +47,7 @@ healthcheck:
   disable: true
 ```
 
-> **CMD vs CMD-SHELL**: Usa `CMD` para binarios simples (`redis-cli ping`). Usa `CMD-SHELL` cuando necesitas operadores de shell (`||`, `&&`, redirecciones).
+> **CMD vs CMD-SHELL**: Usa `CMD` para binarios simples (`valkey-cli ping`). Usa `CMD-SHELL` cuando necesitas operadores de shell (`||`, `&&`, redirecciones).
 
 ---
 
@@ -124,13 +124,13 @@ db:
     start_period: 40s
 ```
 
-### Redis
+### Valkey
 
 ```yaml
 cache:
-  image: redis:7-alpine
+  image: valkey/valkey:9.2.2-alpine
   healthcheck:
-    test: ["CMD", "redis-cli", "ping"]
+    test: ["CMD", "valkey-cli", "ping"]
     interval: 10s
     timeout: 3s
     retries: 3
@@ -177,9 +177,9 @@ services:
       start_period: 30s
 
   cache:
-    image: redis:7-alpine
+    image: valkey/valkey:9.2.2-alpine
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "valkey-cli", "ping"]
       interval: 10s
       timeout: 3s
       retries: 3
@@ -190,7 +190,7 @@ services:
       db:
         condition: service_healthy    # Espera a que db reporte healthy
       cache:
-        condition: service_healthy    # Espera a que redis reporte healthy
+        condition: service_healthy    # Espera a que valkey reporte healthy
     # Sin healthcheck propio, pero podría tenerlo
 
   nginx:

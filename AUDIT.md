@@ -21,7 +21,7 @@ Estado: ✅ resuelto · 🔄 se resuelve al adaptar cada semana (ver [índice](b
 | Seguridad | Otras actions por tag y no por SHA | 🔄 semanas 11 a 13 |
 | Seguridad | Puertos de bases de datos en todas las interfaces | 🔄 |
 | Actualidad | Piso Docker 27, sin soporte desde mayo de 2025 | ✅ piso 29 |
-| Actualidad | Node 22, PostgreSQL 16, Redis 7 | 🔄 versiones de [stack-versions](docs/stack-versions.md) |
+| Actualidad | Node 22, PostgreSQL 16 | 🔄 versiones de [stack-versions](docs/stack-versions.md) |
 | Actualidad | MailHog, abandonado desde 2020 | ✅ Mailpit |
 | Actualidad | Enlaces externos muertos y Katacoda cerrado | ✅ |
 | Gobernanza | README invitaba a abrir PR que un workflow cierra | ✅ |

@@ -113,7 +113,7 @@ services:
     environment:
       # Los servicios pueden referenciarse por su nombre
       DATABASE_URL: postgresql://user:pass@db:5432/myapp
-      REDIS_URL: redis://cache:6379
+      VALKEY_URL: valkey://cache:6379
       # ↑ "db" y "cache" son los nombres de los servicios de abajo
 
   db:
@@ -121,7 +121,7 @@ services:
     # No necesita exponer puertos si solo hablan internamente
 
   cache:
-    image: redis:7-alpine
+    image: valkey/valkey:9.2.2-alpine
 ```
 
 ### Múltiples redes (aislamiento)
@@ -145,7 +145,7 @@ services:
       - internal   # Solo accesible internamente
 
   cache:
-    image: redis:7-alpine
+    image: valkey/valkey:9.2.2-alpine
     networks:
       - internal
 
@@ -167,13 +167,13 @@ services:
     image: mi-api:1.0
     depends_on:
       - db      # api inicia DESPUÉS de db
-      - redis
+      - valkey
 
   db:
     image: postgres:16-alpine
 
-  redis:
-    image: redis:7-alpine
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
 ```
 
 > ⚠️ `depends_on` espera que el **contenedor** esté corriendo, no que el **servicio** esté listo. PostgreSQL tarda ~2 segundos en estar listo tras iniciar el contenedor.
@@ -187,7 +187,7 @@ services:
     depends_on:
       db:
         condition: service_healthy   # Espera que postgres esté HEALTHY
-      redis:
+      valkey:
         condition: service_started   # Solo espera que esté corriendo
 
   db:
@@ -201,10 +201,10 @@ services:
       retries: 5
       start_period: 30s
 
-  redis:
-    image: redis:7-alpine
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "valkey-cli", "ping"]
       interval: 10s
       timeout: 3s
       retries: 3
@@ -276,7 +276,7 @@ services:
       NODE_ENV: production
       PORT: 3000
       DATABASE_URL: postgresql://${DB_USER}:${DB_PASS}@db:5432/${DB_NAME}
-      REDIS_URL: redis://cache:6379
+      VALKEY_URL: valkey://cache:6379
       JWT_SECRET: ${JWT_SECRET}
     volumes:
       - static-files:/app/static
@@ -319,13 +319,13 @@ services:
 
   # === CACHE ===
   cache:
-    image: redis:7-alpine
-    container_name: app-redis
-    command: redis-server --requirepass ${REDIS_PASS} --appendonly yes
+    image: valkey/valkey:9.2.2-alpine
+    container_name: app-valkey
+    command: valkey-server --requirepass ${VALKEY_PASS} --appendonly yes
     volumes:
       - cache-data:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "${REDIS_PASS}", "ping"]
+      test: ["CMD", "valkey-cli", "-a", "${VALKEY_PASS}", "ping"]
       interval: 10s
       timeout: 3s
       retries: 3

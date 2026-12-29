@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 356" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>El .dockerignore deja pasar solo los archivos permitidos hacia BuildKit</title>
+  <defs>
+    <marker id="m8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8b949e"/></marker>
+    <marker id="m79c0ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#79c0ff"/></marker>
+    <marker id="m3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3fb950"/></marker>
+    <marker id="mf85149" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f85149"/></marker>
+  </defs>
+  <rect width="800" height="356" fill="#0d1117"/>
+  <text x="400" y="34" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Lo que no entra en el contexto no llega a ninguna capa</text>
+  <rect x="30" y="60" width="210" height="270" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="135" y="86" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Tu carpeta</text>
+  <text x="60" y="118" fill="#3fb950" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">package.json</text>
+  <text x="60" y="154" fill="#3fb950" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">pnpm-lock.yaml</text>
+  <text x="60" y="190" fill="#3fb950" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">src/</text>
+  <text x="60" y="226" fill="#f85149" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">.env</text>
+  <text x="60" y="262" fill="#f85149" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">.git/</text>
+  <text x="60" y="298" fill="#f85149" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">node_modules/</text>
+  <rect x="310" y="60" width="190" height="270" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="405" y="86" fill="#e3b341" font-size="14" font-weight="600" text-anchor="middle">.dockerignore</text>
+  <text x="335" y="132" fill="#f0f6fc" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">*</text>
+  <text x="335" y="160" fill="#f0f6fc" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">!package.json</text>
+  <text x="335" y="188" fill="#f0f6fc" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">!pnpm-lock.yaml</text>
+  <text x="335" y="216" fill="#f0f6fc" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">!src/</text>
+  <text x="405" y="268" fill="#8b949e" font-size="13" text-anchor="middle">todo fuera, salvo</text>
+  <text x="405" y="286" fill="#8b949e" font-size="13" text-anchor="middle">lo que se nombra</text>
+  <rect x="580" y="60" width="190" height="270" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="675" y="86" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">BuildKit</text>
+  <text x="605" y="118" fill="#3fb950" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">package.json</text>
+  <text x="605" y="154" fill="#3fb950" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">pnpm-lock.yaml</text>
+  <text x="605" y="190" fill="#3fb950" font-size="14" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">src/</text>
+  <text x="675" y="268" fill="#8b949e" font-size="13" text-anchor="middle">COPY solo ve</text>
+  <text x="675" y="286" fill="#8b949e" font-size="13" text-anchor="middle">estos archivos</text>
+  <path d="M212 113 H306" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <path d="M502 113 H598" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <path d="M212 149 H306" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <path d="M502 149 H598" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <path d="M212 185 H306" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <path d="M502 185 H598" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <path d="M212 221 H302" fill="none" stroke="#f85149" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#mf85149)"/>
+  <path d="M212 257 H302" fill="none" stroke="#f85149" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#mf85149)"/>
+  <path d="M212 293 H302" fill="none" stroke="#f85149" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#mf85149)"/>
+</svg>

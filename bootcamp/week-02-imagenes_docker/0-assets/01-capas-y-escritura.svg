@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Dos contenedores comparten las capas de solo lectura de una imagen y cada uno tiene su capa de escritura</title>
+  <defs>
+    <marker id="m8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8b949e"/></marker>
+    <marker id="m79c0ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#79c0ff"/></marker>
+    <marker id="m3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3fb950"/></marker>
+    <marker id="mf85149" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f85149"/></marker>
+  </defs>
+  <rect width="800" height="424" fill="#0d1117"/>
+  <text x="400" y="34" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Una imagen, varios contenedores</text>
+  <rect x="60" y="60" width="310" height="70" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="215" y="88" fill="#e3b341" font-size="14" font-weight="600" text-anchor="middle">Contenedor A: capa de escritura</text>
+  <text x="215" y="112" fill="#8b949e" font-size="13" text-anchor="middle">modificó server.js</text>
+  <path d="M215 132 V 172" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <rect x="430" y="60" width="310" height="70" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="585" y="88" fill="#e3b341" font-size="14" font-weight="600" text-anchor="middle">Contenedor B: capa de escritura</text>
+  <text x="585" y="112" fill="#8b949e" font-size="13" text-anchor="middle">borró /etc/motd</text>
+  <path d="M585 132 V 172" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <rect x="60" y="178" width="680" height="42" rx="8" fill="#161b22" stroke="#79c0ff" stroke-width="1.5"/>
+  <text x="80" y="205" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="start">COPY package.json server.js</text>
+  <text x="720" y="205" fill="#8b949e" font-size="13" text-anchor="end">tuya, 16 kB</text>
+  <rect x="60" y="228" width="680" height="42" rx="8" fill="#161b22" stroke="#79c0ff" stroke-width="1.5"/>
+  <text x="80" y="255" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="start">WORKDIR /app</text>
+  <text x="720" y="255" fill="#8b949e" font-size="13" text-anchor="end">tuya, 8 kB</text>
+  <rect x="60" y="278" width="680" height="42" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="80" y="305" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="start">Node 24.24.0</text>
+  <text x="720" y="305" fill="#8b949e" font-size="13" text-anchor="end">de la imagen base, 167 MB</text>
+  <rect x="60" y="328" width="680" height="42" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="80" y="355" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="start">Alpine 3.25.1</text>
+  <text x="720" y="355" fill="#8b949e" font-size="13" text-anchor="end">de la imagen base, 9 MB</text>
+  <text x="400" y="404" fill="#8b949e" font-size="13" text-anchor="middle">Capas de solo lectura: se guardan una vez y las comparten todos</text>
+</svg>

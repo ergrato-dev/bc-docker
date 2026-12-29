@@ -48,7 +48,7 @@ Al finalizar este ejercicio serás capaz de:
 │  │                    └────┬─────┘                       │  │
 │  │           ┌─────────────┼─────────────┐              │  │
 │  │      ┌────┴─────┐  ┌────┴─────┐                      │  │
-│  │      │ postgres │  │  redis   │                      │  │
+│  │      │ postgres │  │  valkey  │                      │  │
 │  │      └──────────┘  └──────────┘                      │  │
 │  └───────────────────────────────────────────────────────┘  │
 │                                                              │
@@ -174,7 +174,7 @@ docker run -d \
   --network app-network \
   alpine sleep 3600
 
-# CAPA 3: Datos - PostgreSQL y Redis
+# CAPA 3: Datos - PostgreSQL y Valkey
 docker run -d \
   --name postgres \
   --network data-network \
@@ -182,9 +182,9 @@ docker run -d \
   postgres:15-alpine
 
 docker run -d \
-  --name redis \
+  --name valkey \
   --network data-network \
-  redis:alpine
+  valkey/valkey:9.2.2-alpine
 ```
 
 ### Paso 4.3: Conectar Capas Adyacentes
@@ -193,7 +193,7 @@ docker run -d \
 # nginx necesita hablar con api (conectar a app-network)
 docker network connect app-network nginx
 
-# api necesita hablar con postgres/redis (conectar a data-network)
+# api necesita hablar con postgres/valkey (conectar a data-network)
 docker network connect data-network api
 ```
 
@@ -210,17 +210,17 @@ docker exec nginx ping -c 1 -W 2 api &>/dev/null && echo "✅" || echo "❌"
 echo -n "nginx → postgres: "
 docker exec nginx ping -c 1 -W 2 postgres &>/dev/null && echo "✅ (MAL)" || echo "❌ (Correcto)"
 
-# nginx → redis (NO debería funcionar)
-echo -n "nginx → redis: "
-docker exec nginx ping -c 1 -W 2 redis &>/dev/null && echo "✅ (MAL)" || echo "❌ (Correcto)"
+# nginx → valkey (NO debería funcionar)
+echo -n "nginx → valkey: "
+docker exec nginx ping -c 1 -W 2 valkey &>/dev/null && echo "✅ (MAL)" || echo "❌ (Correcto)"
 
 # api → postgres (debería funcionar)
 echo -n "api → postgres: "
 docker exec api ping -c 1 -W 2 postgres &>/dev/null && echo "✅" || echo "❌"
 
-# api → redis (debería funcionar)
-echo -n "api → redis: "
-docker exec api ping -c 1 -W 2 redis &>/dev/null && echo "✅" || echo "❌"
+# api → valkey (debería funcionar)
+echo -n "api → valkey: "
+docker exec api ping -c 1 -W 2 valkey &>/dev/null && echo "✅" || echo "❌"
 
 # api → nginx (debería funcionar)
 echo -n "api → nginx: "
@@ -236,9 +236,9 @@ docker exec postgres ping -c 1 -W 2 nginx &>/dev/null && echo "✅ (MAL)" || ech
 ```
 nginx → api: ✅
 nginx → postgres: ❌ (Correcto)
-nginx → redis: ❌ (Correcto)
+nginx → valkey: ❌ (Correcto)
 api → postgres: ✅
-api → redis: ✅
+api → valkey: ✅
 api → nginx: ✅
 postgres → nginx: ❌ (Correcto)
 ```
@@ -288,7 +288,7 @@ docker exec nginx ping -c 1 -W 1 api &>/dev/null && echo "api: Alcanzable ⚠️
 
 # NO puede alcanzar datos directamente
 docker exec nginx ping -c 1 -W 1 postgres &>/dev/null && echo "postgres: Alcanzable ❌ RIESGO" || echo "postgres: Aislado ✅"
-docker exec nginx ping -c 1 -W 1 redis &>/dev/null && echo "redis: Alcanzable ❌ RIESGO" || echo "redis: Aislado ✅"
+docker exec nginx ping -c 1 -W 1 valkey &>/dev/null && echo "valkey: Alcanzable ❌ RIESGO" || echo "valkey: Aislado ✅"
 ```
 
 ### Paso 6.2: Principio de Mínimo Privilegio
@@ -333,14 +333,14 @@ Implementa una arquitectura con estas reglas:
 1. **DMZ**: contenedor `haproxy` (puerto 80 publicado)
 2. **Web Tier**: contenedores `web1`, `web2`, `web3`
 3. **App Tier**: contenedor `api`
-4. **Data Tier**: contenedores `mysql`, `redis`
+4. **Data Tier**: contenedores `mysql`, `valkey`
 
 Reglas de comunicación:
 
 - `haproxy` solo habla con `web1/2/3`
 - `web1/2/3` solo hablan con `api`
-- `api` solo habla con `mysql` y `redis`
-- `mysql` y `redis` no hablan con nadie más
+- `api` solo habla con `mysql` y `valkey`
+- `mysql` y `valkey` no hablan con nadie más
 
 ---
 
@@ -348,7 +348,7 @@ Reglas de comunicación:
 
 ```bash
 # Eliminar todos los contenedores
-docker rm -f nginx api postgres redis 2>/dev/null
+docker rm -f nginx api postgres valkey 2>/dev/null
 docker rm -f $(docker ps -aq) 2>/dev/null
 
 # Eliminar redes personalizadas

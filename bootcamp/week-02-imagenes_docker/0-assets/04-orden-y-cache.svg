@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 372" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Con el código antes de instalar se repite la instalación; con el lock primero, solo la copia del código</title>
+  <defs>
+    <marker id="m8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8b949e"/></marker>
+    <marker id="m79c0ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#79c0ff"/></marker>
+    <marker id="m3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3fb950"/></marker>
+    <marker id="mf85149" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f85149"/></marker>
+  </defs>
+  <rect width="840" height="372" fill="#0d1117"/>
+  <text x="420" y="34" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Cambias una línea de código: ¿qué se repite?</text>
+  <text x="215" y="72" fill="#f85149" font-size="14" font-weight="600" text-anchor="middle">Código antes de instalar: 6,0 s</text>
+  <rect x="30" y="90" width="370" height="46" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="46" y="118" fill="#f0f6fc" font-size="13" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">FROM python</text>
+  <text x="384" y="118" fill="#3fb950" font-size="13" font-weight="600" text-anchor="end">CACHED</text>
+  <rect x="30" y="148" width="370" height="46" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="46" y="176" fill="#f0f6fc" font-size="13" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">COPY . .</text>
+  <text x="384" y="176" fill="#e3b341" font-size="13" font-weight="600" text-anchor="end">cambió</text>
+  <rect x="30" y="206" width="370" height="46" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+  <text x="46" y="234" fill="#f0f6fc" font-size="13" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">RUN uv sync --locked</text>
+  <text x="384" y="234" fill="#f85149" font-size="13" font-weight="600" text-anchor="end">se repite</text>
+  <text x="625" y="72" fill="#3fb950" font-size="14" font-weight="600" text-anchor="middle">Lock primero: 1,0 s</text>
+  <rect x="440" y="90" width="370" height="46" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="456" y="118" fill="#f0f6fc" font-size="13" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">FROM python</text>
+  <text x="794" y="118" fill="#3fb950" font-size="13" font-weight="600" text-anchor="end">CACHED</text>
+  <rect x="440" y="148" width="370" height="46" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="456" y="176" fill="#f0f6fc" font-size="13" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">COPY pyproject.toml uv.lock</text>
+  <text x="794" y="176" fill="#3fb950" font-size="13" font-weight="600" text-anchor="end">CACHED</text>
+  <rect x="440" y="206" width="370" height="46" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="456" y="234" fill="#f0f6fc" font-size="13" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">RUN uv sync --locked</text>
+  <text x="794" y="234" fill="#3fb950" font-size="13" font-weight="600" text-anchor="end">CACHED</text>
+  <rect x="440" y="264" width="370" height="46" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="456" y="292" fill="#f0f6fc" font-size="13" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">COPY app/ ./app/</text>
+  <text x="794" y="292" fill="#e3b341" font-size="13" font-weight="600" text-anchor="end">cambió</text>
+  <text x="420" y="350" fill="#8b949e" font-size="13" text-anchor="middle">Al repetirse un paso, se repiten todos los que van debajo</text>
+</svg>

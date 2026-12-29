@@ -68,15 +68,15 @@ check_mysql() {
     fi
 }
 
-# Función para verificar Redis
-check_redis() {
+# Función para verificar Valkey
+check_valkey() {
     local name=$1
     
-    if docker exec "$name" redis-cli ping 2>/dev/null | grep -q "PONG"; then
-        echo -e "  ${GREEN}→${NC} Redis responding"
+    if docker exec "$name" valkey-cli ping 2>/dev/null | grep -q "PONG"; then
+        echo -e "  ${GREEN}→${NC} Valkey responding"
         return 0
     else
-        echo -e "  ${RED}→${NC} Redis not responding"
+        echo -e "  ${RED}→${NC} Valkey not responding"
         return 1
     fi
 }
@@ -105,7 +105,7 @@ for service in $SERVICES; do
             docker inspect "$service" &>/dev/null && check_mysql "$service"
             ;;
         "mon-cache")
-            docker inspect "$service" &>/dev/null && check_redis "$service"
+            docker inspect "$service" &>/dev/null && check_valkey "$service"
             ;;
     esac
     echo ""

@@ -26,7 +26,7 @@ SecureShop reúne todo lo aprendido hasta la semana 11. Construirás un stack e-
 | `nginx`  | nginx:1.30-alpine | No-root, read_only, cap_drop      |
 | `api`    | Dockerfile        | No-root, healthcheck, secrets     |
 | `db`     | postgres:16       | Secrets, healthcheck, sin puertos |
-| `cache`  | redis:7-alpine    | Healthcheck, sin puertos          |
+| `cache`  | valkey/valkey:9.2.2-alpine    | Healthcheck, sin puertos          |
 | `worker` | Dockerfile        | No-root, sin puertos, escalable   |
 
 ---
@@ -179,8 +179,8 @@ services:
 
   cache:
     <<: *base
-    image: redis:7-alpine
-    # TODO: healthcheck redis-cli ping
+    image: valkey/valkey:9.2.2-alpine
+    # TODO: healthcheck valkey-cli ping
     networks:
       - internal-net
 

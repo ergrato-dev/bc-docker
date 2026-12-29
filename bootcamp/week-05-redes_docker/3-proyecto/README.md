@@ -18,7 +18,7 @@ Eres el DevOps de una startup que necesita desplegar una aplicación web con:
 - **API Gateway**: Punto de entrada para APIs
 - **Servicios Backend**: Usuarios y Productos
 - **Base de Datos**: PostgreSQL
-- **Cache**: Redis
+- **Cache**: Valkey
 
 ---
 
@@ -64,7 +64,7 @@ Al completar este proyecto serás capaz de:
 ┌───────────────┼─────────────────────┼─────────────────┐
 │               │    DATA NETWORK     │                  │
 │  ┌────────────┴──────┐  ┌──────────┴────────────┐    │
-│  │     postgres      │  │        redis          │    │
+│  │     postgres      │  │        valkey         │    │
 │  └───────────────────┘  └───────────────────────┘    │
 └───────────────────────────────────────────────────────┘
 ```
@@ -97,7 +97,7 @@ Al completar este proyecto serás capaz de:
 | ---------- | -------------------------- | ----------------------------------------------------- |
 | `dmz-net`  | Exposición pública         | nginx                                                 |
 | `app-net`  | Comunicación de aplicación | nginx, api-gateway, users-svc, products-svc           |
-| `data-net` | Acceso a datos             | api-gateway, users-svc, products-svc, postgres, redis |
+| `data-net` | Acceso a datos             | api-gateway, users-svc, products-svc, postgres, valkey |
 
 ### Contenedores
 
@@ -108,18 +108,18 @@ Al completar este proyecto serás capaz de:
 | users-service    | alpine             | app-net, data-net | -                |
 | products-service | alpine             | app-net, data-net | -                |
 | postgres         | postgres:15-alpine | data-net          | -                |
-| redis            | redis:alpine       | data-net          | -                |
+| valkey            | valkey/valkey:9.2.2-alpine       | data-net          | -                |
 
 ### Matriz de Comunicación Esperada
 
-| Origen → Destino | nginx | api-gw | users | products | postgres | redis |
+| Origen → Destino | nginx | api-gw | users | products | postgres | valkey |
 | ---------------- | ----- | ------ | ----- | -------- | -------- | ----- |
 | **nginx**        | -     | ✅     | ✅    | ✅       | ❌       | ❌    |
 | **api-gateway**  | ✅    | -      | ✅    | ✅       | ✅       | ✅    |
 | **users-svc**    | ✅    | ✅     | -     | ✅       | ✅       | ✅    |
 | **products-svc** | ✅    | ✅     | ✅    | -        | ✅       | ✅    |
 | **postgres**     | ❌    | ❌     | ❌    | ❌       | -        | ✅    |
-| **redis**        | ❌    | ❌     | ❌    | ❌       | ✅       | -     |
+| **valkey**        | ❌    | ❌     | ❌    | ❌       | ✅       | -     |
 
 ---
 
@@ -150,7 +150,7 @@ Al completar este proyecto serás capaz de:
 - [ ] Los 6 contenedores están ejecutándose
 - [ ] Nginx es accesible desde localhost:8080
 - [ ] La matriz de comunicación se cumple al 100%
-- [ ] postgres y redis NO son accesibles desde nginx
+- [ ] postgres y valkey NO son accesibles desde nginx
 
 ---
 

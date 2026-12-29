@@ -52,7 +52,7 @@ services:
       replicas: 3
 
   cache:
-    image: redis:7-alpine
+    image: valkey/valkey:9.2.2-alpine
 
   worker:
     image: registry:5000/hello:1.0

@@ -169,8 +169,8 @@ docker exec -it mi-mysql mysql -u root -p
 # PostgreSQL client
 docker exec -it mi-postgres psql -U postgres
 
-# Redis CLI
-docker exec -it mi-redis redis-cli
+# Valkey CLI
+docker exec -it mi-valkey valkey-cli
 
 # MongoDB shell
 docker exec -it mi-mongo mongosh

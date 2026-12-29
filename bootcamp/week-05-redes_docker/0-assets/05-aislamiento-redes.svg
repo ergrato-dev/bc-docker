@@ -39,7 +39,7 @@
   <text x="660" y="175" text-anchor="middle" fill="#ffffff" font-size="8" font-family="monospace">172.19.0.3</text>
   
   <rect x="730" y="120" width="100" height="80" rx="5" fill="#0d1117" stroke="#f093fb" stroke-width="1"/>
-  <text x="780" y="150" text-anchor="middle" fill="#f093fb" font-size="10" font-weight="bold" font-family="sans-serif">redis</text>
+  <text x="780" y="150" text-anchor="middle" fill="#f093fb" font-size="10" font-weight="bold" font-family="sans-serif">valkey</text>
   <text x="780" y="175" text-anchor="middle" fill="#ffffff" font-size="8" font-family="monospace">172.19.0.4</text>
   
   <!-- Conexion entre redes (api) -->
@@ -64,13 +64,13 @@
   
   <text x="500" y="295" fill="#f093fb" font-size="11" font-family="sans-serif">postgres</text>
   <text x="600" y="295" fill="#ffffff" font-size="11" font-family="sans-serif">puede hablar con</text>
-  <text x="740" y="295" fill="#f093fb" font-size="11" font-family="sans-serif">api, redis</text>
+  <text x="740" y="295" fill="#f093fb" font-size="11" font-family="sans-serif">api, valkey</text>
   
-  <text x="500" y="320" fill="#f093fb" font-size="11" font-family="sans-serif">redis</text>
+  <text x="500" y="320" fill="#f093fb" font-size="11" font-family="sans-serif">valkey</text>
   <text x="600" y="320" fill="#ffffff" font-size="11" font-family="sans-serif">puede hablar con</text>
   <text x="740" y="320" fill="#f093fb" font-size="11" font-family="sans-serif">api, postgres</text>
   
-  <text x="500" y="345" fill="#f093fb" font-size="11" font-family="sans-serif">postgres/redis</text>
+  <text x="500" y="345" fill="#f093fb" font-size="11" font-family="sans-serif">postgres/valkey</text>
   <text x="620" y="345" fill="#ff6b6b" font-size="11" font-weight="bold" font-family="sans-serif">NO pueden hablar con</text>
   <text x="790" y="345" fill="#ff6b6b" font-size="11" font-family="sans-serif">nginx/web</text>
 </svg>

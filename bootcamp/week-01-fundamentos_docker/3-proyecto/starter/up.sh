@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 # TODO 2: arranca s01-db con postgres:18.7-alpine, en s01-net, con límite de memoria
 #         y con las variables POSTGRES_USER, POSTGRES_PASSWORD y POSTGRES_DB
 
-# TODO 3: arranca s01-cache con redis:8.12.2-alpine, en s01-net y con límite de memoria
+# TODO 3: arranca s01-cache con valkey/valkey:9.2.2-alpine, en s01-net y con límite de memoria
 
 # TODO 4: arranca s01-admin con adminer:5.4.2, en s01-net, publicado en 127.0.0.1:8081
 

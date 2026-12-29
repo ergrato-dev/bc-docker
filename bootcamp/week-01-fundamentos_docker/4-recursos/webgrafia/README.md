@@ -32,7 +32,7 @@ Enlaces comprobados el 2026-12-29.
 |---|---|
 | [nginx](https://hub.docker.com/_/nginx) | Dónde van los archivos de la web y cómo se configura |
 | [postgres](https://hub.docker.com/_/postgres) | Qué variables acepta y dónde guarda los datos desde la versión 18 |
-| [redis](https://hub.docker.com/_/redis) | Las etiquetas disponibles y las opciones de arranque |
+| [valkey](https://hub.docker.com/r/valkey/valkey) | Las etiquetas disponibles y las opciones de arranque |
 | [adminer](https://hub.docker.com/_/adminer) | Cómo indicarle el servidor por defecto |
 
 ## Para practicar sin instalar

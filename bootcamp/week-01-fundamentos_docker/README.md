@@ -65,7 +65,7 @@ week-01-fundamentos_docker/
 
 ### Proyecto
 
-[Entorno de desarrollo multiservicio](3-proyecto/README.md): nginx, PostgreSQL, Redis y Adminer en una red propia, con un
+[Entorno de desarrollo multiservicio](3-proyecto/README.md): nginx, PostgreSQL, Valkey y Adminer en una red propia, con un
 script que lo levanta y otro que lo borra. **2,5 h.**
 
 ## ⏱️ Distribución del Tiempo (10 horas)

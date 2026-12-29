@@ -37,7 +37,7 @@ Edita `scripts/deploy.sh` para crear los contenedores con las redes correctas:
 3. **users-service**: app-net + data-net
 4. **products-service**: app-net + data-net
 5. **postgres**: data-net (con password)
-6. **redis**: data-net
+6. **valkey**: data-net
 
 ### Paso 3: Configurar Nginx
 

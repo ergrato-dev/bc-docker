@@ -13,7 +13,7 @@
 | **Nombre**       | Task Manager — Aplicación Multi-Servicio Completa   |
 | **Duración**     | 1.5 horas                                           |
 | **Nivel**        | Intermedio                                          |
-| **Stack**        | Nginx + FastAPI + PostgreSQL + Redis                |
+| **Stack**        | Nginx + FastAPI + PostgreSQL + Valkey                |
 
 ---
 
@@ -38,7 +38,7 @@ Construirás una aplicación de gestión de tareas (*Task Manager*) con:
 | `nginx`       | nginx:alpine    | 8080:80  | Reverse proxy + archivos estáticos |
 | `api`         | build local     | (interno)| API REST (FastAPI)               |
 | `db`          | postgres:16     | (interno)| Base de datos principal          |
-| `cache`       | redis:7-alpine  | (interno)| Cache de sesiones y contador     |
+| `cache`       | valkey/valkey:9.2.2-alpine  | (interno)| Cache de sesiones y contador     |
 
 ---
 
@@ -80,7 +80,7 @@ task-manager/
 
 Todos los servicios deben tener `healthcheck`:
 - **db**: `pg_isready` 
-- **cache**: `redis-cli ping`
+- **cache**: `valkey-cli ping`
 - **api**: endpoint `/health`
 - **nginx**: `wget` o `curl` al status endpoint
 
@@ -100,7 +100,7 @@ La API debe implementar al menos:
 | `/health`     | GET    | Estado del servicio                          |
 | `/tasks`      | GET    | Listar tareas (puede ser mock)               |
 | `/tasks`      | POST   | Crear tarea                                  |
-| `/stats`      | GET    | Estadísticas usando Redis (`incr`)           |
+| `/stats`      | GET    | Estadísticas usando Valkey (`incr`)           |
 
 ### 6. Override para Desarrollo
 
@@ -124,7 +124,7 @@ import os
 
 app = FastAPI(title="Task Manager API")
 
-# TODO: Agregar conexión a Redis
+# TODO: Agregar conexión a Valkey
 # TODO: Agregar conexión a PostgreSQL
 
 @app.get("/")
@@ -152,7 +152,7 @@ def create_task(title: str):
 
 @app.get("/stats")
 def get_stats():
-    # TODO: Incrementar visitas en Redis y retornar
+    # TODO: Incrementar visitas en Valkey y retornar
     return {"visits": 0, "source": "pending"}
 ```
 
@@ -185,8 +185,8 @@ services:
     # TODO: agregar networks (solo internal)
 
   cache:
-    image: redis:7-alpine
-    # TODO: agregar healthcheck con redis-cli ping
+    image: valkey/valkey:9.2.2-alpine
+    # TODO: agregar healthcheck con valkey-cli ping
     # TODO: agregar networks (solo internal)
 
 # TODO: Definir volúmenes nombrados

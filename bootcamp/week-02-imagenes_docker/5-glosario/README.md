@@ -1,56 +1,110 @@
-# 📖 Glosario Semana 02: Imágenes Docker
+# 📖 Glosario — Semana 02
 
-## Términos Clave
+Los términos nuevos, en orden alfabético. Capa, digest, etiqueta, índice y manifiesto están en el
+[glosario de la semana 01](../../week-01-fundamentos_docker/5-glosario/README.md).
 
-| Término               | Definición                                                                                                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **ADD**               | Instrucción de Dockerfile similar a COPY pero con capacidad de descargar URLs y extraer archivos comprimidos automáticamente. Se recomienda usar COPY excepto para extracción. |
-| **Alpine**            | Distribución Linux ultraligera (~5 MB) popular como imagen base Docker. Usa `musl` en lugar de `glibc` y `apk` como gestor de paquetes.                                        |
-| **ARG**               | Instrucción de Dockerfile que define variables disponibles solo durante el build. Se pasan con `--build-arg` en `docker build`.                                                |
-| **Build Context**     | Conjunto de archivos y directorios enviados al daemon Docker para construir una imagen. Se define con el path en `docker build`.                                               |
-| **Cache (Build)**     | Sistema que reutiliza capas previamente construidas si las instrucciones y archivos no han cambiado, acelerando builds posteriores.                                            |
-| **CMD**               | Instrucción de Dockerfile que define el comando por defecto al iniciar un contenedor. Puede ser sobrescrito en `docker run`.                                                   |
-| **COPY**              | Instrucción de Dockerfile para copiar archivos del build context a la imagen. Preferida sobre ADD para archivos locales.                                                       |
-| **Dangling Image**    | Imagen sin tag (aparece como `<none>:<none>`), generalmente resultado de rebuilds. Se limpian con `docker image prune`.                                                        |
-| **Digest**            | Identificador único e inmutable de una imagen basado en hash SHA256 de su contenido. Garantiza reproducibilidad exacta.                                                        |
-| **Distroless**        | Imágenes de Google que contienen solo la aplicación y sus dependencias, sin shell ni herramientas del sistema. Máxima seguridad.                                               |
-| **.dockerignore**     | Archivo que especifica qué archivos excluir del build context, similar a .gitignore. Reduce tamaño y tiempo de build.                                                          |
-| **Dockerfile**        | Archivo de texto con instrucciones para construir una imagen Docker. Por convención se nombra `Dockerfile` sin extensión.                                                      |
-| **ENTRYPOINT**        | Instrucción de Dockerfile que define el ejecutable principal del contenedor. Más difícil de sobrescribir que CMD.                                                              |
-| **ENV**               | Instrucción de Dockerfile para definir variables de entorno disponibles en build y runtime.                                                                                    |
-| **EXPOSE**            | Instrucción de Dockerfile que documenta qué puertos usa la aplicación. No abre puertos realmente (es informativo).                                                             |
-| **FROM**              | Primera instrucción obligatoria de un Dockerfile. Define la imagen base sobre la cual se construye.                                                                            |
-| **HEALTHCHECK**       | Instrucción de Dockerfile que define cómo verificar si el contenedor está funcionando correctamente.                                                                           |
-| **Image ID**          | Identificador único de una imagen basado en el hash SHA256 de su configuración y capas.                                                                                        |
-| **Image Layer**       | Capa individual de una imagen Docker. Cada instrucción de Dockerfile que modifica el filesystem crea una capa.                                                                 |
-| **LABEL**             | Instrucción de Dockerfile para añadir metadatos a la imagen en formato clave-valor.                                                                                            |
-| **Layer Caching**     | Mecanismo que reutiliza capas sin cambios para acelerar builds. El orden de instrucciones afecta su efectividad.                                                               |
-| **Multi-stage Build** | Técnica de Dockerfile que usa múltiples `FROM` para separar etapas de build y producción, reduciendo tamaño final.                                                             |
-| **OCI**               | Open Container Initiative. Estándar de la industria para formatos de imágenes y runtimes de contenedores.                                                                      |
-| **Registry**          | Servicio para almacenar y distribuir imágenes Docker. Ejemplos: Docker Hub, GitHub Container Registry, Amazon ECR.                                                             |
-| **RUN**               | Instrucción de Dockerfile que ejecuta comandos durante la construcción de la imagen. Cada RUN crea una nueva capa.                                                             |
-| **Scratch**           | Imagen base vacía de Docker. Usada para aplicaciones compiladas estáticamente que no necesitan sistema operativo.                                                              |
-| **Slim**              | Variante de imagen base reducida (ej: `python:3.12-slim`). Incluye lo mínimo necesario, sin herramientas extra.                                                                |
-| **Tag**               | Etiqueta que identifica una versión específica de una imagen (ej: `nginx:1.25-alpine`). `latest` es el tag por defecto.                                                        |
-| **USER**              | Instrucción de Dockerfile que establece el usuario para ejecutar instrucciones posteriores y el contenedor.                                                                    |
-| **WORKDIR**           | Instrucción de Dockerfile que establece el directorio de trabajo para instrucciones posteriores. Lo crea si no existe.                                                         |
+## A
+
+**Alpine**: distribución de Linux mínima que usa musl y el gestor de paquetes `apk`. Muy usada como imagen base.
+
+**ARG**: variable que existe solo durante la construcción. Queda escrita en el historial de la imagen.
+
+## B
+
+**Base, imagen**: la imagen de la que parte la tuya con `FROM`. Heredas sus archivos y su configuración.
+
+**BuildKit**: el motor de construcción de Docker. Interpreta el Dockerfile, gestiona la caché y ejecuta en paralelo lo que puede.
+
+## C
+
+**Caché de build**: resultados de pasos anteriores que se reutilizan si la instrucción y sus entradas no cambiaron.
+
+**CMD**: programa o argumentos por defecto. Lo que escribes tras el nombre de la imagen en `docker run` lo reemplaza.
+
+**Configuración de la imagen**: documento JSON que dice cómo arrancar: programa, variables, usuario y carpeta de trabajo.
+
+**Contexto de build**: los archivos que la construcción puede pedir. Es la carpeta que pasas al final de `docker build`.
+
+**Copy-on-write**: técnica que copia un archivo a la capa de escritura solo cuando se modifica.
+
+**Corepack**: programa que instalaba pnpm y otros gestores. Node dejó de incluirlo en la versión 25.
+
+## D
+
+**Distroless**: imágenes con lo justo para ejecutar un programa, sin shell ni gestor de paquetes.
+
+**.dockerignore**: archivo con las reglas que dejan fuera del contexto lo que no debe entrar. Gana la última regla que coincide.
+
+**Dockerfile**: archivo de texto con las instrucciones para construir una imagen.
+
+## E
+
+**ENTRYPOINT**: programa fijo de la imagen. `CMD` le aporta los argumentos por defecto.
+
+**ENV**: variable que existe al construir y también en el contenedor. Se lee en la configuración de la imagen.
+
+**Etapa**: cada tramo de un Dockerfile que empieza con `FROM`.
+
+**EXPOSE**: anota en qué puerto escucha la aplicación. No publica nada.
+
+## F
+
+**Forma exec**: instrucción escrita como lista JSON. Se ejecuta sin un shell por medio.
+
+**Forma shell**: instrucción escrita como texto. Docker la envuelve en `/bin/sh -c`.
+
+## G
+
+**glibc**: la biblioteca de C de Debian, Ubuntu y la mayoría de distribuciones.
+
+## H
+
+**hadolint**: linter que revisa un Dockerfile y señala malas prácticas.
+
+**HEALTHCHECK**: comando que Docker ejecuta dentro del contenedor para saber si responde. Solo informa; no reinicia.
+
+## L
+
+**LABEL**: metadato de la imagen en forma de clave y valor.
+
+**Lista de permitidos**: `.dockerignore` que lo excluye todo y vuelve a incluir lo necesario.
+
+**Lock, archivo de**: registro de las versiones exactas de todas las dependencias: `pnpm-lock.yaml`, `uv.lock`.
+
+## M
+
+**Multi-stage**: Dockerfile con varias etapas del que solo se publica la última.
+
+**musl**: la biblioteca de C de Alpine. Un binario enlazado contra glibc no funciona con ella.
+
+## P
+
+**PID 1**: el primer proceso de un contenedor. Recibe las señales de `docker stop`, y el kernel ignora las que no captura.
+
+## S
+
+**scratch**: imagen vacía. Sirve de base a binarios que no necesitan ningún otro archivo.
+
+**SIGKILL**: señal que termina un proceso sin que pueda evitarlo. Deja el código 137.
+
+**SIGTERM**: señal que pide a un proceso que termine. Puede capturarla para cerrar en orden.
+
+**slim**: variante de una imagen de Debian con lo mínimo, sin compiladores.
+
+**Superficie de ataque**: todo lo que un atacante podría aprovechar. Cada herramienta que sobra en la imagen la aumenta.
+
+## U
+
+**USER**: usuario con el que se ejecutan los `RUN` siguientes y el proceso final.
+
+## W
+
+**Whiteout**: marcador que oculta un archivo de una capa inferior. El original sigue en la imagen.
+
+**WORKDIR**: carpeta de trabajo de las instrucciones siguientes y del contenedor. Si no existe, se crea.
 
 ---
 
-## 📊 Comparativa de Imágenes Base
-
-| Tipo           | Ejemplo                    | Tamaño  | Uso                               |
-| -------------- | -------------------------- | ------- | --------------------------------- |
-| **Full**       | `node:22`                  | ~1 GB   | Desarrollo, máxima compatibilidad |
-| **Slim**       | `node:22-slim`             | ~200 MB | Producción general                |
-| **Alpine**     | `node:22-alpine`           | ~140 MB | Producción optimizada             |
-| **Distroless** | `gcr.io/distroless/nodejs` | ~100 MB | Máxima seguridad                  |
-| **Scratch**    | `scratch`                  | 0 B     | Binarios estáticos                |
-
----
-
-## 🔗 Navegación
-
-| Recursos                      | Índice                       |
-| ----------------------------- | ---------------------------- |
-| [📚 Recursos](../4-recursos/) | [🏠 Semana 02](../README.md) |
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Webgrafía](../4-recursos/webgrafia/README.md) | [Índice del bootcamp](../../README.md) |

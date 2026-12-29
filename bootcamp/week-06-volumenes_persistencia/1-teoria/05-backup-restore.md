@@ -199,7 +199,7 @@ backup_volume() {
 
 # Hacer backup de volúmenes críticos
 backup_volume "datos-postgres"
-backup_volume "datos-redis"
+backup_volume "datos-valkey"
 backup_volume "app-uploads"
 
 # Eliminar backups más antiguos que RETENTION_DAYS
@@ -233,7 +233,7 @@ services:
     image: alpine
     volumes:
       - datos-postgres:/data/postgres:ro
-      - datos-redis:/data/redis:ro
+      - datos-valkey:/data/valkey:ro
       - ./backups:/backups
       - ./scripts/backup.sh:/backup.sh:ro
     entrypoint: crond -f -d 8

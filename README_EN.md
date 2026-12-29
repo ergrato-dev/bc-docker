@@ -55,7 +55,7 @@ This material was developed with the assistance of generative AI. The bootcamp a
 | Week | Topic | Status |
 |:--:|---|:--:|
 | [01](bootcamp/week-01-fundamentos_docker/README.md) | [Docker fundamentals](bootcamp/week-01-fundamentos_docker/README.md) | ✅ |
-| 02 | Images and Dockerfile | ⬜ |
+| [02](bootcamp/week-02-imagenes_docker/README.md) | [Images and Dockerfile](bootcamp/week-02-imagenes_docker/README.md) | ✅ |
 | 03 | BuildKit: cache, secrets, multi-platform and bake | ⬜ |
 | 04 | Container management | ⬜ |
 | 05 | Docker networking | ⬜ |

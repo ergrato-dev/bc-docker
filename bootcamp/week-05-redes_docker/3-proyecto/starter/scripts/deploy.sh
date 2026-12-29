@@ -106,19 +106,19 @@ echo "📦 Desplegando postgres..."
 #   ... completar ...
 
 # -----------------------------------------------------------------------------
-# Redis
+# Valkey
 # Redes: data-net (SOLO)
 # -----------------------------------------------------------------------------
-echo "📦 Desplegando redis..."
+echo "📦 Desplegando valkey..."
 
-# TODO: Crear contenedor redis
-# - Nombre: redis
+# TODO: Crear contenedor valkey
+# - Nombre: valkey
 # - Red: data-net (SOLO esta red)
 # - Alias: cache
-# - Imagen: redis:alpine
+# - Imagen: valkey/valkey:9.2.2-alpine
 
 # docker run -d \
-#   --name redis \
+#   --name valkey \
 #   ... completar ...
 
 # -----------------------------------------------------------------------------

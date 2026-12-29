@@ -160,7 +160,7 @@ docker stop cpu-low cpu-high cpu-pinned
 # TODO: Crear contenedores de prueba
 docker run -d --name web1 --memory=128m --cpus=0.5 nginx:alpine
 docker run -d --name web2 --memory=128m --cpus=0.5 nginx:alpine
-docker run -d --name cache --memory=256m --cpus=0.25 redis:alpine
+docker run -d --name cache --memory=256m --cpus=0.25 valkey/valkey:9.2.2-alpine
 
 # TODO: Ver stats de todos
 docker stats --no-stream

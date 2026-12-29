@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Un índice apunta a un manifiesto por plataforma, y el manifiesto a la configuración y a las capas</title>
+  <defs>
+    <marker id="m8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8b949e"/></marker>
+    <marker id="m79c0ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#79c0ff"/></marker>
+    <marker id="m3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3fb950"/></marker>
+    <marker id="mf85149" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f85149"/></marker>
+  </defs>
+  <rect width="820" height="340" fill="#0d1117"/>
+  <text x="410" y="34" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Cada pieza apunta a la siguiente por su digest</text>
+  <rect x="30" y="130" width="180" height="80" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="120" y="162" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Índice</text>
+  <text x="120" y="186" fill="#8b949e" font-size="13" text-anchor="middle">uno por etiqueta</text>
+  <rect x="290" y="70" width="210" height="70" rx="8" fill="#161b22" stroke="#79c0ff" stroke-width="1.5"/>
+  <text x="395" y="99" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Manifiesto amd64</text>
+  <text x="395" y="122" fill="#8b949e" font-size="13" text-anchor="middle">qué piezas la forman</text>
+  <rect x="290" y="200" width="210" height="70" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="395" y="229" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Manifiesto arm64</text>
+  <text x="395" y="252" fill="#8b949e" font-size="13" text-anchor="middle">sus propias piezas</text>
+  <path d="M210 155 L286 110" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <path d="M210 185 L286 230" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <rect x="580" y="60" width="210" height="60" rx="8" fill="#161b22" stroke="#d2a8ff" stroke-width="1.5"/>
+  <text x="685" y="85" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Configuración</text>
+  <text x="685" y="106" fill="#8b949e" font-size="13" text-anchor="middle">Cmd, Env, User…</text>
+  <rect x="580" y="140" width="210" height="40" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="685" y="165" fill="#f0f6fc" font-size="14" text-anchor="middle">Capa 1: Alpine</text>
+  <rect x="580" y="190" width="210" height="40" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="685" y="215" fill="#f0f6fc" font-size="14" text-anchor="middle">Capa 2: Node</text>
+  <rect x="580" y="240" width="210" height="40" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="685" y="265" fill="#f0f6fc" font-size="14" text-anchor="middle">Capa 3: tu código</text>
+  <path d="M500 95 L576 90" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <path d="M500 110 L576 158" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <path d="M500 118 L576 206" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <path d="M500 126 L576 252" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <text x="410" y="318" fill="#8b949e" font-size="13" text-anchor="middle">Si cambia un byte de una capa, cambian su digest, el del manifiesto y el del índice</text>
+</svg>

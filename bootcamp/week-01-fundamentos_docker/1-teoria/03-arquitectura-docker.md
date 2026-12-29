@@ -181,7 +181,7 @@ Verificado con Docker 29.10.2, diciembre de 2026.
 - [ ] Sé contar el camino de un `docker run` nombrando las cinco piezas
 - [ ] Sé qué pieza sigue viva junto a mi proceso y cuál termina enseguida
 - [ ] Sé encontrar la causa en un error de varias capas
-- [ ] Sé completar el nombre `redis:8.12.2-alpine` con su registro y su espacio
+- [ ] Sé completar el nombre `valkey/valkey:9.2.2-alpine` con su registro
 - [ ] Sé la diferencia entre etiqueta y digest
 - [ ] Sé qué ganan las herramientas con los estándares OCI
 - [ ] Sé qué almacén de imágenes usa mi instalación

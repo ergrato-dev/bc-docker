@@ -15,7 +15,7 @@ escribiendo o adaptando. Las semanas sin publicar no llevan enlace.
 | Semana | Tema | Estado |
 |:--:|---|:--:|
 | [01](week-01-fundamentos_docker/README.md) | [Fundamentos de Docker](week-01-fundamentos_docker/README.md) | ✅ |
-| 02 | Imágenes y Dockerfile | ⬜ |
+| [02](week-02-imagenes_docker/README.md) | [Imágenes y Dockerfile](week-02-imagenes_docker/README.md) | ✅ |
 | 03 | BuildKit: caché, secretos, multiplataforma y bake | ⬜ |
 | 04 | Gestión de contenedores | ⬜ |
 

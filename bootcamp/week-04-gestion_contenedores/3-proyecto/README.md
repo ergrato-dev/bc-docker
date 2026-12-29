@@ -31,7 +31,7 @@ Eres el administrador de sistemas de una startup. Tu equipo necesita un entorno 
 1. **Web Server** - Nginx sirviendo una página de estado
 2. **API Backend** - Simulado con Alpine + scripts
 3. **Base de Datos** - MySQL con datos de prueba
-4. **Cache** - Redis para mejorar rendimiento
+4. **Cache** - Valkey para mejorar rendimiento
 
 Tu tarea es desplegar, configurar, monitorear y mantener estos servicios.
 
@@ -70,7 +70,7 @@ Tu tarea es desplegar, configurar, monitorear y mantener estos servicios.
 | web      | nginx:alpine | 8080   | 128MB   | 0.5  |
 | api      | alpine:3.21  | 3000   | 256MB   | 1.0  |
 | db       | mysql:8.0    | 3306   | 512MB   | 1.0  |
-| cache    | redis:alpine | 6379   | 128MB   | 0.25 |
+| cache    | valkey/valkey:9.2.2-alpine | 6379   | 128MB   | 0.25 |
 
 ### Configuración requerida
 

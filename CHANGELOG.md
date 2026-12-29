@@ -10,9 +10,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - `CLAUDE.md` como guía de autoría única, índice `bootcamp/README.md` y documentación en `docs/`
 - `scripts/verificar.py` y su workflow
 - Semana 01 adaptada a Docker 29: 5 teorías, 5 prácticas ejecutadas y proyecto multiservicio con `up.sh` y `down.sh`
+- Semana 02 reescrita: 6 teorías, 5 prácticas ejecutadas y proyecto de API en Node con pnpm, en dos etapas y sin root
 
 ### Changed
 
+- La caché de todas las semanas usa Valkey 9.2.2
 - Renumeración: las antiguas semanas 03-07 pasan a 04-08, la 08 a 11, la 09 a 15 y la 10 a 16
 - `2-ejercicios/` pasa a llamarse `2-practicas/`
 - `README-EN.md` pasa a `README_EN.md`

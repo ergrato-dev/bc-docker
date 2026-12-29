@@ -1,158 +1,129 @@
-# 🐳 Semana 02: Imágenes Docker
+# Semana 02 — Imágenes y Dockerfile
 
-<p align="center">
-  <img src="0-assets/week-02-header.svg" alt="Semana 02 - Imágenes Docker" width="600">
-</p>
+> Hasta ahora ejecutabas imágenes de otros. Esta semana construyes las tuyas y aprendes a distinguir una que funciona de una que
+> puedes poner en producción: pequeña, sin root, rápida de reconstruir y sin secretos dentro.
 
-## 🎯 Objetivos de Aprendizaje
+## 🎯 Objetivos de la Semana
 
-Al finalizar esta semana, serás capaz de:
+Al terminar la semana eres capaz de:
 
-- ✅ Comprender la estructura y capas de una imagen Docker
-- ✅ Escribir Dockerfiles eficientes y optimizados
-- ✅ Aplicar multi-stage builds para reducir tamaño
-- ✅ Gestionar tags y versiones de imágenes
-- ✅ Publicar imágenes en Docker Hub
-- ✅ Usar .dockerignore correctamente
+- Explicar de qué piezas está hecha una imagen y por qué borrar un archivo no la adelgaza
+- Escribir un Dockerfile con las instrucciones básicas y localizar el paso que falla
+- Conseguir que un contenedor pare al instante, y explicar por qué otros tardan diez segundos
+- Evitar que un secreto llegue a una imagen, y demostrar dónde queda si llega
+- Ordenar un Dockerfile para que cambiar el código no reinstale las dependencias
+- Separar construcción y ejecución con multi-stage, y elegir la imagen base con argumentos
 
----
+## 📋 Prerrequisitos
 
-## 📚 Requisitos Previos
+| Necesitas | Dónde se aprende |
+|---|---|
+| Ejecutar, publicar, parar y borrar contenedores | [Semana 01, práctica 03](../week-01-fundamentos_docker/2-practicas/03-ciclo-basico-con-nginx.md) |
+| Distinguir etiqueta y digest, y leer `docker history` | [Semana 01, práctica 02](../week-01-fundamentos_docker/2-practicas/02-explorar-imagenes.md) |
+| Interpretar códigos de salida | [Semana 01, teoría 05](../week-01-fundamentos_docker/1-teoria/05-comandos-esenciales.md) |
+| `jq`, `curl` y unos 5 GB libres | [Preparar el entorno](../../docs/setup-entorno.md) |
 
-Antes de comenzar esta semana, debes:
-
-- ✅ Completar la Semana 01 (Fundamentos)
-- ✅ Tener Docker instalado y funcionando
-- ✅ Conocer los comandos básicos de Docker
-
----
+No necesitas Node, Go, Python, pnpm ni uv en tu equipo: todo se construye en contenedores.
 
 ## 🗂️ Estructura de la Semana
 
 ```
 week-02-imagenes_docker/
-├── README.md                    # Este archivo
-├── rubrica-evaluacion.md        # Criterios de evaluación
-├── 0-assets/                    # Recursos visuales (SVG)
+├── README.md
+├── rubrica-evaluacion.md
+├── 0-assets/                      5 diagramas SVG
+├── 1-teoria/                      6 archivos, uno por concepto
+├── 2-practicas/                   5 prácticas guiadas
+├── 3-proyecto/
 │   ├── README.md
-│   ├── 01-sistema-capas.svg
-│   ├── 02-multi-stage-build.svg
-│   ├── 03-dockerfile-flujo.svg
-│   ├── 04-build-cache.svg
-│   └── 05-build-context.svg
-├── 1-teoria/                    # Material teórico
-│   ├── 01-anatomia-imagen.md
-│   ├── 02-dockerfile-basico.md
-│   ├── 03-dockerfile-avanzado.md
-│   ├── 04-build-context.md
-│   └── 05-optimizacion.md
-├── 2-practicas/                # Ejercicios guiados
-│   ├── README.md
-│   ├── 01-primera-imagen/
-│   ├── 02-variables-argumentos/
-│   ├── 03-copiando-archivos/
-│   ├── 04-multi-stage/
-│   └── 05-optimizacion-capas/
-├── 3-proyecto/                  # Proyecto semanal
-│   ├── README.md
-│   ├── starter/
-├── 4-recursos/                  # Material adicional
-│   ├── README.md
-│   ├── ebooks-free/
-│   ├── videografia/
-│   └── webgrafia/
-└── 5-glosario/                  # Términos clave
-    └── README.md
+│   └── starter/                   API en Node, Dockerfile y .dockerignore con TODO
+├── 4-recursos/{ebooks-free,videografia,webgrafia}/README.md
+└── 5-glosario/README.md
 ```
-
----
 
 ## 📝 Contenidos
 
-### 📚 Teoría
+### Teoría
 
-| #   | Tema                   | Duración | Archivo                                                         |
-| --- | ---------------------- | -------- | --------------------------------------------------------------- |
-| 1   | Anatomía de una Imagen | 20 min   | [01-anatomia-imagen.md](1-teoria/01-anatomia-imagen.md)         |
-| 2   | Dockerfile Básico      | 25 min   | [02-dockerfile-basico.md](1-teoria/02-dockerfile-basico.md)     |
-| 3   | Dockerfile Avanzado    | 25 min   | [03-dockerfile-avanzado.md](1-teoria/03-dockerfile-avanzado.md) |
-| 4   | Build Context          | 20 min   | [04-build-context.md](1-teoria/04-build-context.md)             |
-| 5   | Optimización           | 30 min   | [05-optimizacion.md](1-teoria/05-optimizacion.md)               |
+| # | Archivo | Qué aprendes | Tiempo |
+|:--:|---|---|:--:|
+| 01 | [Anatomía de una imagen](1-teoria/01-anatomia-imagen.md) | Índice, manifiesto, configuración, capas y copy-on-write | 25 min |
+| 02 | [Dockerfile básico](1-teoria/02-dockerfile-basico.md) | Las seis instrucciones, y leer un build y sus errores | 25 min |
+| 03 | [Arranque, usuario y salud](1-teoria/03-arranque-usuario-y-salud.md) | `ENTRYPOINT`, señales, `ARG`, `ENV`, `USER` y `HEALTHCHECK` | 30 min |
+| 04 | [Contexto de build y .dockerignore](1-teoria/04-contexto-de-build.md) | Qué puede entrar en una imagen y cómo limitarlo | 20 min |
+| 05 | [Orden de capas y caché](1-teoria/05-capas-y-cache.md) | Qué se reutiliza y cómo ordenar para aprovecharlo | 20 min |
+| 06 | [Multi-stage e imagen base](1-teoria/06-multi-stage-e-imagen-base.md) | Construir en una etapa, publicar otra y elegir la base | 30 min |
 
-### 💻 Ejercicios Guiados
+### Prácticas
 
-| #   | Ejercicio              | Duración | Carpeta                                                           |
-| --- | ---------------------- | -------- | ----------------------------------------------------------------- |
-| 1   | Primera Imagen         | 30 min   | [01-primera-imagen/](2-practicas/01-primera-imagen/)             |
-| 2   | Variables y Argumentos | 30 min   | [02-variables-argumentos/](2-practicas/02-variables-argumentos/) |
-| 3   | Copiando Archivos      | 30 min   | [03-copiando-archivos/](2-practicas/03-copiando-archivos/)       |
-| 4   | Multi-Stage Build      | 40 min   | [04-multi-stage/](2-practicas/04-multi-stage/)                   |
-| 5   | Optimización de Capas  | 30 min   | [05-optimizacion-capas/](2-practicas/05-optimizacion-capas/)     |
+| # | Archivo | Qué haces | Tiempo |
+|:--:|---|---|:--:|
+| 01 | [Primera imagen](2-practicas/01-primera-imagen.md) | Escribir, construir, ejecutar y romper un Dockerfile | 45 min |
+| 02 | [Variables, argumentos y señales](2-practicas/02-variables-y-senales.md) | Encontrar un secreto y medir cuatro formas de parar | 1 h |
+| 03 | [Contexto y .dockerignore](2-practicas/03-contexto-y-dockerignore.md) | Recuperar un `.env` borrado y evitar que entre | 45 min |
+| 04 | [Multi-stage con Go](2-practicas/04-multi-stage-con-go.md) | Bajar de 490 a 15 MB y ver qué se rompe con 8 | 1 h |
+| 05 | [Optimizar Python con uv](2-practicas/05-optimizar-python-con-uv.md) | Medir tamaño y tiempo en cuatro versiones | 1 h |
 
-### 🚀 Proyecto Semanal
+### Proyecto
 
-**API REST Optimizada**
+[API optimizada y sin root](3-proyecto/README.md): una API REST en Node con pnpm, en dos etapas, sin privilegios, con comprobación de
+salud y parada limpia. **2,5 h.**
 
-Crear una imagen Docker optimizada para una API REST Node.js, aplicando multi-stage builds, usuario no-root y buenas prácticas.
+## ⏱️ Distribución del Tiempo (10 horas)
 
-📁 [Ver instrucciones del proyecto](3-proyecto/README.md)
+| Actividad | Horas |
+|---|:--:|
+| Teoría (6 archivos) | 2.5 |
+| Práctica 01 — Primera imagen | 0.75 |
+| Práctica 02 — Variables, argumentos y señales | 1 |
+| Práctica 03 — Contexto y .dockerignore | 0.75 |
+| Práctica 04 — Multi-stage con Go | 1 |
+| Práctica 05 — Optimizar Python con uv | 1 |
+| Proyecto — API optimizada y sin root | 2.5 |
+| Quiz y recursos | 0.5 |
+| **Total** | **10** |
 
----
+Entre todas, las imágenes de la semana son varios gigabytes. Si tu conexión es lenta, descárgalas antes de la sesión.
 
-## ⏱️ Distribución del Tiempo
+## 🎩 Trucos y atajos
 
-| Actividad     | Tiempo      |
-| ------------- | ----------- |
-| 📖 Teoría     | 2 horas     |
-| 💻 Ejercicios | 2.5 horas   |
-| 🚀 Proyecto   | 1.5 horas   |
-| **Total**     | **6 horas** |
-
----
+- **`docker build --check .`** revisa el Dockerfile en un segundo, sin construir.
+- **Solo el ID**: `docker build -q .` calla todo y escribe el digest. Sirve para encadenar: `docker run --rm $(docker build -q .)`.
+- **Probar un `RUN` antes de escribirlo**: abre la imagen base con `docker run --rm -it node:24.24.0-alpine sh` y prueba ahí. Copia al
+  Dockerfile lo que funcione.
+- **Parar en una etapa**: `docker build --target build -t debug .` y `docker run --rm -it debug sh` te dejan mirar dentro de la etapa de
+  build.
+- **Dockerfile sin archivo**: `printf 'FROM alpine:3.25.1\nRUN id\n' | docker build --progress=plain -` prueba una idea sin crear nada.
+- **Qué pesa**: `docker history --format '{{.Size}}\t{{.CreatedBy}}' s02-api:1.0.0` señala la línea culpable.
 
 ## 📌 Entregables
 
-- [ ] Quiz teórico aprobado (≥70%)
-- [ ] 5 Ejercicios completados
-- [ ] Proyecto semanal funcional (API en contenedor)
-- [ ] Imagen optimizada (< 150MB)
-- [ ] Imagen publicada en Docker Hub (opcional)
+- La tabla del paso 4 de la [práctica 02](2-practicas/02-variables-y-senales.md), con tus explicaciones
+- La tabla de medidas de la [práctica 05](2-practicas/05-optimizar-python-con-uv.md), con tus números
+- El [proyecto](3-proyecto/README.md), con su README y `USO-IA.md`
+- El quiz de la semana
 
----
+## ✅ Verificación
 
-## 🧪 Criterios de Evaluación
+Desde la carpeta de tu proyecto:
 
-| Evidencia       | Peso | Criterio                             |
-| --------------- | ---- | ------------------------------------ |
-| 🧠 Conocimiento | 30%  | Quiz teórico aprobado (≥70%)         |
-| 💪 Desempeño    | 40%  | Ejercicios completados correctamente |
-| 📦 Producto     | 30%  | Proyecto funcional y documentado     |
-
-📋 [Ver rúbrica detallada](rubrica-evaluacion.md)
-
----
-
-## 💡 Conceptos Clave
-
-- **Imagen**: Plantilla inmutable para crear contenedores
-- **Capa (Layer)**: Cada instrucción del Dockerfile crea una capa
-- **Build Context**: Archivos enviados al daemon durante build
-- **Multi-Stage Build**: Múltiples FROM para optimizar imagen final
-- **Tag**: Identificador de versión de una imagen
-- **.dockerignore**: Archivos excluidos del build context
-
----
+```bash
+docker build -q --build-arg APP_VERSION=1.0.0 -t s02-api:1.0.0 . > /dev/null; echo "código $?"
+# código 0
+docker image inspect s02-api:1.0.0 --format '{{.Config.User}} {{json .Config.Cmd}}'
+# 1000:1000 ["node","src/index.js"]
+docker run -d --name s02-api -p 127.0.0.1:3000:3000 s02-api:1.0.0 > /dev/null; sleep 3
+docker inspect s02-api --format '{{.State.Health.Status}}'
+# healthy
+docker stop s02-api > /dev/null; docker inspect s02-api --format '{{.State.ExitCode}}'
+# 0
+docker rm s02-api > /dev/null
+```
 
 ## 🔗 Navegación
 
-| ⬅️ Anterior                       | 🏠 Inicio                   | Siguiente ➡️                      |
-| --------------------------------- | --------------------------- | --------------------------------- |
-| [Semana 01](../week-01-fundamentos_docker/README.md) | [Bootcamp](../../README.md) | [Semana 04](../week-04-gestion_contenedores/README.md) |
-
 ---
 
-## 📚 Recursos Adicionales
-
-- [Dockerfile Reference](https://docs.docker.com/reference/dockerfile/)
-- [Best practices for writing Dockerfiles](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
-- [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Índice del bootcamp](../README.md) | [Anatomía de una imagen](1-teoria/01-anatomia-imagen.md) |

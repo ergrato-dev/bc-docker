@@ -21,7 +21,7 @@
   <text x="740" y="280" fill="#8b949e" font-size="13" text-anchor="middle">PostgreSQL, puerto 5432</text>
   <rect x="640" y="100" width="200" height="70" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
   <text x="740" y="130" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">s01-cache</text>
-  <text x="740" y="150" fill="#8b949e" font-size="13" text-anchor="middle">Redis, puerto 6379</text>
+  <text x="740" y="150" fill="#8b949e" font-size="13" text-anchor="middle">Valkey, puerto 6379</text>
   <path d="M190 112 H326" fill="none" stroke="#79c0ff" stroke-width="2" marker-end="url(#a79c0ff)"/>
   <text x="236" y="102" fill="#8b949e" font-size="13" text-anchor="middle">8080</text>
   <path d="M105 144 V265 H326" fill="none" stroke="#79c0ff" stroke-width="2" marker-end="url(#a79c0ff)"/>

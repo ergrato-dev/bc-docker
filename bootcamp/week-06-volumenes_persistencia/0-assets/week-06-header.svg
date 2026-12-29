@@ -58,7 +58,7 @@
   <rect x="40" y="52" width="120" height="16" rx="4" fill="#16a085" opacity="0.85">
     <animate attributeName="y" values="52;46;52" dur="2.5s" repeatCount="indefinite"/>
   </rect>
-  <text x="100" y="95" font-family="monospace" font-size="11" fill="white" text-anchor="middle">redis-cache</text>
+  <text x="100" y="95" font-family="monospace" font-size="11" fill="white" text-anchor="middle">valkey-cache</text>
   <text x="100" y="111" font-family="monospace" font-size="10" fill="#a8f0c6" text-anchor="middle">named volume</text>
 
   <!-- Arrow: Volumes to Container -->
@@ -73,7 +73,7 @@
   <text x="360" y="101" font-family="Arial, sans-serif" font-size="13" fill="white" text-anchor="middle" font-weight="bold">🐳 Contenedor</text>
   <text x="360" y="135" font-family="monospace" font-size="11" fill="#a0c4ff" text-anchor="middle">/var/lib/postgresql</text>
   <text x="360" y="155" font-family="monospace" font-size="11" fill="#a0c4ff" text-anchor="middle">/var/www/uploads</text>
-  <text x="360" y="175" font-family="monospace" font-size="11" fill="#a0c4ff" text-anchor="middle">/data (redis)</text>
+  <text x="360" y="175" font-family="monospace" font-size="11" fill="#a0c4ff" text-anchor="middle">/data (valkey)</text>
   <text x="360" y="202" font-family="monospace" font-size="10" fill="#666" text-anchor="middle">Capa efímera (desaparece)</text>
 
   <!-- Main title area -->

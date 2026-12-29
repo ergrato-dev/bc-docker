@@ -1,23 +1,17 @@
-# 📖 E-books Gratuitos - Semana 02
+# 📚 eBooks gratuitos — Semana 02
 
-## 📚 Libros y Guías Recomendadas
+Todos se leen gratis. Enlaces comprobados el 2026-12-29.
 
-### Docker
+| Recurso | Idioma | Por qué vale la pena |
+|---|:--:|---|
+| [The Docker Handbook](https://www.freecodecamp.org/news/the-docker-handbook/) — Farhan Hasin Chowdhury, freeCodeCamp | Inglés | Sus capítulos sobre imágenes construyen una paso a paso y la reducen con multi-stage |
+| [Build and share your own images](https://docs.docker.com/learn/paths/build-and-share-your-own-images/) — Docker | Inglés | La ruta oficial, por lecciones cortas. Buena para repasar capas y caché con otros ejemplos |
+| [Docker packaging for Python](https://pythonspeed.com/docker/) — Itamar Turner-Trauring | Inglés | Una guía por artículos, solo de Python. Amplía la práctica 05 |
 
-| Título           | Autor          | Enlace                                        |
-| ---------------- | -------------- | --------------------------------------------- |
-| Docker Deep Dive | Nigel Poulton  | [Leanpub](https://leanpub.com/dockerdeepdive) |
-| The Docker Book  | James Turnbull | [dockerbook.com](https://dockerbook.com/)     |
-
-### Contenedores en General
-
-| Título             | Descripción                    |
-| ------------------ | ------------------------------ |
-| Docker Handbook    | Guía completa de freeCodeCamp  |
-| Container Security | O'Reilly (capítulos gratuitos) |
+Parte de este material es anterior a BuildKit, a uv y a pnpm. Quédate con las ideas y escribe los comandos como en las prácticas.
 
 ---
 
-## 📝 Nota
-
-Algunos recursos pueden requerir registro gratuito para acceder.
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Rúbrica de evaluación](../../rubrica-evaluacion.md) | [Videografía](../videografia/README.md) |

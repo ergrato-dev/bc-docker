@@ -28,10 +28,10 @@ docker network create app-net
 docker volume create db-data
 docker run -d --name postgres --network app-net -v db-data:/var/lib/postgresql/data \
   -e POSTGRES_PASSWORD=secreto -e POSTGRES_DB=app postgres:16-alpine
-docker run -d --name redis --network app-net redis:7-alpine
+docker run -d --name valkey --network app-net valkey/valkey:9.2.2-alpine
 docker run -d --name api --network app-net -p 3000:3000 \
   -e DATABASE_URL=postgres://postgres:secreto@postgres/app \
-  -e REDIS_URL=redis://redis:6379 mi-api:1.0
+  -e VALKEY_URL=valkey://valkey:6379 mi-api:1.0
 ```
 
 Con Compose:

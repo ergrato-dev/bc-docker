@@ -311,7 +311,7 @@ docker run -d --name app \
 docker run -d --name cache \
     --memory=1g \
     --cpus=0.5 \
-    redis
+    valkey
 ```
 
 ### Ambiente de desarrollo vs producción

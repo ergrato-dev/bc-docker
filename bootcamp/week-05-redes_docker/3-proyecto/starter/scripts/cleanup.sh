@@ -12,7 +12,7 @@ echo "🧹 Limpiando recursos..."
 # -----------------------------------------------------------------------------
 echo "📦 Deteniendo contenedores..."
 
-CONTAINERS="nginx api-gateway users-service products-service postgres redis"
+CONTAINERS="nginx api-gateway users-service products-service postgres valkey"
 
 for container in $CONTAINERS; do
     # TODO: Detener y eliminar cada contenedor
@@ -47,7 +47,7 @@ echo ""
 echo "📋 Estado actual:"
 echo ""
 echo "Contenedores:"
-docker ps -a --filter "name=nginx|api-gateway|users-service|products-service|postgres|redis" --format "table {{.Names}}\t{{.Status}}" 2>/dev/null || echo "  Ninguno"
+docker ps -a --filter "name=nginx|api-gateway|users-service|products-service|postgres|valkey" --format "table {{.Names}}\t{{.Status}}" 2>/dev/null || echo "  Ninguno"
 
 echo ""
 echo "Redes:"

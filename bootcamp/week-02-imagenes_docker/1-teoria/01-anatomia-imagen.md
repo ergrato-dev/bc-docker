@@ -1,228 +1,196 @@
-# 📚 Anatomía de una Imagen Docker
+# Anatomía de una imagen
 
-## 🎯 Objetivos de Aprendizaje
+> Una imagen no es un archivo enorme, sino una lista de piezas pequeñas identificadas por su hash. Entender esas piezas
+> explica por qué una descarga dice «Already exists», por qué borrar no adelgaza y por qué cien contenedores comparten disco.
 
-Al finalizar esta sección, serás capaz de:
+![Dos contenedores comparten las mismas capas de solo lectura y cada uno tiene su propia capa de escritura](../0-assets/01-capas-y-escritura.svg)
 
-- Comprender qué es una imagen Docker
-- Entender el sistema de capas (layers)
-- Diferenciar entre imagen y contenedor
-- Conocer cómo se almacenan y comparten las capas
+## 🎯 Objetivos
 
----
+Al terminar este archivo eres capaz de:
 
-## 🤔 ¿Qué es una Imagen Docker?
+- Nombrar las cuatro piezas de una imagen: índice, manifiesto, configuración y capas
+- Explicar qué guarda una capa y qué no
+- Predecir qué pasa en el disco cuando un contenedor lee, modifica o borra un archivo de su imagen
+- Demostrar que un archivo borrado en una capa posterior sigue dentro de la imagen
+- Distinguir el tamaño que se descarga del que se ocupa
 
-Una **imagen Docker** es una plantilla de **solo lectura** que contiene todo lo necesario para ejecutar una aplicación:
+## 1. Qué problema resuelve
 
-| Componente        | Descripción                                          |
-| ----------------- | ---------------------------------------------------- |
-| **Sistema base**  | Sistema operativo mínimo (Alpine, Ubuntu, Debian...) |
-| **Dependencias**  | Librerías, paquetes, runtime                         |
-| **Código**        | Tu aplicación                                        |
-| **Configuración** | Variables de entorno, archivos de config             |
-| **Metadatos**     | Instrucciones de ejecución (CMD, ENTRYPOINT)         |
+Tienes diez servicios de Node en un servidor. Cada uno necesita Alpine y Node, unos 180 MB sin comprimir. Si cada imagen fuera
+un archivo cerrado, ocuparías diez veces lo mismo, y cada despliegue volvería a descargarlo todo para cambiar unas líneas
+de código.
 
-> 💡 **Analogía**: Una imagen es como una **receta de cocina** - define todos los ingredientes y pasos, pero no es el plato final. El **contenedor** es el plato cocinado.
+La solución es partir la imagen en **capas**. Lo común se guarda una vez y se comparte. Al publicar una versión nueva
+viajan solo las capas que cambiaron, que suelen ser unos kilobytes.
 
----
+En la [semana 01](../../week-01-fundamentos_docker/2-practicas/02-explorar-imagenes.md) viste las capas desde fuera, con
+`docker history`. Aquí ves de qué están hechas.
 
-## 📊 Sistema de Capas (Layers)
+## 2. Cómo funciona
 
-![Sistema de Capas de Docker](../0-assets/01-sistema-capas.svg)
+### Las cuatro piezas
 
-### ¿Qué son las Capas?
+![Un índice apunta a un manifiesto por plataforma; el manifiesto, a una configuración y a una lista de capas](../0-assets/02-indice-manifiesto-capas.svg)
 
-Las imágenes Docker están compuestas por **capas apiladas**, donde cada capa representa un cambio o instrucción del Dockerfile.
+| Pieza | Qué contiene | Formato |
+|---|---|---|
+| **Índice** | Un manifiesto por plataforma: `linux/amd64`, `linux/arm64`… | JSON |
+| **Manifiesto** | El digest de la configuración y el de cada capa, en orden | JSON |
+| **Configuración** | Cómo arrancar (`Cmd`, `Entrypoint`, `Env`, `User`, `WorkingDir`) y el historial | JSON |
+| **Capa** | Un conjunto de archivos añadidos, cambiados o borrados | tar, normalmente comprimido con gzip |
 
-| Capa | Instrucción           | Tamaño | Descripción                     |
-| ---- | --------------------- | ------ | ------------------------------- |
-| 5    | `CMD`                 | 0 B    | Comando de inicio (metadata)    |
-| 4    | `COPY app.js`         | 2 KB   | Código de la aplicación         |
-| 3    | `RUN pnpm install`    | 50 MB  | Dependencias instaladas         |
-| 2    | `WORKDIR /app`        | 0 B    | Cambio de directorio (metadata) |
-| 1    | `FROM node:22-alpine` | 180 MB | Imagen base                     |
+Cada pieza se guarda con el `sha256` de su contenido como nombre. Las de arriba apuntan a las de abajo por ese hash. Si cambia
+un byte de una capa, cambian el digest de la capa, el del manifiesto y el del índice. Por eso un digest identifica la imagen
+completa.
 
-### Características de las Capas
+Este es un manifiesto real, recortado:
 
-| Característica    | Descripción                                                |
-| ----------------- | ---------------------------------------------------------- |
-| **Solo lectura**  | Una vez creadas, las capas no se modifican                 |
-| **Compartidas**   | Múltiples imágenes pueden compartir capas comunes          |
-| **Cacheadas**     | Docker reutiliza capas sin cambios para builds más rápidos |
-| **Incrementales** | Cada capa solo contiene los cambios respecto a la anterior |
-
----
-
-## 🔄 Copy-on-Write (CoW)
-
-Cuando un contenedor se ejecuta, Docker añade una **capa de escritura** temporal sobre las capas de solo lectura de la imagen.
-
-| Tipo de Capa            | Permisos                | Persistencia | Descripción                |
-| ----------------------- | ----------------------- | ------------ | -------------------------- |
-| **Capas de imagen**     | Solo lectura (R)        | Permanente   | Definidas en el Dockerfile |
-| **Capa del contenedor** | Lectura/Escritura (R/W) | Temporal     | Cambios en runtime         |
-
-### Comportamiento Copy-on-Write
-
-1. **Lectura**: Se busca el archivo desde la capa superior hacia abajo
-2. **Escritura**: Se copia el archivo a la capa R/W y se modifica ahí
-3. **Eliminación**: Se marca como "eliminado" en la capa R/W (whiteout)
-
-```bash
-# Ejemplo: Ver capas de una imagen
-docker history nginx:alpine
-
-# Salida ejemplo:
-# IMAGE          CREATED       CREATED BY                                      SIZE
-# a6eb2a334a9f   2 days ago    CMD ["nginx" "-g" "daemon off;"]                0B
-# <missing>      2 days ago    STOPSIGNAL SIGQUIT                              0B
-# <missing>      2 days ago    EXPOSE map[80/tcp:{}]                           0B
-# <missing>      2 days ago    ENTRYPOINT ["/docker-entrypoint.sh"]            0B
-# <missing>      2 days ago    COPY file:... in /docker-entrypoint.d           4.62kB
-# ...
+```json
+{
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:40490654d096…",
+    "size": 8240
+  },
+  "layers": [
+    { "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip", "digest": "sha256:da0a1c98e295…", "size": 3873817 },
+    { "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip", "digest": "sha256:bb13f0333d2b…", "size": 57669609 }
+  ]
+}
 ```
 
----
+La primera capa, de 3,9 MB, es Alpine. La segunda, de 57,7 MB, es Node. Dentro no hay etiquetas: una etiqueta es una nota
+externa que dice «`app:1.0` es este digest».
 
-## 📦 Imagen vs Contenedor
+### Qué instrucciones crean capas
 
-| Aspecto            | Imagen               | Contenedor              |
-| ------------------ | -------------------- | ----------------------- |
-| **Estado**         | Estática (inmutable) | Dinámico (en ejecución) |
-| **Capas**          | Solo lectura         | Capa R/W adicional      |
-| **Persistencia**   | Permanente           | Efímero por defecto     |
-| **Analogía**       | Clase (POO)          | Instancia/Objeto        |
-| **Almacenamiento** | Registry / Local     | Solo local              |
+| Instrucción | ¿Capa con archivos? | Qué cambia |
+|---|:--:|---|
+| `RUN`, `COPY`, `ADD` | Sí | El sistema de archivos |
+| `WORKDIR` | Sí, mínima | Crea la carpeta y la anota en la configuración |
+| `ENV`, `CMD`, `ENTRYPOINT`, `EXPOSE`, `USER`, `LABEL`, `HEALTHCHECK` | No | Solo la configuración |
 
-```bash
-# Una imagen puede crear múltiples contenedores
-docker run -d --name web1 nginx:alpine
-docker run -d --name web2 nginx:alpine
-docker run -d --name web3 nginx:alpine
+Las filas de `0B` en `docker history` son las del último grupo.
 
-# Todos comparten la misma imagen base
-docker images nginx:alpine
-# REPOSITORY   TAG       IMAGE ID       SIZE
-# nginx        alpine    a6eb2a334a9f   42.6MB  # ← Solo una copia
-```
+### Una capa guarda diferencias
 
----
+Una capa no contiene el sistema completo, sino lo que cambió respecto a la anterior. El driver de almacenamiento apila todas y
+tu proceso ve una sola carpeta raíz. Si un archivo está en varias capas, gana el de la más alta.
 
-## 🏷️ Identificación de Imágenes
+¿Y cómo se anota un borrado, si las capas de abajo no se pueden tocar? Con un archivo marcador, un **whiteout**: borrar
+`app/.env` crea `app/.wh..env` en la capa nueva. El marcador tapa el original, que **sigue en su capa** y viaja con la imagen.
 
-### Image ID
+Dos consecuencias que comprobarás en la [práctica 03](../2-practicas/03-contexto-y-dockerignore.md):
 
-Cada imagen tiene un **ID único** basado en el hash SHA256 de su contenido.
+- Borrar en una instrucción posterior no reduce el tamaño.
+- Un secreto copiado y borrado después sigue ahí para quien descargue la imagen.
 
-```bash
-docker images --no-trunc
-# REPOSITORY   TAG       IMAGE ID                                                           SIZE
-# nginx        alpine    sha256:a6eb2a334a9f1a28c4a9f8b5c1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9   42.6MB
-```
+### Copy-on-write
 
-### Tags (Etiquetas)
+Al crear un contenedor, Docker no copia la imagen: añade encima una capa de escritura vacía. A partir de ahí:
 
-Los **tags** son nombres legibles para identificar versiones de una imagen.
+| El contenedor… | Qué ocurre |
+|---|---|
+| Lee un archivo de la imagen | Lo lee de su capa. No se copia nada |
+| Modifica un archivo de la imagen | Se copia entero a la capa de escritura y se cambia la copia |
+| Crea un archivo | Va directo a la capa de escritura |
+| Borra un archivo de la imagen | Se crea un marcador en la capa de escritura; el original no cambia |
 
-```bash
-# Formato: repositorio:tag
-nginx:latest  # antipatron
-nginx:1.25
-nginx:1.25-alpine
-node:22-slim
-python:3.12-bookworm
-```
+Esto es **copy-on-write**: se copia solo cuando se escribe. Cambiar un byte de un archivo de 2 GB copia los 2 GB. Es una de las
+razones para guardar las bases de datos en un volumen, que verás en la semana 06.
 
-| Componente     | Descripción            | Ejemplo                          |
-| -------------- | ---------------------- | -------------------------------- |
-| **Registry**   | Servidor de imágenes   | `docker.io` (por defecto)        |
-| **Namespace**  | Usuario u organización | `library` (oficial), `miusuario` |
-| **Repository** | Nombre de la imagen    | `nginx`, `node`, `python`        |
-| **Tag**        | Versión específica     | `latest`, `1.25`, `alpine`       |
+### Dos tamaños para la misma imagen
+
+- **CONTENT SIZE**: las capas comprimidas. Es lo que viaja por la red.
+- **DISK USAGE**: lo que ocupa en tu equipo. El almacén de containerd suma la forma comprimida y la descomprimida.
+
+`docker image ls` cuenta cada imagen entera, aunque comparta capas. Diez imágenes de 244 MB sobre la misma base no suman
+2,4 GB. `docker system df -v` separa lo compartido de lo propio.
+
+## 3. Cómo se usa
+
+### Ver las capas y la configuración
 
 ```bash
-# Nombre completo de una imagen
-docker.io/library/nginx:1.25-alpine
-#    │        │      │      │
-#    │        │      │      └── Tag
-#    │        │      └── Repositorio
-#    │        └── Namespace (library = oficial)
-#    └── Registry
+docker image inspect node:24.24.0-alpine --format '{{len .RootFS.Layers}} capas'
+# 4 capas
+docker image inspect node:24.24.0-alpine --format '{{json .Config.Entrypoint}} {{json .Config.Cmd}}'
+# ["docker-entrypoint.sh"] ["node"]
 ```
 
----
+### Ver qué cambió un contenedor
 
-## 💾 Almacenamiento de Imágenes
-
-### Local
+`docker diff` lee la capa de escritura. `A` es añadido, `C` cambiado y `D` borrado:
 
 ```bash
-# Ver imágenes locales
-docker images
-
-# Ver uso de disco
-docker system df
-
-# Ubicación física (Linux)
-/var/lib/docker/overlay2/
+docker diff s02-hola
+# C /tmp
+# A /tmp/a
+# C /app
+# C /app/server.js
+# C /etc
+# D /etc/motd
 ```
 
-### Registry (Remoto)
+Las carpetas aparecen como `C` porque cambió su contenido.
 
-| Registry                      | URL                   | Descripción              |
-| ----------------------------- | --------------------- | ------------------------ |
-| **Docker Hub**                | hub.docker.com        | Registry público oficial |
-| **GitHub Container Registry** | ghcr.io               | Integrado con GitHub     |
-| **Amazon ECR**                | _.ecr._.amazonaws.com | AWS                      |
-| **Google GCR**                | gcr.io                | Google Cloud             |
-| **Azure ACR**                 | \*.azurecr.io         | Microsoft Azure          |
+### Abrir una imagen por dentro
+
+`docker save` exporta la imagen. Es un tar con un índice y una carpeta de piezas nombradas por su hash:
 
 ```bash
-# Descargar imagen de Docker Hub
-docker pull nginx:alpine
-
-# Subir imagen a Docker Hub
-docker push miusuario/miapp:v1.0
+mkdir /tmp/s02-imagen
+docker save s02-hola:2 | tar -x -C /tmp/s02-imagen
+ls /tmp/s02-imagen
+# blobs  index.json  manifest.json  oci-layout
+rm -r /tmp/s02-imagen
 ```
 
----
+Todo lo que hay en `blobs/sha256/` es legible: JSON o un tar comprimido. Una imagen **no está cifrada**, y quien la descarga
+puede leer cada capa.
 
-## 🔍 Comandos de Inspección
+### Comprobar que borrar no adelgaza
 
-```bash
-# Listar imágenes locales
-docker images
-docker image ls
-
-# Ver historial de capas
-docker history nginx:alpine
-
-# Inspeccionar metadatos
-docker inspect nginx:alpine
-
-# Ver tamaño detallado
-docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"
-
-# Filtrar imágenes
-docker images --filter "dangling=true"    # Sin tag
-docker images --filter "reference=nginx"  # Por nombre
+```dockerfile
+FROM alpine:3.25.1
+RUN dd if=/dev/urandom of=/big bs=1M count=50
+RUN rm /big
 ```
 
----
+Comparado con las mismas dos órdenes en un solo `RUN`, unidas por `&&`:
 
-## ✅ Verificación de Aprendizaje
+| | DISK USAGE | CONTENT SIZE |
+|---|--:|--:|
+| Dos `RUN` | 118 MB | 56,3 MB |
+| Un `RUN` | 13 MB | 3,88 MB |
 
-1. ¿Qué contiene una capa de imagen Docker?
-2. ¿Por qué las capas son de solo lectura?
-3. ¿Cómo se beneficia Docker del sistema de capas compartidas?
-4. ¿Qué sucede cuando modificas un archivo dentro de un contenedor?
-5. ¿Cuál es la diferencia entre Image ID y Tag?
+Con un solo `RUN`, la capa se cierra cuando `/big` ya no existe.
+
+Verificado con Docker 29.10.2 y el almacén de containerd, diciembre de 2026.
+
+## 4. Antipatrones
+
+| Antipatrón | Por qué duele | En su lugar |
+|---|---|---|
+| Borrar en un `RUN` lo que creó otro | El original sigue en su capa y el tamaño no baja | Crear y borrar en el mismo `RUN`, o multi-stage |
+| Copiar un secreto y borrarlo después | Cualquiera lo extrae con `docker save` | Que no entre: `.dockerignore` |
+| Unir todo el Dockerfile en un solo `RUN` para «ahorrar capas» | Pierdes la caché: cualquier cambio lo repite todo | Agrupa solo lo que crea y borra temporales |
+| Corregir un contenedor en marcha y seguir con él | El cambio se pierde al recrearlo | Cambia el Dockerfile y reconstruye |
+| ❌ `docker commit` para fabricar imágenes | Nadie sabe cómo se hizo ni puede repetirlo | Un Dockerfile en el repositorio |
+
+## ✅ Checklist de Verificación
+
+- [ ] Sé decir qué guarda el manifiesto y qué guarda la configuración
+- [ ] Sé por qué el digest del índice identifica todas las capas
+- [ ] Sé qué instrucciones crean capas con archivos
+- [ ] Sé qué es un whiteout y por qué un archivo borrado sigue en la imagen
+- [ ] Sé qué se copia cuando un contenedor modifica un archivo grande
+- [ ] Sé qué diferencia hay entre CONTENT SIZE y DISK USAGE
 
 ---
 
-## 🔗 Navegación
-
-| Inicio                           | Siguiente →                                       |
-| -------------------------------- | ------------------------------------------------- |
-| [Volver al índice](../README.md) | [02 - Dockerfile Básico](02-dockerfile-basico.md) |
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Semana 02](../README.md) | [Dockerfile básico](02-dockerfile-basico.md) |

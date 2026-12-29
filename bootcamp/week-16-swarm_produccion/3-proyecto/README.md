@@ -27,7 +27,7 @@ En la semana 11 construiste SecureShop para un solo host. Ahora lo llevas a un *
 | `api`    | `registry:5000/secureshop-api:<versión>` | 3        | front, back    | Secret, healthcheck, `start-first`, spread |
 | `worker` | La misma imagen de `api`                | 2        | back           | Healthcheck desactivado                  |
 | `db`     | `postgres:16-alpine`                    | 1        | back           | Secret, volumen, constraint `db=true`    |
-| `cache`  | `redis:7-alpine`                        | 1        | back           | Healthcheck                              |
+| `cache`  | `valkey/valkey:9.2.2-alpine`                        | 1        | back           | Healthcheck                              |
 
 > 📌 Puedes usar las imágenes de tu SecureShop de la semana 11 o la API de referencia de abajo. El dominio de la tienda lo asigna el instructor.
 
@@ -268,8 +268,8 @@ services:
       # TODO: constraint node.labels.db == true y limits
 
   cache:
-    image: redis:7-alpine
-    # TODO: healthcheck redis-cli ping
+    image: valkey/valkey:9.2.2-alpine
+    # TODO: healthcheck valkey-cli ping
     networks:
       - back
 

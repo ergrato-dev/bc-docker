@@ -81,7 +81,7 @@ Equipo: Linux, macOS o Windows con WSL2, **8 GB de RAM** y 40 GB libres. La inst
 | Semana | Tema | Estado |
 |:--:|---|:--:|
 | [01](bootcamp/week-01-fundamentos_docker/README.md) | [Fundamentos de Docker](bootcamp/week-01-fundamentos_docker/README.md) | ✅ |
-| 02 | Imágenes y Dockerfile | ⬜ |
+| [02](bootcamp/week-02-imagenes_docker/README.md) | [Imágenes y Dockerfile](bootcamp/week-02-imagenes_docker/README.md) | ✅ |
 | 03 | BuildKit: caché, secretos, multiplataforma y bake | ⬜ |
 | 04 | Gestión de contenedores | ⬜ |
 | 05 | Redes en Docker | ⬜ |
@@ -126,7 +126,7 @@ Versiones exactas y fecha de comprobación en [`docs/stack-versions.md`](docs/st
 |---|---|
 | Docker Engine 29+ · Docker Compose 5+ · buildx | Motor, aplicaciones y builds |
 | Python con uv · Node con pnpm · Go | Aplicaciones de ejemplo |
-| PostgreSQL · Redis · nginx | Servicios de las prácticas |
+| PostgreSQL · Valkey · nginx | Servicios de las prácticas |
 | Trivy · cosign · hadolint | Escaneo, firma y lint |
 | Traefik · Docker Swarm | Producción |
 

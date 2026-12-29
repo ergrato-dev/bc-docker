@@ -13,7 +13,7 @@
 | **Nombre**   | EduStack — Plataforma E-Learning Multi-Entorno |
 | **Duración** | 1.5 horas                                      |
 | **Nivel**    | Avanzado                                       |
-| **Stack**    | FastAPI + PostgreSQL + Redis + Nginx + Workers |
+| **Stack**    | FastAPI + PostgreSQL + Valkey + Nginx + Workers |
 
 ---
 
@@ -39,7 +39,7 @@ EduStack es una plataforma de cursos online. Los servicios son:
 | `api`        | API REST (FastAPI) + auth                 |
 | `worker`     | Tareas asíncronas (correos, certificados) |
 | `db`         | PostgreSQL principal                      |
-| `cache`      | Redis (sesiones + cola)                   |
+| `cache`      | Valkey (sesiones + cola)                   |
 | `adminer`    | Admin de BD (profile: tools)              |
 | `prometheus` | Métricas (profile: monitoring)            |
 | `grafana`    | Dashboards (profile: monitoring)          |
@@ -76,7 +76,7 @@ x-base-service: &base
 ### 4. Healthchecks (obligatorio)
 
 - `db`: healthcheck con `pg_isready`
-- `cache`: healthcheck con `redis-cli ping`
+- `cache`: healthcheck con `valkey-cli ping`
 - `api`: healthcheck con endpoint `/health`
 - `api` y `worker` con `depends_on: condition: service_healthy`
 
@@ -151,7 +151,7 @@ services:
 
   cache:
     <<: *base
-    image: redis:7-alpine
+    image: valkey/valkey:9.2.2-alpine
     # TODO: healthcheck
 
   # --- TOOLS ---

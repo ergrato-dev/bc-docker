@@ -19,13 +19,13 @@ porque ya habrás resuelto tú cada problema: el orden, la espera, los nombres y
 
 ## 📦 Qué construyes
 
-![Tu navegador llega a nginx por el 8080 y a Adminer por el 8081; PostgreSQL y Redis solo se alcanzan desde la red s01-net](../0-assets/05-entorno-multiservicio.svg)
+![Tu navegador llega a nginx por el 8080 y a Adminer por el 8081; PostgreSQL y Valkey solo se alcanzan desde la red s01-net](../0-assets/05-entorno-multiservicio.svg)
 
 | Contenedor | Imagen | Puerto en tu equipo | Para qué |
 |---|---|---|---|
 | `s01-web` | `nginx:1.30.9-alpine` | `127.0.0.1:8080` → 80 | La portada de tu dominio |
 | `s01-db` | `postgres:18.7-alpine` | Ninguno | Los datos |
-| `s01-cache` | `redis:8.12.2-alpine` | Ninguno | La caché |
+| `s01-cache` | `valkey/valkey:9.2.2-alpine` | Ninguno | La caché |
 | `s01-admin` | `adminer:5.4.2` | `127.0.0.1:8081` → 8080 | Ver la base desde el navegador |
 
 El punto de partida está en `starter/`, con once `TODO` numerados:
@@ -72,7 +72,7 @@ Ejecuta cada comando desde tu carpeta de entrega, con el entorno levantado.
 # código 0
 docker ps --filter name=s01- --format '{{.Names}} | {{.Image}}' | sort
 # s01-admin | adminer:5.4.2
-# s01-cache | redis:8.12.2-alpine
+# s01-cache | valkey/valkey:9.2.2-alpine
 # s01-db | postgres:18.7-alpine
 # s01-web | nginx:1.30.9-alpine
 ```
@@ -92,7 +92,7 @@ curl -s http://127.0.0.1:8080/ | grep '<h1>'
 ```bash
 docker port s01-db; docker port s01-cache
 # (sin salida)
-docker exec s01-cache redis-cli ping
+docker exec s01-cache valkey-cli ping
 # PONG
 ```
 

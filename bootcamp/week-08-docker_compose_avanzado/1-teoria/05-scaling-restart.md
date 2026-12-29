@@ -211,10 +211,10 @@ docker stats $(docker compose ps -q)
 ```yaml
 # Stack de procesamiento de cola
 services:
-  redis:
-    image: redis:7-alpine
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "valkey-cli", "ping"]
       interval: 10s
       retries: 3
 
@@ -223,17 +223,17 @@ services:
     ports:
       - "8000:8000"
     depends_on:
-      redis:
+      valkey:
         condition: service_healthy
     restart: unless-stopped
 
   worker:
     build: ./worker
-    command: python worker.py   # Consume tareas de Redis
+    command: python worker.py   # Consume tareas de Valkey
     environment:
-      REDIS_URL: redis://redis:6379
+      VALKEY_URL: valkey://valkey:6379
     depends_on:
-      redis:
+      valkey:
         condition: service_healthy
     restart: on-failure         # Si falla procesando, reiniciar
     deploy:

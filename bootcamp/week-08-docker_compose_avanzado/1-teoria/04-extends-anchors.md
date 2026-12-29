@@ -239,7 +239,7 @@ x-api-base: &api-base
   environment:
     NODE_ENV: ${NODE_ENV:-production}
     DB_HOST: db
-    REDIS_HOST: cache
+    VALKEY_HOST: cache
   networks:
     - internal-net
   depends_on:
@@ -296,10 +296,10 @@ services:
       - internal-net
 
   cache:
-    image: redis:7-alpine
+    image: valkey/valkey:9.2.2-alpine
     <<: *defaults
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "valkey-cli", "ping"]
       interval: 10s
       retries: 3
     networks:
