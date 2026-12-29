@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 466" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Capas de una máquina virtual frente a las de un contenedor</title>
+  <defs>
+
+  </defs>
+  <rect width="900" height="466" fill="#0d1117"/>
+  <text x="220" y="36" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Máquinas virtuales</text>
+  <text x="680" y="36" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Contenedores</text>
+  <rect x="40" y="60" width="170" height="56" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="125" y="83" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Aplicación</text>
+  <text x="125" y="103" fill="#8b949e" font-size="13" text-anchor="middle">y sus bibliotecas</text>
+  <rect x="40" y="124" width="170" height="50" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="125" y="154" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Sistema invitado</text>
+  <rect x="40" y="182" width="170" height="50" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="125" y="212" fill="#e3b341" font-size="15" font-weight="600" text-anchor="middle">Kernel propio</text>
+  <rect x="230" y="60" width="170" height="56" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="315" y="83" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Aplicación</text>
+  <text x="315" y="103" fill="#8b949e" font-size="13" text-anchor="middle">y sus bibliotecas</text>
+  <rect x="230" y="124" width="170" height="50" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="315" y="154" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Sistema invitado</text>
+  <rect x="230" y="182" width="170" height="50" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="315" y="212" fill="#e3b341" font-size="15" font-weight="600" text-anchor="middle">Kernel propio</text>
+  <rect x="40" y="250" width="360" height="50" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="220" y="270" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Hipervisor</text>
+  <text x="220" y="290" fill="#8b949e" font-size="13" text-anchor="middle">simula el hardware</text>
+  <rect x="40" y="310" width="360" height="50" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="220" y="340" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Kernel del host</text>
+  <rect x="40" y="370" width="360" height="44" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="220" y="397" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Hardware</text>
+  <rect x="500" y="60" width="110" height="110" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="555" y="100" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Aplicación</text>
+  <text x="555" y="120" fill="#8b949e" font-size="13" text-anchor="middle">y sus</text>
+  <text x="555" y="140" fill="#8b949e" font-size="13" text-anchor="middle">bibliotecas</text>
+  <rect x="625" y="60" width="110" height="110" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="680" y="100" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Aplicación</text>
+  <text x="680" y="120" fill="#8b949e" font-size="13" text-anchor="middle">y sus</text>
+  <text x="680" y="140" fill="#8b949e" font-size="13" text-anchor="middle">bibliotecas</text>
+  <rect x="750" y="60" width="110" height="110" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="805" y="100" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Aplicación</text>
+  <text x="805" y="120" fill="#8b949e" font-size="13" text-anchor="middle">y sus</text>
+  <text x="805" y="140" fill="#8b949e" font-size="13" text-anchor="middle">bibliotecas</text>
+  <rect x="500" y="182" width="360" height="56" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="680" y="205" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Namespaces: qué ve cada uno</text>
+  <text x="680" y="225" fill="#8b949e" font-size="13" text-anchor="middle">Cgroups: cuánto puede gastar</text>
+  <rect x="500" y="250" width="360" height="110" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="680" y="290" fill="#e3b341" font-size="15" font-weight="600" text-anchor="middle">Kernel del host</text>
+  <text x="680" y="310" fill="#8b949e" font-size="13" text-anchor="middle">uno solo, compartido</text>
+  <text x="680" y="330" fill="#8b949e" font-size="13" text-anchor="middle">por todos los contenedores</text>
+  <rect x="500" y="370" width="360" height="44" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="680" y="397" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Hardware</text>
+  <text x="220" y="444" fill="#8b949e" font-size="13" text-anchor="middle">Cada máquina arranca su propio kernel</text>
+  <text x="680" y="444" fill="#8b949e" font-size="13" text-anchor="middle">Cada contenedor es un proceso del host</text>
+</svg>

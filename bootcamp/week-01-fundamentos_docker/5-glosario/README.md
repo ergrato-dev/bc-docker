@@ -1,205 +1,122 @@
-# 📖 Glosario - Semana 01: Fundamentos de Docker
+# 📖 Glosario — Semana 01
 
-## 🔤 Términos Clave
+Los términos de la semana, en orden alfabético.
 
-### A
+## A
 
-#### Alpine Linux
+**Almacén de imágenes** (*image store*): el lugar donde Docker guarda las imágenes en tu equipo. En instalaciones nuevas de
+Docker 29 es el de containerd.
 
-Distribución Linux ultraligera (~5MB) optimizada para contenedores. Muy popular como imagen base por su pequeño tamaño.
+**API de Docker**: la interfaz con la que se le piden cosas al daemon. La CLI es solo uno de sus clientes.
 
-```bash
-docker pull alpine:3.21
-```
+## C
 
-### C
+**Capa** (*layer*): un conjunto de cambios en archivos. Una imagen es una pila de capas de solo lectura.
 
-#### cgroups (Control Groups)
+**Capa de escritura**: la capa propia de cada contenedor, encima de las de la imagen. Desaparece al borrar el contenedor.
 
-Característica del kernel Linux que permite limitar y aislar el uso de recursos (CPU, memoria, I/O) de procesos. Es una de las tecnologías fundamentales que hacen posibles los contenedores.
+**Cgroup** (*control group*): mecanismo del kernel que limita y mide lo que consume un grupo de procesos.
 
-#### Cliente Docker
+**CLI**: el comando `docker`. Traduce lo que escribes a peticiones a la API.
 
-Interfaz de línea de comandos (CLI) que permite interactuar con el daemon Docker mediante comandos como `docker run`, `docker build`, etc.
+**Código de salida**: el número que devuelve un proceso al terminar. Cero es éxito; 125, 126, 127, 137 y 143 tienen un
+significado propio en Docker.
 
-#### Contenedor
+**containerd**: servicio que descarga y guarda imágenes, y supervisa la vida de los contenedores por encargo de dockerd.
 
-Instancia ejecutable de una imagen Docker. Es un proceso aislado que contiene todo lo necesario para ejecutar una aplicación: código, runtime, librerías y configuración.
+**Contenedor**: uno o más procesos que ven el sistema de archivos de una imagen y están separados del resto del equipo.
 
-```bash
-# Crear contenedor
-docker run -d --name mi-app nginx
-```
+## D
 
-#### containerd
+**Daemon** (*dockerd*): el servicio que atiende la API de Docker y administra contenedores, redes y volúmenes.
 
-Runtime de contenedores de alto nivel que gestiona el ciclo de vida completo de los contenedores. Es usado por Docker Engine internamente.
+**Digest**: el `sha256` del contenido de una imagen. Identifica siempre lo mismo; no se puede mover.
 
-### D
+**Docker Desktop**: aplicación para Windows, macOS y Linux que administra una máquina virtual con Docker dentro.
 
-#### Daemon Docker (dockerd)
+**Docker Engine**: el daemon y la CLI instalados directamente en Linux.
 
-Servicio que corre en segundo plano y gestiona objetos Docker (imágenes, contenedores, redes, volúmenes). Escucha peticiones del cliente Docker vía API REST.
+**Docker Hub**: el registro que Docker usa si el nombre de la imagen no indica otro.
 
-#### Detached Mode (-d)
+## E
 
-Modo de ejecución donde el contenedor corre en segundo plano, liberando la terminal.
+**Etiqueta** (*tag*): nombre legible que apunta a una imagen, como `1.30.9-alpine`. Quien la publica puede moverla.
 
-```bash
-docker run -d nginx
-```
+## H
 
-#### Docker Desktop
+**Hipervisor**: programa que simula hardware para ejecutar máquinas virtuales.
 
-Aplicación para Windows y macOS que incluye Docker Engine, CLI, Compose y herramientas adicionales con interfaz gráfica.
+**Host**: el equipo cuyo kernel usan los contenedores. En Docker Desktop es la máquina virtual, no tu Windows o tu macOS.
 
-#### Docker Engine
+## I
 
-El software core de Docker que permite construir y ejecutar contenedores. Incluye el daemon, la API REST y el CLI.
+**Imagen**: paquete de solo lectura con un sistema de archivos y las instrucciones para arrancar un programa.
 
-#### Docker Hub
+**Imagen oficial**: imagen de Docker Hub revisada por un equipo dedicado. Su nombre no lleva usuario: `nginx`, `postgres`.
 
-Registry público oficial de Docker donde se almacenan y comparten imágenes. Similar a GitHub pero para imágenes Docker.
+**Índice**: lista que agrupa, bajo un solo nombre, los manifiestos de una imagen para varias arquitecturas.
 
-```bash
-docker pull nginx  # Descarga de Docker Hub
-```
+## K
 
-### H
+**Kernel**: la parte del sistema operativo que controla el hardware y los procesos. Los contenedores usan el del host.
 
-#### Host
+## M
 
-La máquina (física o virtual) donde se ejecuta Docker Engine y los contenedores.
+**Manifiesto**: documento que enumera la configuración y las capas de una imagen para una arquitectura.
 
-#### Hypervisor
+**Máquina virtual**: equipo simulado con su propio kernel y su propio sistema operativo.
 
-Software que permite ejecutar múltiples máquinas virtuales en un solo host físico. Ejemplos: VMware, VirtualBox, Hyper-V, KVM.
+## N
 
-### I
+**Namespace**: mecanismo del kernel que da a un proceso una vista privada de un recurso: procesos, red, archivos, hostname.
 
-#### Imagen
+## O
 
-Plantilla de solo lectura con instrucciones para crear un contenedor. Está compuesta de capas (layers) que se construyen a partir de un Dockerfile.
+**OCI** (*Open Container Initiative*): organización que publica los estándares de imágenes, ejecución y registros.
 
-```bash
-docker images  # Listar imágenes
-```
+**OOM killer**: parte del kernel que mata un proceso cuando se agota la memoria disponible o la de su cgroup.
 
-### K
+**OverlayFS**: sistema de archivos que superpone varias capas y las muestra como una sola carpeta.
 
-#### Kernel
+## P
 
-Núcleo del sistema operativo que gestiona recursos del hardware. Los contenedores comparten el kernel del host, a diferencia de las máquinas virtuales.
+**PID 1**: el proceso principal de un contenedor. Cuando termina, el contenedor se detiene.
 
-### L
+**Publicar un puerto**: conectar un puerto de tu equipo con uno del contenedor mediante `-p equipo:contenedor`.
 
-#### Layer (Capa)
+## R
 
-Cada instrucción en un Dockerfile crea una capa en la imagen. Las capas son de solo lectura y se apilan. Se comparten entre imágenes para ahorrar espacio.
+**Red propia**: red que creas con `docker network create`. En ella los contenedores se encuentran por su nombre.
 
-### N
+**Registro** (*registry*): servidor que guarda y entrega imágenes.
 
-#### Namespace
+**Repositorio**: conjunto de versiones de una misma imagen dentro de un registro, como `library/nginx`.
 
-Característica del kernel Linux que proporciona aislamiento de recursos del sistema (procesos, red, usuarios, etc.) para los contenedores.
+**runc**: programa que crea los namespaces y cgroups, lanza el proceso del contenedor y termina.
 
-| Namespace | Aísla                       |
-| --------- | --------------------------- |
-| PID       | Procesos                    |
-| NET       | Interfaces de red           |
-| MNT       | Sistema de archivos         |
-| UTS       | Hostname                    |
-| IPC       | Comunicación entre procesos |
-| USER      | UIDs/GIDs                   |
+## S
 
-### O
+**Shim** (*containerd-shim*): proceso pequeño que acompaña a cada contenedor, sostiene su entrada y salida, y recoge su código de
+salida.
 
-#### OCI (Open Container Initiative)
+**SIGKILL**: señal que termina un proceso de inmediato. El programa no puede atenderla ni guardar nada.
 
-Organización que define estándares abiertos para contenedores, incluyendo el formato de imagen y el runtime.
+**SIGTERM**: señal que pide a un proceso que termine. El programa puede atenderla y cerrar con orden.
 
-### P
+**Socket de Docker**: el archivo `/var/run/docker.sock` por el que se habla con el daemon. Poder usarlo equivale a ser root.
 
-#### Port Mapping
+## V
 
-Técnica para exponer puertos del contenedor al host, permitiendo acceso externo a servicios del contenedor.
+**Volumen**: almacenamiento que administra Docker y que vive fuera de la capa de escritura del contenedor.
 
-```bash
-docker run -p 8080:80 nginx  # Host:8080 → Container:80
-```
+**Volumen anónimo**: volumen sin nombre que se crea solo, porque la imagen lo pide. `docker rm -v` lo borra con su contenedor.
 
-#### Pull
+## W
 
-Acción de descargar una imagen desde un registry.
-
-```bash
-docker pull ubuntu:22.04
-```
-
-#### Push
-
-Acción de subir una imagen a un registry.
-
-```bash
-docker push miusuario/miapp:v1
-```
-
-### R
-
-#### Registry
-
-Servicio que almacena y distribuye imágenes Docker. Puede ser público (Docker Hub) o privado (Harbor, ECR, GCR).
-
-#### runc
-
-Herramienta de bajo nivel que crea y ejecuta contenedores según la especificación OCI. Es usada por containerd.
-
-### T
-
-#### Tag
-
-Etiqueta que identifica una versión específica de una imagen. Por defecto es `latest`.
-
-```bash
-# imagen:tag
-nginx:alpine
-python:3.12-slim
-ubuntu:22.04
-```
-
-### V
-
-#### Virtualización
-
-Tecnología que permite ejecutar múltiples sistemas operativos en un solo host físico. Los contenedores usan virtualización a nivel de OS, mientras que las VMs usan virtualización de hardware.
-
-#### Volumen
-
-Mecanismo para persistir datos generados por contenedores. Los datos en volúmenes sobreviven a la eliminación del contenedor.
-
-```bash
-docker volume create mis-datos
-docker run -v mis-datos:/data nginx
-```
+**WSL2**: subsistema de Windows que ejecuta un kernel de Linux real. Permite usar Docker Engine en Windows.
 
 ---
 
-## 📊 Comparativa Rápida
-
-| Término    | Descripción Corta               |
-| ---------- | ------------------------------- |
-| Imagen     | Plantilla (solo lectura)        |
-| Contenedor | Instancia ejecutable de imagen  |
-| Registry   | Almacén de imágenes             |
-| Daemon     | Servicio que gestiona Docker    |
-| Cliente    | CLI para interactuar con Docker |
-| Volumen    | Almacenamiento persistente      |
-| Network    | Red para comunicación           |
-
----
-
-## 🔗 Navegación
-
-| ← Proyecto                                  | Recursos →                             |
-| ------------------------------------------- | -------------------------------------- |
-| [Proyecto Semanal](../3-proyecto/README.md) | [Recursos Adicionales](../4-recursos/) |
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Webgrafía](../4-recursos/webgrafia/README.md) | [Índice del bootcamp](../../README.md) |

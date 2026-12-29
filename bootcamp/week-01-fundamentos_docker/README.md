@@ -1,146 +1,134 @@
-# 🐳 Semana 01: Fundamentos de Docker
+# Semana 01 — Fundamentos de Docker
 
-## 🎯 Objetivos de Aprendizaje
+> Empiezas de cero. Esta semana instalas Docker, entiendes qué es de verdad un contenedor y terminas con un entorno
+> de cuatro servicios que levantas y borras con dos scripts escritos por ti. Todo lo demás del bootcamp se apoya aquí.
 
-Al finalizar esta semana, serás capaz de:
+## 🎯 Objetivos de la Semana
 
-- ✅ Comprender qué es la contenedorización y sus beneficios
-- ✅ Diferenciar contenedores de máquinas virtuales
-- ✅ Entender la arquitectura de Docker
-- ✅ Instalar y configurar Docker en tu sistema
-- ✅ Ejecutar comandos esenciales de Docker
-- ✅ Gestionar contenedores e imágenes básicas
+Al terminar la semana eres capaz de:
 
----
+- Explicar qué problema resuelven los contenedores y cuándo no son la herramienta adecuada
+- Diferenciar un contenedor de una máquina virtual por lo que comparten con el host
+- Describir el camino de un `docker run` y usarlo para localizar un fallo
+- Instalar una versión concreta de Docker y explicar el riesgo del grupo `docker`
+- Llevar un contenedor por todo su ciclo de vida y decir qué se conserva en cada paso
+- Distinguir una etiqueta de un digest
+- Diagnosticar un contenedor que falla con un método, no probando al azar
 
-## 📚 Requisitos Previos
+## 📋 Prerrequisitos
 
-Antes de comenzar esta semana, asegúrate de tener:
+| Necesitas | Dónde se aprende |
+|---|---|
+| Moverte por una terminal: `cd`, `ls`, `cat`, tuberías | [The Unix Shell](https://swcarpentry.github.io/shell-novice/) |
+| Git básico: clonar, commit y push | [Pro Git, en español](https://git-scm.com/book/es/v2) |
+| Linux, macOS, o Windows 11 con WSL2; 8 GB de RAM y 40 GB libres | [Preparar el entorno](../../docs/setup-entorno.md) |
 
-- ✅ Conocimientos básicos de línea de comandos (terminal)
-- ✅ Un computador con Windows 10+, macOS 12+ o Linux
-- ✅ Mínimo 4 GB de RAM disponible
-- ✅ Conexión a internet
-
----
+No necesitas saber nada de Docker.
 
 ## 🗂️ Estructura de la Semana
 
 ```
 week-01-fundamentos_docker/
-├── README.md                    # Este archivo
-├── rubrica-evaluacion.md        # Criterios de evaluación
-├── 0-assets/                    # Recursos visuales
-│   └── week-01-header.svg
-├── 1-teoria/                    # Material teórico
-│   ├── 01-introduccion-contenedores.md
-│   ├── 02-docker-vs-vm.md
-│   ├── 03-arquitectura-docker.md
-│   ├── 04-instalacion.md
-│   └── 05-comandos-esenciales.md
-├── 2-practicas/                # Ejercicios guiados
-│   ├── 01-primer-contenedor/
-│   ├── 02-explorando-imagenes/
-│   └── 03-gestionando-contenedores/
-├── 3-proyecto/                  # Proyecto semanal
+├── README.md
+├── rubrica-evaluacion.md
+├── 0-assets/                      5 diagramas SVG
+├── 1-teoria/                      5 archivos, uno por concepto
+├── 2-practicas/                   5 prácticas guiadas
+├── 3-proyecto/
 │   ├── README.md
-│   ├── starter/
-├── 4-recursos/                  # Material adicional
-│   ├── ebooks-free/
-│   ├── videografia/
-│   └── webgrafia/
-└── 5-glosario/                  # Términos clave
-    └── README.md
+│   └── starter/                   up.sh, down.sh, web/ y db/
+├── 4-recursos/{ebooks-free,videografia,webgrafia}/README.md
+└── 5-glosario/README.md
 ```
-
----
 
 ## 📝 Contenidos
 
-### 📚 Teoría
+### Teoría
 
-| #   | Tema                                | Duración | Archivo                                                                     |
-| --- | ----------------------------------- | -------- | --------------------------------------------------------------------------- |
-| 1   | Introducción a la Contenedorización | 20 min   | [01-introduccion-contenedores.md](1-teoria/01-introduccion-contenedores.md) |
-| 2   | Docker vs Máquinas Virtuales        | 25 min   | [02-docker-vs-vm.md](1-teoria/02-docker-vs-vm.md)                           |
-| 3   | Arquitectura de Docker              | 25 min   | [03-arquitectura-docker.md](1-teoria/03-arquitectura-docker.md)             |
-| 4   | Instalación de Docker               | 20 min   | [04-instalacion.md](1-teoria/04-instalacion.md)                             |
-| 5   | Comandos Esenciales                 | 30 min   | [05-comandos-esenciales.md](1-teoria/05-comandos-esenciales.md)             |
+| # | Archivo | Qué aprendes | Tiempo |
+|:--:|---|---|:--:|
+| 01 | [Qué problema resuelven los contenedores](1-teoria/01-introduccion-contenedores.md) | Imagen y contenedor, qué garantizan y qué no | 25 min |
+| 02 | [Contenedor frente a máquina virtual](1-teoria/02-docker-vs-vm.md) | Kernel compartido, namespaces y cgroups | 30 min |
+| 03 | [Arquitectura de Docker](1-teoria/03-arquitectura-docker.md) | CLI, dockerd, containerd, runc, registros y OCI | 30 min |
+| 04 | [Instalación](1-teoria/04-instalacion.md) | Linux, WSL2 y macOS, el grupo `docker` y su riesgo | 30 min |
+| 05 | [Comandos esenciales](1-teoria/05-comandos-esenciales.md) | Ciclo de vida, códigos de salida y limpieza por nombre | 35 min |
 
-### 💻 Ejercicios Guiados
+### Prácticas
 
-| #   | Ejercicio                | Duración | Carpeta                                                                   |
-| --- | ------------------------ | -------- | ------------------------------------------------------------------------- |
-| 1   | Primer Contenedor        | 30 min   | [01-primer-contenedor/](2-practicas/01-primer-contenedor/)               |
-| 2   | Explorando Imágenes      | 35 min   | [02-explorando-imagenes/](2-practicas/02-explorando-imagenes/)           |
-| 3   | Gestionando Contenedores | 40 min   | [03-gestionando-contenedores/](2-practicas/03-gestionando-contenedores/) |
+| # | Archivo | Qué haces | Tiempo |
+|:--:|---|---|:--:|
+| 01 | [Primer contenedor](2-practicas/01-primer-contenedor.md) | Ejecutar, encontrar lo que terminó y trabajar dentro | 45 min |
+| 02 | [Explorar imágenes](2-practicas/02-explorar-imagenes.md) | Configuración, capas, y etiqueta frente a digest | 45 min |
+| 03 | [Ciclo básico con nginx](2-practicas/03-ciclo-basico-con-nginx.md) | Publicar, leer logs, parar, borrar y recrear | 1 h |
+| 04 | [Aislamiento por dentro](2-practicas/04-aislamiento-por-dentro.md) | PID, hostname, archivos, red y límite de memoria | 1 h |
+| 05 | [Diagnosticar contenedores](2-practicas/05-diagnosticar-contenedores.md) | Seis averías y un método para resolverlas | 1 h |
 
-### 🚀 Proyecto Semanal
+### Proyecto
 
-**Entorno de Desarrollo Multi-Servicio**
+[Entorno de desarrollo multiservicio](3-proyecto/README.md): nginx, PostgreSQL, Redis y Adminer en una red propia, con un
+script que lo levanta y otro que lo borra. **2,5 h.**
 
-Crear un entorno de desarrollo local con nginx, PostgreSQL, Redis y Adminer comunicándose en una red Docker.
+## ⏱️ Distribución del Tiempo (10 horas)
 
-📁 [Ver instrucciones del proyecto](3-proyecto/README.md)
+| Actividad | Horas |
+|---|:--:|
+| Teoría (5 archivos) | 2.5 |
+| Práctica 01 — Primer contenedor | 0.75 |
+| Práctica 02 — Explorar imágenes | 0.75 |
+| Práctica 03 — Ciclo básico con nginx | 1 |
+| Práctica 04 — Aislamiento por dentro | 1 |
+| Práctica 05 — Diagnosticar contenedores | 1 |
+| Proyecto — Entorno multiservicio | 2.5 |
+| Quiz y recursos | 0.5 |
+| **Total** | **10** |
 
----
+La instalación puede alargarse según tu equipo. Hazla antes de la primera sesión.
 
-## ⏱️ Distribución del Tiempo
+## 🎩 Trucos y atajos
 
-| Actividad     | Tiempo      |
-| ------------- | ----------- |
-| 📖 Teoría     | 2 horas     |
-| 💻 Ejercicios | 1.75 horas  |
-| 🚀 Proyecto   | 1.5 horas   |
-| 📚 Recursos   | 0.75 horas  |
-| **Total**     | **6 horas** |
-
----
+- **Autocompletado**: `docker completion bash` (o `zsh`) imprime el script que completa comandos y nombres de contenedor con
+  Tab. Los paquetes oficiales de Linux ya lo instalan para bash.
+- **IDs a medias**: donde Docker pide un ID bastan los primeros caracteres, mientras no haya otro que empiece igual.
+- **`docker inspect` con `jq`**: `docker inspect s01-web | jq '.[0].State'` sirve para explorar cuando no sabes cómo se llama el
+  campo que buscas.
+- **Columnas a tu gusto**: `docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'` cabe en cualquier terminal.
+- **`--init`**: si un contenedor de laboratorio tarda 10 segundos en parar, créalo con esta opción y parará al instante.
+- **Salir sin parar**: en una sesión `-it`, Ctrl+P y después Ctrl+Q te desconecta y deja el contenedor en marcha.
 
 ## 📌 Entregables
 
-- [ ] Docker instalado y funcionando
-- [ ] Ejercicios 01, 02 y 03 completados
-- [ ] Proyecto con 4 contenedores funcionando
-- [ ] Capturas de pantalla del proyecto
-- [ ] Quiz teórico aprobado (≥70%)
+- Docker instalado: servidor 29 o superior y Compose 5 o superior
+- `diagnostico.md` de la [práctica 05](2-practicas/05-diagnosticar-contenedores.md)
+- El [proyecto](3-proyecto/README.md), con su README y `USO-IA.md`
+- El quiz de la semana
 
----
+## ✅ Verificación
 
-## 🧪 Criterios de Evaluación
+```bash
+docker version --format '{{.Client.Version}} {{.Server.Version}}'
+# 29.10.2 29.10.2
+docker compose version --short
+# 5.8.1
+```
 
-| Evidencia       | Peso | Criterio                             |
-| --------------- | ---- | ------------------------------------ |
-| 🧠 Conocimiento | 30%  | Quiz teórico aprobado (≥70%)         |
-| 💪 Desempeño    | 40%  | Ejercicios completados correctamente |
-| 📦 Producto     | 30%  | Proyecto funcional y documentado     |
+Desde la carpeta de tu proyecto:
 
-📋 [Ver rúbrica detallada](rubrica-evaluacion.md)
-
----
-
-## 💡 Conceptos Clave
-
-- **Contenedor**: Proceso aislado con su propio filesystem
-- **Imagen**: Plantilla de solo lectura para crear contenedores
-- **Docker Engine**: Motor que ejecuta los contenedores
-- **Docker Hub**: Registry público de imágenes
-- **Namespaces**: Aislamiento de procesos, red, filesystem
-- **cgroups**: Control de recursos (CPU, memoria)
-
----
+```bash
+./up.sh > /dev/null; echo "código $?"
+# código 0
+docker ps -q --filter name=s01- | wc -l
+# 4
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/
+# 200
+./down.sh > /dev/null
+docker ps -aq --filter name=s01- | wc -l
+# 0
+```
 
 ## 🔗 Navegación
 
-| 🏠 Inicio                   | Siguiente ➡️                      |
-| --------------------------- | --------------------------------- |
-| [Bootcamp](../../README.md) | [Semana 02](../week-02-imagenes_docker/README.md) |
-
 ---
 
-## 📚 Recursos Adicionales
-
-- [Docker Documentation](https://docs.docker.com/)
-- [Docker Get Started](https://docs.docker.com/get-started/)
-- [Play with Docker](https://labs.play-with-docker.com/)
-- [Docker Hub](https://hub.docker.com/)
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Índice del bootcamp](../README.md) | [Qué problema resuelven los contenedores](1-teoria/01-introduccion-contenedores.md) |

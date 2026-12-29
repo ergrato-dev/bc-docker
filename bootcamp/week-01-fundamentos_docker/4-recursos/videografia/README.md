@@ -1,52 +1,18 @@
-# 🎬 Videografía - Semana 01
+# 🎬 Videografía — Semana 01
 
-## 📺 Videos Recomendados
+Con uno basta: elige según lo que te falte. Enlaces comprobados el 2026-12-29.
 
-### Español
-
-| Título                    | Canal       | Duración | Enlace                                                 |
-| ------------------------- | ----------- | -------- | ------------------------------------------------------ |
-| Docker en 10 minutos      | Fazt        | 10 min   | [YouTube](https://www.youtube.com/watch?v=CV_Uf3Dq-EU) |
-| Curso Docker desde Cero   | HolaMundo   | 2h       | [YouTube](https://www.youtube.com/watch?v=4Dko5W96WHg) |
-| Docker para Principiantes | Pelado Nerd | 45 min   | [YouTube](https://www.youtube.com/watch?v=UZpyvK6UGFo) |
-
-### Inglés
-
-| Título                             | Canal               | Duración | Enlace                                                 |
-| ---------------------------------- | ------------------- | -------- | ------------------------------------------------------ |
-| Docker in 100 Seconds              | Fireship            | 2 min    | [YouTube](https://www.youtube.com/watch?v=Gjnup-PuquQ) |
-| Docker Tutorial for Beginners      | TechWorld with Nana | 3h       | [YouTube](https://www.youtube.com/watch?v=3c-iBn73dDE) |
-| Docker Crash Course                | Traversy Media      | 1h       | [YouTube](https://www.youtube.com/watch?v=Kyx2PsuwomE) |
-| you need to learn Docker RIGHT NOW | NetworkChuck        | 20 min   | [YouTube](https://www.youtube.com/watch?v=eGz9DS-aIeY) |
+| Video | Idioma | Por qué vale la pena |
+|---|:--:|---|
+| [Introducción a Docker](https://www.youtube.com/watch?v=UZpyvK6UGFo) — Pelado Nerd | Español | Explica desde cero para qué sirve un contenedor. Buen complemento de la teoría 01 |
+| [Aprende Docker ahora, curso completo](https://www.youtube.com/watch?v=4Dko5W96WHg) — HolaMundo | Español | Recorrido guiado si prefieres ver los comandos antes de escribirlos |
+| [Docker in 100 Seconds](https://www.youtube.com/watch?v=Gjnup-PuquQ) — Fireship | Inglés | Un repaso rapidísimo de las palabras clave, ideal antes del quiz |
+| [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=3c-iBn73dDE) — TechWorld with Nana | Inglés | Curso largo y ordenado; mira solo la parte de contenedores e imágenes |
+| [Containers From Scratch](https://www.youtube.com/watch?v=8fi7uSYlOdc) — Liz Rice, GOTO 2018 | Inglés | Construye un contenedor en directo con unas líneas de Go. Verás aparecer cada namespace de la práctica 04 |
+| [Cgroups, namespaces, and beyond](https://www.youtube.com/watch?v=sK5i-N34im8) — Docker | Inglés | De qué piezas del kernel está hecho un contenedor. Para quien se quedó con ganas de más tras la teoría 02 |
 
 ---
 
-## 📺 Canales Recomendados
-
-### Español
-
-- **Pelado Nerd** - DevOps y contenedores
-- **HolaMundo** - Desarrollo y tecnología
-- **Fazt** - Tutoriales de programación
-
-### Inglés
-
-- **TechWorld with Nana** - DevOps completo
-- **Fireship** - Explicaciones rápidas
-- **NetworkChuck** - Infraestructura IT
-
----
-
-## 🎯 Orden Sugerido de Visualización
-
-1. **Primero**: "Docker in 100 Seconds" (concepto rápido)
-2. **Segundo**: "Docker para Principiantes" (fundamentos)
-3. **Tercero**: Tutorial completo de TechWorld with Nana (profundización)
-
----
-
-## 🔗 Navegación
-
-| ← Ebooks                                | Webgrafía →                         |
-| --------------------------------------- | ----------------------------------- |
-| [Ebooks Free](../ebooks-free/README.md) | [Webgrafía](../webgrafia/README.md) |
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [eBooks gratuitos](../ebooks-free/README.md) | [Webgrafía](../webgrafia/README.md) |

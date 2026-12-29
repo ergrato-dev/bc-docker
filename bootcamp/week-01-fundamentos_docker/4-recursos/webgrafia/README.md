@@ -1,80 +1,48 @@
-# 🌐 Webgrafía - Semana 01
+# 🌐 Webgrafía — Semana 01
 
-## 📚 Documentación Oficial
+Enlaces comprobados el 2026-12-29.
 
-| Recurso            | Descripción           | Enlace                                                              |
-| ------------------ | --------------------- | ------------------------------------------------------------------- |
-| Docker Docs        | Documentación oficial | [docs.docker.com](https://docs.docker.com/)                         |
-| Docker Get Started | Tutorial oficial      | [docs.docker.com/get-started](https://docs.docker.com/get-started/) |
-| Docker Hub         | Registry oficial      | [hub.docker.com](https://hub.docker.com/)                           |
-| Docker Blog        | Noticias y artículos  | [docker.com/blog](https://www.docker.com/blog/)                     |
+## Documentación oficial de Docker
 
----
+| Página | Por qué vale la pena |
+|---|---|
+| [Instalar Docker Engine en Ubuntu](https://docs.docker.com/engine/install/ubuntu/) | La fuente de los pasos de la teoría 04; mírala aquí si algo cambia |
+| [Pasos posteriores en Linux](https://docs.docker.com/engine/install/linux-postinstall/) | El grupo `docker` y su advertencia, con las palabras de Docker |
+| [Superficie de ataque del daemon](https://docs.docker.com/engine/security/#docker-daemon-attack-surface) | Por qué quien controla el daemon controla el equipo |
+| [Docker Desktop con WSL2](https://docs.docker.com/desktop/features/wsl/) | Cómo integrar tu distribución si elegiste Docker Desktop |
+| [Referencia de docker run](https://docs.docker.com/reference/cli/docker/container/run/) | Todas las opciones, con ejemplos. Se consulta, no se lee entera |
+| [Límites de recursos](https://docs.docker.com/engine/containers/resource_constraints/) | Qué hacen exactamente `--memory`, `--memory-swap` y `--cpus` |
+| [Publicar puertos](https://docs.docker.com/engine/network/port-publishing/) | Qué ocurre cuando no escribes `127.0.0.1` |
+| [Almacén de imágenes de containerd](https://docs.docker.com/engine/storage/containerd/) | Qué cambió en Docker 29 y por qué las imágenes ocupan más |
+| [Dar formato a la salida](https://docs.docker.com/engine/cli/formatting/) | Para escribir tus propios `--format` |
 
-## 📖 Tutoriales y Guías
+## Kernel y estándares
 
-| Recurso             | Descripción             | Enlace                                                                                       |
-| ------------------- | ----------------------- | -------------------------------------------------------------------------------------------- |
-| Docker Curriculum   | Tutorial interactivo    | [docker-curriculum.com](https://docker-curriculum.com/)                                      |
-| Play with Docker    | Laboratorio online      | [labs.play-with-docker.com](https://labs.play-with-docker.com/)                              |
-| Katacoda Docker     | Escenarios interactivos | [killercoda.com](https://killercoda.com/playgrounds/scenario/docker)                         |
-| DigitalOcean Docker | Tutoriales paso a paso  | [digitalocean.com/community/tags/docker](https://www.digitalocean.com/community/tags/docker) |
+| Página | Por qué vale la pena |
+|---|---|
+| [namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) | La lista completa de namespaces y qué separa cada uno |
+| [Cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) | El significado exacto de `memory.max` y `memory.events` |
+| [Open Container Initiative](https://opencontainers.org/) | Quién mantiene los estándares y con qué objetivo |
+| [runc](https://github.com/opencontainers/runc) | La pieza que crea el contenedor; su README enseña a usarla sin Docker |
+| [What even is a container?](https://jvns.ca/blog/2016/10/10/what-even-is-a-container/) | Julia Evans lo explica en pocos párrafos y con dibujos |
 
----
+## Las imágenes de la semana
 
-## 📝 Artículos Recomendados
+| Página | Por qué vale la pena |
+|---|---|
+| [nginx](https://hub.docker.com/_/nginx) | Dónde van los archivos de la web y cómo se configura |
+| [postgres](https://hub.docker.com/_/postgres) | Qué variables acepta y dónde guarda los datos desde la versión 18 |
+| [redis](https://hub.docker.com/_/redis) | Las etiquetas disponibles y las opciones de arranque |
+| [adminer](https://hub.docker.com/_/adminer) | Cómo indicarle el servidor por defecto |
 
-### Fundamentos
+## Para practicar sin instalar
 
-| Título               | Fuente      | Enlace                                                                                                                                     |
-| -------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| What is a Container? | Docker      | [docker.com/resources/what-container](https://www.docker.com/resources/what-container/)                                                    |
-| Docker overview      | Docker Docs | [docs.docker.com/get-started/overview](https://docs.docker.com/get-started/overview/)                                                      |
-| Containers vs VMs    | Atlassian   | [atlassian.com/microservices/cloud-computing/containers-vs-vms](https://www.atlassian.com/microservices/cloud-computing/containers-vs-vms) |
-
-### Arquitectura
-
-| Título                         | Fuente      | Enlace                                                                                                                         |
-| ------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Docker Architecture            | Docker Docs | [docs.docker.com/get-started/overview/#docker-architecture](https://docs.docker.com/get-started/overview/#docker-architecture) |
-| Understanding Docker Internals | Medium      | Buscar en Medium "Docker internals"                                                                                            |
-
----
-
-## 🛠️ Herramientas Útiles
-
-| Herramienta              | Descripción             | Enlace                                                                                                          |
-| ------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Docker Desktop           | GUI para Docker         | [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)                           |
-| VS Code Docker Extension | Extensión para VS Code  | [marketplace.visualstudio.com](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker) |
-| Portainer                | UI web para Docker      | [portainer.io](https://www.portainer.io/)                                                                       |
-| Lazydocker               | Terminal UI para Docker | [github.com/jesseduffield/lazydocker](https://github.com/jesseduffield/lazydocker)                              |
+| Página | Por qué vale la pena |
+|---|---|
+| [Play with Docker](https://labs.play-with-docker.com/) | Un Docker temporal en el navegador si tu instalación falla el primer día. Pide una cuenta de Docker |
 
 ---
 
-## 🎓 Plataformas de Aprendizaje
-
-| Plataforma        | Curso                 | Enlace                                                                              |
-| ----------------- | --------------------- | ----------------------------------------------------------------------------------- |
-| Docker            | Docker 101 Tutorial   | [docker.com/101-tutorial](https://www.docker.com/101-tutorial/)                     |
-| Udemy             | Docker Mastery        | [udemy.com](https://www.udemy.com/course/docker-mastery/)                           |
-| LinkedIn Learning | Learning Docker       | [linkedin.com/learning](https://www.linkedin.com/learning/learning-docker-17236240) |
-
----
-
-## 📱 Comunidades
-
-| Comunidad        | Plataforma   | Enlace                                                                                         |
-| ---------------- | ------------ | ---------------------------------------------------------------------------------------------- |
-| Docker Community | Slack        | [dockercommunity.slack.com](https://dockercommunity.slack.com/)                                |
-| r/docker         | Reddit       | [reddit.com/r/docker](https://www.reddit.com/r/docker/)                                        |
-| Docker Forums    | Foro oficial | [forums.docker.com](https://forums.docker.com/)                                                |
-| Stack Overflow   | Q&A          | [stackoverflow.com/questions/tagged/docker](https://stackoverflow.com/questions/tagged/docker) |
-
----
-
-## 🔗 Navegación
-
-| ← Videografía                           | Glosario                               |
-| --------------------------------------- | -------------------------------------- |
+| ← Anterior | Siguiente → |
+|:---|---:|
 | [Videografía](../videografia/README.md) | [Glosario](../../5-glosario/README.md) |

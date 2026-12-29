@@ -1,4 +1,6 @@
-# 📋 Rúbrica de Evaluación - Semana 01
+# Rúbrica de evaluación — Semana 01
+
+> Fundamentos de Docker. Se aprueba con un **mínimo del 70 % en cada evidencia**, no en el promedio.
 
 <!-- uso-ia:inicio -->
 > [!IMPORTANT]
@@ -7,119 +9,81 @@
 > el uso de IA se trata como plagio. Declararlo no baja la nota.
 <!-- uso-ia:fin -->
 
-## 📊 Resumen de Evaluación
+## 📊 Distribución de Evidencias
 
-| Evidencia       | Peso     | Puntos Máximos |
-| --------------- | -------- | -------------- |
-| 🧠 Conocimiento | 30%      | 30 pts         |
-| 💪 Desempeño    | 40%      | 40 pts         |
-| 📦 Producto     | 30%      | 30 pts         |
-| **Total**       | **100%** | **100 pts**    |
+| Evidencia | Peso | Instrumento |
+|---|:--:|---|
+| 🧠 Conocimiento | 30% | Quiz y preguntas de sustentación |
+| 💪 Desempeño | 40% | Prácticas 01 a 05, demostradas en tu equipo |
+| 📦 Producto | 30% | Proyecto: entorno multiservicio |
 
-**Nota mínima aprobatoria**: 70 puntos
+## 🧠 Conocimiento (30%)
 
----
+**Quiz**: 10 preguntas, 10 minutos, mínimo 70 %.
 
-## 🧠 Conocimiento (30 pts)
+| Tema | Qué se pregunta | Dónde se estudia |
+|---|---|---|
+| Imagen y contenedor | Qué se conserva, qué se pierde y qué se comparte | [Teoría 01](1-teoria/01-introduccion-contenedores.md) |
+| Aislamiento | Namespaces, cgroups y kernel compartido | [Teoría 02](1-teoria/02-docker-vs-vm.md), [práctica 04](2-practicas/04-aislamiento-por-dentro.md) |
+| Arquitectura | Qué pieza hace qué, y qué pieza falló | [Teoría 03](1-teoria/03-arquitectura-docker.md) |
+| Nombres de imagen | Registro, etiqueta y digest | [Teoría 03](1-teoria/03-arquitectura-docker.md), [práctica 02](2-practicas/02-explorar-imagenes.md) |
+| Instalación y permisos | Grupo `docker`, socket y errores de conexión | [Teoría 04](1-teoria/04-instalacion.md) |
+| Ciclo de vida y diagnóstico | Estados, códigos de salida, logs y puertos | [Teoría 05](1-teoria/05-comandos-esenciales.md), [prácticas 03](2-practicas/03-ciclo-basico-con-nginx.md) y [05](2-practicas/05-diagnosticar-contenedores.md) |
+| Vocabulario | Los términos de la semana | [Glosario](5-glosario/README.md) |
 
-### Quiz Teórico
+**Sustentación**: respondes con tu entorno delante. Se valora el razonamiento, no la definición.
 
-| Tema              | Puntos | Descripción                       |
-| ----------------- | ------ | --------------------------------- |
-| Contenedorización | 6      | Concepto, beneficios, historia    |
-| Docker vs VMs     | 6      | Diferencias, cuándo usar cada uno |
-| Arquitectura      | 6      | Cliente, daemon, registry         |
-| Comandos básicos  | 6      | run, ps, stop, rm, images         |
-| Conceptos clave   | 6      | Imagen, contenedor, volumen, red  |
+1. Un compañero dice que su contenedor «se cierra solo». ¿Qué le preguntas primero, qué comandos ejecutas y qué
+   conclusiones distintas sacarías según lo que veas?
+2. Tu contenedor corre como `root`. ¿Qué puede hacer ese `root` y qué no? Demuéstralo con dos comandos.
+3. ¿Por qué dos de tus contenedores pueden escuchar en el mismo puerto y, sin embargo, no puedes publicar los dos en el 8080?
+4. Alguien te entrega `app:1.0` y te asegura que es lo mismo que se probó ayer. ¿Cómo lo compruebas?
+5. Señala una línea de tu `up.sh` que podrías quitar sin que falle hoy, y explica en qué situación la echarías de menos.
 
-**Puntos Conocimiento: \_\_\_ / 30**
+## 💪 Desempeño (40%)
 
----
+| Práctica | Criterio | Puntos |
+|---|---|:--:|
+| 01 — Primer contenedor | Encuentra un contenedor terminado, lee sus logs y su código de salida | 4 |
+| 01 — Primer contenedor | Explica por qué un archivo creado en un contenedor no aparece en el siguiente | 4 |
+| 02 — Explorar imágenes | Dice qué ejecuta y en qué puerto escucha una imagen sin arrancarla | 4 |
+| 02 — Explorar imágenes | Mueve una etiqueta y demuestra con el digest que la imagen es otra | 4 |
+| 03 — Ciclo básico con nginx | Publica en `127.0.0.1` y encuentra en los logs un acceso y el motivo de un error | 4 |
+| 03 — Ciclo básico con nginx | Predice, antes de ejecutarlo, qué queda tras `stop` y qué queda tras `rm` | 4 |
+| 04 — Aislamiento por dentro | Localiza el mismo proceso dentro y fuera, y nombra el namespace que lo explica | 4 |
+| 04 — Aislamiento por dentro | Lee el límite de memoria en su cgroup y explica qué pasa al superarlo | 4 |
+| 05 — Diagnosticar | `diagnostico.md` completo, con un comando que demuestra cada causa | 4 |
+| 05 — Diagnosticar | Diagnostica una avería que no estaba en la práctica, siguiendo las cuatro preguntas | 4 |
+| **Total** | | **40** |
 
-## 💪 Desempeño (40 pts)
+## 📦 Producto (30%)
 
-### Ejercicio 01: Primer Contenedor (12 pts)
+| Criterio | Puntos |
+|---|:--:|
+| `up.sh` levanta los cuatro servicios y se puede ejecutar dos veces (requisito 1) | 6 |
+| Web y Adminer publicados solo en `127.0.0.1`; base y caché sin publicar (requisitos 2 y 3) | 5 |
+| Los servicios se encuentran por nombre en la red propia y Adminer muestra tu tabla (requisitos 4 y 8) | 4 |
+| La tabla es de tu dominio y todo lleva comentario en la base (requisito 5) | 3 |
+| Límites de memoria en los cuatro, justificados con lo que mediste (requisito 6) | 3 |
+| La espera tiene un máximo y, si se agota, muestra los logs y termina con código 1 | 3 |
+| `down.sh` borra por nombre, sin dejar volúmenes ni redes, y se puede repetir (requisito 7) | 3 |
+| Comentarios que explican el porqué y las tres respuestas del README | 3 |
+| **Total** | **30** |
 
-| Criterio                        | Puntos | Logrado |
-| ------------------------------- | ------ | ------- |
-| Ejecutar hello-world            | 3      | ☐       |
-| Contenedor interactivo (Ubuntu) | 3      | ☐       |
-| Nginx en segundo plano          | 3      | ☐       |
-| Ver logs y ejecutar comandos    | 3      | ☐       |
+### Penalizaciones
 
-### Ejercicio 02: Explorando Imágenes (14 pts)
-
-| Criterio                     | Puntos | Logrado |
-| ---------------------------- | ------ | ------- |
-| Buscar y descargar imágenes  | 3      | ☐       |
-| Entender y usar tags         | 3      | ☐       |
-| Comparar tamaños de imágenes | 3      | ☐       |
-| Inspeccionar imagen          | 3      | ☐       |
-| Ver historial de capas       | 2      | ☐       |
-
-### Ejercicio 03: Gestionando Contenedores (14 pts)
-
-| Criterio                      | Puntos | Logrado |
-| ----------------------------- | ------ | ------- |
-| Crear red personalizada       | 3      | ☐       |
-| Múltiples contenedores en red | 3      | ☐       |
-| Verificar conectividad        | 3      | ☐       |
-| Monitorear recursos (stats)   | 2      | ☐       |
-| Copiar archivos (cp)          | 3      | ☐       |
-
-**Puntos Desempeño: \_\_\_ / 40**
-
----
-
-## 📦 Producto (30 pts)
-
-### Proyecto: Entorno Multi-Servicio
-
-| Criterio                     | Puntos | Descripción                    |
-| ---------------------------- | ------ | ------------------------------ |
-| **Infraestructura**          | 12     |                                |
-| Red dev-network creada       | 3      | Red bridge funcional           |
-| PostgreSQL configurado       | 3      | Variables de entorno correctas |
-| Redis funcionando            | 3      | Responde PONG                  |
-| Nginx accesible              | 3      | Puerto 8080                    |
-| **Funcionalidad**            | 10     |                                |
-| Adminer conecta a PostgreSQL | 4      | Login exitoso                  |
-| Contenedores se comunican    | 3      | Ping por nombre                |
-| Política de reinicio         | 3      | unless-stopped                 |
-| **Documentación**            | 8      |                                |
-| Capturas de pantalla         | 4      | docker ps, navegador           |
-| Script de limpieza           | 4      | Funcional y documentado        |
-
-**Puntos Producto: \_\_\_ / 30**
+| Situación | Deducción |
+|---|:--:|
+| Contraseña real, tuya o de otra persona, en el repositorio | Grave: Producto a 0 hasta cambiarla y retirarla |
+| Borrado global en un script: `prune` o una lista de todos los contenedores | Grave: −10 |
+| Imagen sin versión, o con `latest` | −5 |
+| Puerto publicado sin `127.0.0.1` | −5 |
+| Uso de `--privileged`, o de `docker.sock` montado en un contenedor | −5 |
+| No sabes explicar una línea de tus scripts | Esa parte se evalúa como no entregada |
+| `TODO` sin resolver en la entrega | −1 por cada uno |
 
 ---
 
-## 📝 Niveles de Desempeño
-
-| Nivel            | Puntos | Descripción                                                      |
-| ---------------- | ------ | ---------------------------------------------------------------- |
-| 🌟 Excelente     | 90-100 | Domina todos los conceptos, proyecto completo y bien documentado |
-| ✅ Competente    | 70-89  | Cumple con los requisitos, algunos detalles por mejorar          |
-| ⚠️ En desarrollo | 50-69  | Necesita refuerzo en algunos temas                               |
-| ❌ Insuficiente  | 0-49   | No cumple con los objetivos mínimos                              |
-
----
-
-## 📌 Checklist de Entrega
-
-- [ ] Docker instalado y funcionando (`docker --version`)
-- [ ] Ejercicio 01 completado
-- [ ] Ejercicio 02 completado
-- [ ] Ejercicio 03 completado
-- [ ] Proyecto con 4 contenedores funcionando
-- [ ] Capturas de pantalla adjuntas
-- [ ] Script de limpieza funcional
-- [ ] Quiz teórico completado (≥70%)
-
----
-
-## 🔗 Navegación
-
-| README Semana          | Siguiente Rúbrica →                                 |
-| ---------------------- | --------------------------------------------------- |
-| [Semana 01](README.md) | [Rúbrica Week-02](../week-02-imagenes_docker/rubrica-evaluacion.md) |
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Proyecto — Entorno multiservicio](3-proyecto/README.md) | [eBooks gratuitos](4-recursos/ebooks-free/README.md) |

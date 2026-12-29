@@ -23,7 +23,7 @@ ESTILO = {
     "npm en lugar de pnpm": r"(?<![\w-])(npm (i|install|ci|run|start)|npx)\b",
     "pip en lugar de uv": r"(?<!uv )\bpip3? install\b|requirements\.txt",
     "MySQL en lugar de PostgreSQL": r"(?i)\b(mysql|mariadb)\b",
-    "docker-compose v1": r"\bdocker-compose(?!\.(yml|yaml))\b",
+    "docker-compose v1": r"\bdocker-compose(?!\.(yml|yaml)|-plugin|-v2)\b",
     "voseo": r"(?i)\b(tenés|podés|querés|sabés|hacé|mirá|fijate|probá|usá|vos)\b",
     "runner sin versión": r"ubuntu-latest",
     "limpieza global": r"docker (system|volume) prune -a?f|docker rm -f \$\(docker ps",

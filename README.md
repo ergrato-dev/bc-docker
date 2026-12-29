@@ -80,7 +80,7 @@ Equipo: Linux, macOS o Windows con WSL2, **8 GB de RAM** y 40 GB libres. La inst
 <!-- semanas:inicio -->
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 01 | Fundamentos de Docker | ⬜ |
+| [01](bootcamp/week-01-fundamentos_docker/README.md) | [Fundamentos de Docker](bootcamp/week-01-fundamentos_docker/README.md) | ✅ |
 | 02 | Imágenes y Dockerfile | ⬜ |
 | 03 | BuildKit: caché, secretos, multiplataforma y bake | ⬜ |
 | 04 | Gestión de contenedores | ⬜ |

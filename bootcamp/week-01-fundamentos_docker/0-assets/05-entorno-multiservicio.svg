@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Cuatro contenedores en una red propia, con solo dos puertos publicados</title>
+  <defs>
+    <marker id="a79c0ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#79c0ff"/></marker>
+    <marker id="a3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect width="890" height="400" fill="#0d1117"/>
+  <rect x="20" y="80" width="170" height="64" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="105" y="107" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">Tu navegador</text>
+  <text x="105" y="127" fill="#8b949e" font-size="13" text-anchor="middle">127.0.0.1</text>
+  <rect x="280" y="50" width="590" height="330" rx="12" fill="none" stroke="#2496ed" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="300" y="76" fill="#79c0ff" font-size="13" font-weight="600" text-anchor="start">red s01-net</text>
+  <rect x="330" y="100" width="200" height="70" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="430" y="130" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">s01-web</text>
+  <text x="430" y="150" fill="#8b949e" font-size="13" text-anchor="middle">nginx, puerto 80</text>
+  <rect x="330" y="230" width="200" height="70" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="430" y="260" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">s01-admin</text>
+  <text x="430" y="280" fill="#8b949e" font-size="13" text-anchor="middle">Adminer, puerto 8080</text>
+  <rect x="640" y="230" width="200" height="70" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="740" y="260" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">s01-db</text>
+  <text x="740" y="280" fill="#8b949e" font-size="13" text-anchor="middle">PostgreSQL, puerto 5432</text>
+  <rect x="640" y="100" width="200" height="70" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="740" y="130" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="middle">s01-cache</text>
+  <text x="740" y="150" fill="#8b949e" font-size="13" text-anchor="middle">Redis, puerto 6379</text>
+  <path d="M190 112 H326" fill="none" stroke="#79c0ff" stroke-width="2" marker-end="url(#a79c0ff)"/>
+  <text x="236" y="102" fill="#8b949e" font-size="13" text-anchor="middle">8080</text>
+  <path d="M105 144 V265 H326" fill="none" stroke="#79c0ff" stroke-width="2" marker-end="url(#a79c0ff)"/>
+  <text x="216" y="255" fill="#8b949e" font-size="13" text-anchor="middle">8081</text>
+  <path d="M530 265 H636" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#a3fb950)"/>
+  <text x="583" y="254" fill="#8b949e" font-size="13" text-anchor="middle">por nombre</text>
+  <text x="575" y="340" fill="#8b949e" font-size="13" text-anchor="middle">Base y caché no publican puerto: solo se llega desde la red propia</text>
+</svg>
