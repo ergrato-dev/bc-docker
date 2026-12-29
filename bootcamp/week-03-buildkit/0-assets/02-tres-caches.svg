@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>La caché de capas guarda pasos completos, el cache mount guarda descargas y la caché externa viaja entre builders</title>
+  <defs>
+
+  </defs>
+  <rect width="840" height="400" fill="#0d1117"/>
+  <text x="420" y="34" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Tres cachés para tres problemas</text>
+  <rect x="30" y="64" width="240" height="210" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="150" y="96" fill="#2496ed" font-size="16" font-weight="600" text-anchor="middle">Caché de capas</text>
+  <text x="150" y="130" fill="#f0f6fc" font-size="14" text-anchor="middle">El resultado del paso</text>
+  <text x="150" y="156" fill="#8b949e" font-size="13" text-anchor="middle">Dura mientras nada cambie</text>
+  <path d="M50 180 H250" stroke="#30363d" stroke-width="1.5"/>
+  <text x="150" y="210" fill="#8b949e" font-size="13" text-anchor="middle">Si cambia el lock:</text>
+  <text x="150" y="236" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">todo el RUN se repite</text>
+  <rect x="300" y="64" width="240" height="210" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="420" y="96" fill="#3fb950" font-size="16" font-weight="600" text-anchor="middle">Cache mount</text>
+  <text x="420" y="130" fill="#f0f6fc" font-size="14" text-anchor="middle">Una carpeta entre builds</text>
+  <text x="420" y="156" fill="#8b949e" font-size="13" text-anchor="middle">Sobrevive a un lock nuevo</text>
+  <path d="M320 180 H520" stroke="#30363d" stroke-width="1.5"/>
+  <text x="420" y="210" fill="#8b949e" font-size="13" text-anchor="middle">Si cambia el lock:</text>
+  <text x="420" y="236" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">solo baja lo nuevo</text>
+  <rect x="570" y="64" width="240" height="210" rx="8" fill="#161b22" stroke="#79c0ff" stroke-width="1.5"/>
+  <text x="690" y="96" fill="#79c0ff" font-size="16" font-weight="600" text-anchor="middle">Caché externa</text>
+  <text x="690" y="130" fill="#f0f6fc" font-size="14" text-anchor="middle">Capas en archivos o registro</text>
+  <text x="690" y="156" fill="#8b949e" font-size="13" text-anchor="middle">Llega a otra máquina</text>
+  <path d="M590 180 H790" stroke="#30363d" stroke-width="1.5"/>
+  <text x="690" y="210" fill="#8b949e" font-size="13" text-anchor="middle">Si el builder es nuevo:</text>
+  <text x="690" y="236" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">empieza con la caché</text>
+  <text x="150" y="304" fill="#8b949e" font-size="13" text-anchor="middle">automática</text>
+  <text x="420" y="304" fill="#f0f6fc" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">--mount=type=cache</text>
+  <text x="690" y="304" fill="#f0f6fc" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">--cache-to / --cache-from</text>
+  <rect x="30" y="328" width="780" height="46" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="420" y="356" fill="#e3b341" font-size="14" text-anchor="middle">La caché externa lleva capas, no cache mounts: esos se quedan en su builder</text>
+</svg>

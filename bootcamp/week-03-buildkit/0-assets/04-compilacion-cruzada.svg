@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Emular ejecuta el compilador del destino; la compilación cruzada ejecuta el tuyo y solo cambia el binario</title>
+  <defs>
+    <marker id="m8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8b949e"/></marker>
+    <marker id="me3b341" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e3b341"/></marker>
+    <marker id="m3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect width="840" height="420" fill="#0d1117"/>
+  <text x="420" y="34" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Dos formas de llegar a arm64 desde amd64</text>
+  <text x="210" y="72" fill="#e3b341" font-size="16" font-weight="600" text-anchor="middle">Emulación</text>
+  <text x="630" y="72" fill="#3fb950" font-size="16" font-weight="600" text-anchor="middle">Compilación cruzada</text>
+  <rect x="60" y="90" width="300" height="60" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="210" y="116" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">golang para arm64</text>
+  <text x="210" y="136" fill="#8b949e" font-size="12" text-anchor="middle">el compilador es de arm64</text>
+  <rect x="60" y="190" width="300" height="60" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="210" y="216" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">QEMU traduce cada instrucción</text>
+  <text x="210" y="236" fill="#8b949e" font-size="12" text-anchor="middle">sin él: exec format error</text>
+  <rect x="480" y="90" width="300" height="60" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="630" y="116" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">golang para amd64</text>
+  <text x="630" y="136" fill="#8b949e" font-size="12" text-anchor="middle">FROM --platform=$BUILDPLATFORM</text>
+  <rect x="480" y="190" width="300" height="60" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="630" y="216" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">GOARCH=$TARGETARCH</text>
+  <text x="630" y="236" fill="#8b949e" font-size="12" text-anchor="middle">corre en tu CPU, a velocidad normal</text>
+  <path d="M210 152 V186" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <path d="M630 152 V186" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <rect x="270" y="300" width="300" height="60" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="420" y="326" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Índice: s03-hello:1.0.0</text>
+  <text x="420" y="346" fill="#8b949e" font-size="12" text-anchor="middle">linux/amd64 y linux/arm64</text>
+  <path d="M210 252 C210 290 330 270 350 296" fill="none" stroke="#e3b341" stroke-width="2" marker-end="url(#me3b341)"/>
+  <path d="M630 252 C630 290 510 270 490 296" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <text x="420" y="392" fill="#8b949e" font-size="13" text-anchor="middle">El resultado es el mismo: una etiqueta y un manifiesto por plataforma</text>
+</svg>

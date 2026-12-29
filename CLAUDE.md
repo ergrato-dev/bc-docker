@@ -19,7 +19,7 @@ El formato es el de los `bc-*` más recientes (modelo: `bc-github-actions`).
 |:--:|---|:--:|
 | [01](bootcamp/week-01-fundamentos_docker/README.md) | [Fundamentos de Docker](bootcamp/week-01-fundamentos_docker/README.md) | ✅ |
 | [02](bootcamp/week-02-imagenes_docker/README.md) | [Imágenes y Dockerfile](bootcamp/week-02-imagenes_docker/README.md) | ✅ |
-| 03 | BuildKit: caché, secretos, multiplataforma y bake | ⬜ |
+| [03](bootcamp/week-03-buildkit/README.md) | [BuildKit: caché, secretos, multiplataforma y bake](bootcamp/week-03-buildkit/README.md) | ✅ |
 | 04 | Gestión de contenedores | ⬜ |
 | 05 | Redes en Docker | ⬜ |
 | 06 | Volúmenes y persistencia | ⬜ |

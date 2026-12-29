@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Bake lee targets, grupos y variables de un archivo y lanza todos los builds juntos</title>
+  <defs>
+    <marker id="m8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8b949e"/></marker>
+    <marker id="m3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect width="840" height="360" fill="#0d1117"/>
+  <text x="420" y="34" fill="#f0f6fc" font-size="18" font-weight="600" text-anchor="middle">Un archivo describe todos los builds</text>
+  <rect x="30" y="64" width="250" height="240" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="155" y="92" fill="#79c0ff" font-size="14" font-weight="600" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">docker-bake.hcl</text>
+  <rect x="50" y="118" width="210" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="155" y="141" fill="#f0f6fc" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">variable VERSION</text>
+  <rect x="50" y="164" width="210" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="155" y="187" fill="#f0f6fc" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">group default</text>
+  <rect x="50" y="210" width="210" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="155" y="233" fill="#f0f6fc" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">target _common</text>
+  <rect x="50" y="256" width="210" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="155" y="279" fill="#f0f6fc" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">target api, probe</text>
+  <rect x="350" y="150" width="150" height="70" rx="8" fill="#161b22" stroke="#2496ed" stroke-width="1.5"/>
+  <text x="425" y="181" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">BuildKit</text>
+  <text x="425" y="201" fill="#8b949e" font-size="12" text-anchor="middle">pasos en paralelo</text>
+  <rect x="580" y="80" width="230" height="80" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="695" y="116" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s03-api:1.0.0</text>
+  <text x="695" y="136" fill="#8b949e" font-size="12" text-anchor="middle">amd64 y arm64</text>
+  <rect x="580" y="210" width="230" height="80" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="695" y="246" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">s03-probe:1.0.0</text>
+  <text x="695" y="266" fill="#8b949e" font-size="12" text-anchor="middle">amd64 y arm64</text>
+  <path d="M282 185 H346" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#m8b949e)"/>
+  <path d="M502 175 C545 165 535 120 576 120" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <path d="M502 195 C545 205 535 250 576 250" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#m3fb950)"/>
+  <text x="420" y="338" fill="#8b949e" font-size="13" text-anchor="middle">Un paso que comparten dos targets se ejecuta una sola vez</text>
+</svg>

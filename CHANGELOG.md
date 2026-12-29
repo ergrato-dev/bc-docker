@@ -11,6 +11,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - `scripts/verificar.py` y su workflow
 - Semana 01 adaptada a Docker 29: 5 teorías, 5 prácticas ejecutadas y proyecto multiservicio con `up.sh` y `down.sh`
 - Semana 02 reescrita: 6 teorías, 5 prácticas ejecutadas y proyecto de API en Node con pnpm, en dos etapas y sin root
+- Semana 03 nueva: BuildKit, cache mounts, secretos, multiplataforma y bake; 6 teorías, 5 prácticas ejecutadas y proyecto de dos servicios
 
 ### Changed
 

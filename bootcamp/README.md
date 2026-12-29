@@ -16,7 +16,7 @@ escribiendo o adaptando. Las semanas sin publicar no llevan enlace.
 |:--:|---|:--:|
 | [01](week-01-fundamentos_docker/README.md) | [Fundamentos de Docker](week-01-fundamentos_docker/README.md) | ✅ |
 | [02](week-02-imagenes_docker/README.md) | [Imágenes y Dockerfile](week-02-imagenes_docker/README.md) | ✅ |
-| 03 | BuildKit: caché, secretos, multiplataforma y bake | ⬜ |
+| [03](week-03-buildkit/README.md) | [BuildKit: caché, secretos, multiplataforma y bake](week-03-buildkit/README.md) | ✅ |
 | 04 | Gestión de contenedores | ⬜ |
 
 ### Fase 2 — Aplicaciones multicontenedor (S05-08, 40 h)

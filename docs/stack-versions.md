@@ -13,6 +13,7 @@ anteriores hasta que se adapten.
 | Docker Engine | 29.10.2 | 29 |
 | Docker Compose | 5.8.1 | 5 |
 | buildx | 0.39.1 | — |
+| BuildKit | `moby/buildkit:v0.35.2` | Solo para builders `docker-container` |
 
 Compose pasó de la serie 2 a la 5 para no confundirse con el antiguo formato de archivo 3.x.
 
@@ -54,6 +55,7 @@ Compose pasó de la serie 2 a la 5 para no confundirse con el antiguo formato de
 | fastapi | 0.168.3 | Semana 02, práctica 05 |
 | uvicorn | 0.58.0 | Semana 02, práctica 05 |
 | pytest | 9.1.1 | Semana 02, práctica 05 |
+| pandas | 3.1.2 | Semana 03, práctica 01 |
 
 ## Actions
 

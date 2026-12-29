@@ -107,4 +107,4 @@ Los términos nuevos, en orden alfabético. Capa, digest, etiqueta, índice y ma
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía](../4-recursos/webgrafia/README.md) | [Índice del bootcamp](../../README.md) |
+| [Webgrafía](../4-recursos/webgrafia/README.md) | [Semana 03 — BuildKit](../../week-03-buildkit/README.md) |
