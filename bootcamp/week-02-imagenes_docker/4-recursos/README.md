@@ -20,7 +20,7 @@ Esta sección contiene recursos adicionales para profundizar en los temas de la 
 
 ### Documentación Oficial
 
-- [Dockerfile Reference](https://docs.docker.com/engine/reference/dockerfile/)
+- [Dockerfile Reference](https://docs.docker.com/reference/dockerfile/)
 - [Best Practices for Dockerfiles](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
 - [Multi-stage Builds](https://docs.docker.com/build/building/multi-stage/)
 - [.dockerignore Reference](https://docs.docker.com/engine/reference/builder/#dockerignore-file)

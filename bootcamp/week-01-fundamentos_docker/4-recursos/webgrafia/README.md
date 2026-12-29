@@ -38,7 +38,6 @@
 | ------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Docker Architecture            | Docker Docs | [docs.docker.com/get-started/overview/#docker-architecture](https://docs.docker.com/get-started/overview/#docker-architecture) |
 | Understanding Docker Internals | Medium      | Buscar en Medium "Docker internals"                                                                                            |
-| Namespaces and cgroups         | RedHat      | [redhat.com/en/blog/understanding-linux-containers](https://www.redhat.com/en/blog/understanding-linux-containers)             |
 
 ---
 
@@ -59,7 +58,6 @@
 | ----------------- | --------------------- | ----------------------------------------------------------------------------------- |
 | Docker            | Docker 101 Tutorial   | [docker.com/101-tutorial](https://www.docker.com/101-tutorial/)                     |
 | Udemy             | Docker Mastery        | [udemy.com](https://www.udemy.com/course/docker-mastery/)                           |
-| Coursera          | Docker for Developers | [coursera.org](https://www.coursera.org/learn/docker-for-developers)                |
 | LinkedIn Learning | Learning Docker       | [linkedin.com/learning](https://www.linkedin.com/learning/learning-docker-17236240) |
 
 ---

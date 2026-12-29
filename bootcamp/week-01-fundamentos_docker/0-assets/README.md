@@ -43,4 +43,4 @@ Los diagramas utilizan la paleta oficial de Docker y colores complementarios:
 
 | ← Anterior                    | Inicio                 | Siguiente →                    |
 | ----------------------------- | ---------------------- | ------------------------------ |
-| [README Semana](../README.md) | [Teoría](../1-teoria/) | [Ejercicios](../2-ejercicios/) |
+| [README Semana](../README.md) | [Teoría](../1-teoria/) | [Ejercicios](../2-practicas/) |

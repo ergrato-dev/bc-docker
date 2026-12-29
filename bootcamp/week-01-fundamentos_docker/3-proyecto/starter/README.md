@@ -219,7 +219,6 @@ Si te atascas, revisa:
 
 1. Los logs del contenedor: `docker logs <nombre>`
 2. El estado de la red: `docker network inspect dev-network`
-3. La solución completa en [../solution/](../solution/)
 
 ---
 
@@ -227,4 +226,4 @@ Si te atascas, revisa:
 
 | ← Proyecto                      | Solución →                            |
 | ------------------------------- | ------------------------------------- |
-| [README Proyecto](../README.md) | [Ver Solución](../solution/README.md) |
+| [README Proyecto](../README.md) |

@@ -105,4 +105,4 @@
 
 | ← Anterior                                          | Actual              | Siguiente →                                         |
 | --------------------------------------------------- | ------------------- | --------------------------------------------------- |
-| [Rúbrica Week-01](../week-01-fundamentos_docker/rubrica-evaluacion.md) | **Rúbrica Week-02** | [Rúbrica Week-03](../week-03-gestion_contenedores/rubrica-evaluacion.md) |
+| [Rúbrica Week-01](../week-01-fundamentos_docker/rubrica-evaluacion.md) | **Rúbrica Week-02** | [Rúbrica Week-04](../week-04-gestion_contenedores/rubrica-evaluacion.md) |

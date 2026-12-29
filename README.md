@@ -4,37 +4,35 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg" alt="License CC BY-NC-SA 4.0"></a>
-  <a href="#"><img src="https://img.shields.io/badge/semanas-10-yellow.svg" alt="10 Semanas"></a>
-  <a href="#"><img src="https://img.shields.io/badge/horas-60-orange.svg" alt="60 Horas"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Docker-27+-2496ED?logo=docker&logoColor=white" alt="Docker 27+"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square" alt="PRs Welcome"></a>
+  <a href="#"><img src="https://img.shields.io/badge/semanas-16-yellow.svg" alt="16 Semanas"></a>
+  <a href="#"><img src="https://img.shields.io/badge/horas-160-orange.svg" alt="160 Horas"></a>
+  <a href="docs/stack-versions.md"><img src="https://img.shields.io/badge/Docker-29+-2496ED?logo=docker&logoColor=white" alt="Docker 29+"></a>
 </p>
 
 <p align="center">
-  <a href="README-EN.md"><img src="https://img.shields.io/badge/🇺🇸_English-0969DA?style=for-the-badge&logoColor=white" alt="English Version"></a>
+  <a href="README_EN.md"><img src="https://img.shields.io/badge/🇺🇸_English-0969DA?style=for-the-badge&logoColor=white" alt="English Version"></a>
 </p>
 
 ---
 
 ## 📋 Descripción
 
-**Bootcamp Docker Zero to Hero** es un programa de formación intensiva de **10 semanas** diseñado para llevarte desde los conceptos básicos de contenedores hasta el despliegue de aplicaciones en producción con Docker, incluido un clúster con Docker Swarm.
-
-Este bootcamp es parte de la serie **Zero to Hero** y sirve como preparación ideal para el siguiente nivel: **Kubernetes**.
+Bootcamp de **16 semanas a 10 h/semana (160 horas)** que lleva Docker **de cero a producción**: desde tu primer contenedor hasta un clúster Docker Swarm con despliegues sin corte, pasando por BuildKit, Compose, registros, seguridad, cadena de suministro y CI/CD.
 
 ### 🎯 Objetivos
 
-Al finalizar el bootcamp, los estudiantes serán capaces de:
+Al finalizar el bootcamp serás capaz de:
 
-- ✅ Comprender la diferencia entre contenedores y máquinas virtuales
-- ✅ Crear y optimizar imágenes Docker con Dockerfile
-- ✅ Gestionar el ciclo de vida completo de contenedores
-- ✅ Configurar redes para comunicación entre contenedores
-- ✅ Implementar persistencia de datos con volúmenes
-- ✅ Orquestar aplicaciones multi-contenedor con Docker Compose
-- ✅ Aplicar buenas prácticas de seguridad en contenedores
-- ✅ Preparar aplicaciones para entornos de producción
-- ✅ Integrar Docker en flujos de CI/CD básicos
+- ✅ Explicar qué aísla un contenedor y qué comparte con el host
+- ✅ Escribir Dockerfiles pequeños, reproducibles y sin root
+- ✅ Usar BuildKit: caché, secretos de build, varias plataformas y bake
+- ✅ Diseñar redes y persistencia, y restaurar un backup probado
+- ✅ Definir aplicaciones completas con Docker Compose
+- ✅ Desarrollar y probar dentro de contenedores
+- ✅ Publicar imágenes en un registro e identificarlas por digest
+- ✅ Endurecer un contenedor y demostrar qué contiene y quién lo construyó
+- ✅ Automatizar build, pruebas, escaneo y publicación
+- ✅ Operar una aplicación en un host y en un clúster Swarm
 
 ---
 
@@ -54,224 +52,145 @@ Este material se elaboró con asistencia de IA generativa. El autor del bootcamp
 
 ---
 
+## 📋 Prerrequisitos
+
+| Qué se asume | Dónde se aprende si falta |
+|---|---|
+| Terminal: navegar, variables de entorno, ejecutar scripts | [bc-linux-commandline](https://github.com/ergrato-dev/bc-linux-commandline) |
+| Git: commit, branch, push | [bc-github](https://github.com/ergrato-dev/bc-github) |
+
+Equipo: Linux, macOS o Windows con WSL2, **8 GB de RAM** y 40 GB libres. La instalación se enseña en la Semana 01 y se resume en [`docs/setup-entorno.md`](docs/setup-entorno.md).
+
+---
+
 ## 🗓️ Estructura del Bootcamp
 
-|      Etapa       | Semanas | Horas | Temas Principales                                    |
-| :--------------: | :-----: | :---: | ---------------------------------------------------- |
-| **Fundamentos**  |   1-2   |  12h  | Conceptos básicos, instalación, Dockerfile, imágenes |
-|   **Gestión**    |   3-4   |  12h  | Contenedores, ciclo de vida, redes, comunicación     |
-| **Persistencia** |    5    |  6h   | Volúmenes, bind mounts, backups                      |
-| **Orquestación** |   6-7   |  12h  | Docker Compose básico y avanzado                     |
-|  **Producción**  |    8    |  6h   | Seguridad, buenas prácticas, CI/CD                   |
-|   **Clúster**    |  9-10   |  12h  | Docker Swarm: nodos, servicios, stacks, operación    |
+<!-- fases:inicio -->
+| Fase | Semanas | Horas | Temas |
+|---|:--:|:--:|---|
+| **1 · Fundamentos** | 01-04 | 40 h | Contenedores, Dockerfile, BuildKit, ciclo de vida |
+| **2 · Aplicaciones multicontenedor** | 05-08 | 40 h | Redes, volúmenes, Compose básico y avanzado |
+| **3 · Desarrollo y distribución** | 09-10 | 20 h | `watch`, devcontainers, Testcontainers, registros |
+| **4 · Seguridad y entrega** | 11-13 | 30 h | Endurecimiento, SBOM, firma, CI/CD |
+| **5 · Producción** | 14-16 | 30 h | Proxy con TLS, observabilidad, Swarm |
+<!-- fases:fin -->
 
-**Total: 10 semanas** | **60 horas** de formación intensiva
+**Total: 16 semanas** | **160 horas**
+
+<!-- semanas:inicio -->
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 01 | Fundamentos de Docker | ⬜ |
+| 02 | Imágenes y Dockerfile | ⬜ |
+| 03 | BuildKit: caché, secretos, multiplataforma y bake | ⬜ |
+| 04 | Gestión de contenedores | ⬜ |
+| 05 | Redes en Docker | ⬜ |
+| 06 | Volúmenes y persistencia | ⬜ |
+| 07 | Docker Compose básico | ⬜ |
+| 08 | Docker Compose avanzado | ⬜ |
+| 09 | Desarrollo con contenedores | ⬜ |
+| 10 | Registros y distribución de imágenes | ⬜ |
+| 11 | Seguridad en ejecución | ⬜ |
+| 12 | Cadena de suministro: escaneo, SBOM y firma | ⬜ |
+| 13 | CI/CD con Docker | ⬜ |
+| 14 | Producción en un host | ⬜ |
+| 15 | Docker Swarm: clúster y servicios | ⬜ |
+| 16 | Swarm en producción y proyecto final | ⬜ |
+<!-- semanas:fin -->
+
+✅ publicada con el formato y las 10 horas actuales · ⬜ en preparación.
 
 ---
 
 ## 📚 Contenido por Semana
 
-Cada semana incluye:
-
 ```
-bootcamp/week-XX/
-├── README.md                 # Descripción y objetivos
+bootcamp/week-NN-tema/
+├── README.md                 # Objetivos, contenidos, tiempos, entregables
 ├── rubrica-evaluacion.md     # Criterios de evaluación
-├── 0-assets/                 # Imágenes y diagramas
+├── 0-assets/                 # Diagramas SVG
 ├── 1-teoria/                 # Material teórico
-├── 2-ejercicios/             # Ejercicios guiados
-├── 3-proyecto/               # Proyecto semanal
-├── 4-recursos/               # Recursos adicionales
-│   ├── ebooks-free/
-│   ├── videografia/
-│   └── webgrafia/
-└── 5-glosario/               # Términos clave
+├── 2-practicas/              # Prácticas guiadas paso a paso
+├── 3-proyecto/               # Proyecto semanal y su starter/
+├── 4-recursos/               # ebooks-free, videografia, webgrafia
+└── 5-glosario/               # Términos clave A-Z
 ```
-
-### 🔑 Componentes Clave
-
-| Semana | Tema                         | Descripción                                                       |
-| ------ | ---------------------------- | ----------------------------------------------------------------- |
-| [01](bootcamp/week-01-fundamentos_docker/README.md) | [**Fundamentos de Docker**](bootcamp/week-01-fundamentos_docker/README.md) | Conceptos básicos, arquitectura, instalación, comandos esenciales |
-| [02](bootcamp/week-02-imagenes_docker/README.md) | [**Imágenes Docker**](bootcamp/week-02-imagenes_docker/README.md) | Dockerfile, capas, construcción, optimización, multi-stage builds |
-| [03](bootcamp/week-03-gestion_contenedores/README.md) | [**Gestión de Contenedores**](bootcamp/week-03-gestion_contenedores/README.md) | Ciclo de vida, logs, exec, variables de entorno, recursos         |
-| [04](bootcamp/week-04-redes_docker/README.md) | [**Redes en Docker**](bootcamp/week-04-redes_docker/README.md) | Bridge, host, overlay, DNS interno, port mapping                  |
-| [05](bootcamp/week-05-volumenes_persistencia/README.md) | [**Volúmenes y Persistencia**](bootcamp/week-05-volumenes_persistencia/README.md) | Named volumes, bind mounts, tmpfs, backups y restore              |
-| [06](bootcamp/week-06-docker_compose_basico/README.md) | [**Docker Compose Básico**](bootcamp/week-06-docker_compose_basico/README.md) | Servicios múltiples, dependencias, override files                 |
-| [07](bootcamp/week-07-docker_compose_avanzado/README.md) | [**Docker Compose Avanzado**](bootcamp/week-07-docker_compose_avanzado/README.md) | Profiles, extends, healthchecks, secrets, configs                 |
-| [08](bootcamp/week-08-seguridad_produccion/README.md) | [**Seguridad y Producción**](bootcamp/week-08-seguridad_produccion/README.md) | Usuarios no-root, escaneo de vulnerabilidades, CI/CD básico       |
-| [09](bootcamp/week-09-docker_swarm/README.md) | [**Docker Swarm**](bootcamp/week-09-docker_swarm/README.md) | Clúster, managers y workers, servicios, overlay, routing mesh     |
-| [10](bootcamp/week-10-swarm_produccion/README.md) | [**Swarm en Producción**](bootcamp/week-10-swarm_produccion/README.md) | Stacks, secrets, rolling updates, placement, operación del clúster |
 
 ---
 
 ## 🛠️ Stack Tecnológico
 
-| Tecnología     | Versión    | Uso                   |
-| -------------- | ---------- | --------------------- |
-| Docker         | **27+**    | Motor de contenedores |
-| Docker Compose | **2.31+**  | Orquestación local    |
-| Git            | **2.40+**  | Control de versiones  |
-| VS Code        | **Latest** | Editor recomendado    |
+Versiones exactas y fecha de comprobación en [`docs/stack-versions.md`](docs/stack-versions.md).
 
-> Nota: Docker Compose saltó de la serie de versión `2.x` directo a `5.x` (evitando `3.x`/`4.x`
-> para no confundirse con el formato de archivo Compose). `2.31+` sigue siendo un piso mínimo
-> válido para todo el contenido del bootcamp — no te preocupes si `docker compose version`
-> muestra un número mayor.
-
-**Entorno de desarrollo**: Docker Desktop (Windows/macOS) o Docker Engine (Linux)
+| Tecnología | Uso |
+|---|---|
+| Docker Engine 29+ · Docker Compose 5+ · buildx | Motor, aplicaciones y builds |
+| Python con uv · Node con pnpm · Go | Aplicaciones de ejemplo |
+| PostgreSQL · Redis · nginx | Servicios de las prácticas |
+| Trivy · cosign · hadolint | Escaneo, firma y lint |
+| Traefik · Docker Swarm | Producción |
 
 ---
 
 ## 🚀 Inicio Rápido
 
-### Prerrequisitos
-
-- **Docker** y **Docker Compose** instalados
-- **Git** para control de versiones
-- **VS Code** (recomendado) con extensiones incluidas
-- Navegador moderno (Chrome, Firefox, Edge)
-
-### 1. Clonar el Repositorio
-
 ```bash
 git clone https://github.com/ergrato-dev/bc-docker.git
 cd bc-docker
+docker version && docker compose version
+docker run --rm hello-world
 ```
 
-### 2. Instalar Extensiones de VS Code
-
-```bash
-# Abrir en VS Code
-code .
-
-# Las extensiones recomendadas aparecerán automáticamente
-# O ejecutar: Ctrl+Shift+P → "Extensions: Show Recommended Extensions"
-```
-
-### 3. Verificar Instalación de Docker
-
-```bash
-# Verificar Docker
-docker --version
-docker compose version
-
-# Ejecutar contenedor de prueba
-docker run hello-world
-```
-
-### 4. Navegar a la Semana Actual
-
-```bash
-cd bootcamp/week-01-fundamentos_docker
-```
-
-### 5. Seguir las Instrucciones
-
-Cada semana contiene un `README.md` con instrucciones detalladas.
+Después abre la [Semana 01](bootcamp/week-01-fundamentos_docker/README.md).
 
 ---
 
-## 📊 Metodología de Aprendizaje
+## 📊 Metodología
 
-### ⏱️ Distribución del Tiempo Semanal (6 horas)
+- 🧩 **Práctica deliberada**: cada paso con su porqué, su comando y su verificación
+- 📌 **Versiones fijadas**: nada de `latest` en lo que ejecutas
+- 🔐 **Seguridad por defecto**: puertos en `127.0.0.1`, sin root y sin secretos en la imagen
 
-| Actividad     | Tiempo | Descripción                 |
-| ------------- | ------ | --------------------------- |
-| 📖 Teoría     | 1.5h   | Conceptos y fundamentos     |
-| 💻 Ejercicios | 2.5h   | Práctica guiada             |
-| 🚀 Proyecto   | 1.5h   | Aplicación de conocimientos |
-| 📚 Recursos   | 0.5h   | Material complementario     |
+### Distribución del tiempo (10 h/semana)
 
-### 🏆 Sistema de Evaluación
+| Actividad | Horas |
+|---|:--:|
+| 📖 Teoría | 2,5 |
+| 💻 Prácticas | 4,5 |
+| 🚀 Proyecto | 2,5 |
+| 🧠 Quiz y recursos | 0,5 |
 
-| Evidencia       | Peso | Descripción                              |
-| --------------- | ---- | ---------------------------------------- |
-| 🧠 Conocimiento | 30%  | Quiz teórico (≥70% para aprobar)         |
-| 💪 Desempeño    | 40%  | Ejercicios completados correctamente     |
-| 📦 Producto     | 30%  | Proyecto semanal funcional y documentado |
+### Evaluación
+
+| Evidencia | Peso | Instrumento |
+|---|:--:|---|
+| 🧠 Conocimiento | 30 % | Quiz semanal de 10 preguntas y sustentación |
+| 💪 Desempeño | 40 % | Prácticas verificadas paso a paso |
+| 📦 Producto | 30 % | Proyecto semanal |
+
+**Criterio de aprobación**: mínimo 70 % en cada evidencia.
 
 ---
 
 ## 🤝 Contribuir
 
-¡Las contribuciones son bienvenidas! Este es un proyecto educativo de código abierto.
+Las propuestas y los errores se reportan en los [issues](https://github.com/ergrato-dev/bc-docker/issues); el repositorio no acepta pull requests externos. Detalle en la [Guía de Contribución](CONTRIBUTING.md) y el [Código de Conducta](CODE_OF_CONDUCT.md). La guía de autoría es [`CLAUDE.md`](CLAUDE.md).
 
-### Cómo Contribuir
-
-1. Lee la [Guía de Contribución](CONTRIBUTING.md)
-2. Revisa el [Código de Conducta](CODE_OF_CONDUCT.md)
-3. Fork del repositorio
-4. Crea tu rama (`git checkout -b feature/nueva-funcionalidad`)
-5. Commit con [Conventional Commits](https://www.conventionalcommits.org/) (`git commit -m 'feat: add new exercise'`)
-6. Push a la rama (`git push origin feature/nueva-funcionalidad`)
-7. Abre un Pull Request
-
-### 📋 Áreas de Contribución
-
-- ✨ Ejercicios adicionales
-- 📚 Mejoras en documentación
-- 🐛 Corrección de errores
-- 🎨 Recursos visuales (diagramas SVG)
-- 🌐 Traducciones
-- 📹 Videos tutoriales
-
----
-
-## 📞 Soporte
-
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/ergrato-dev/bc-docker/discussions)
-- 🐛 **Issues**: [GitHub Issues](https://github.com/ergrato-dev/bc-docker/issues)
-
----
+Vulnerabilidades: [Política de Seguridad](SECURITY.md).
 
 ## 📄 Licencia
 
-Este proyecto está licenciado bajo la licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0) - ver el archivo [LICENSE](LICENSE) para más detalles.
-
----
-
-## 🏆 Agradecimientos
-
-- [Docker](https://docker.com/) - Por revolucionar el despliegue de aplicaciones
-- [Docker Hub](https://hub.docker.com/) - Por el registro de imágenes
-- [Play with Docker](https://labs.play-with-docker.com/) - Por el entorno de práctica online
-- Comunidad Docker - Por recursos y ejemplos
-- Todos los contribuidores
-
----
-
-## 📚 Documentación Adicional
-
-- [🤖 Instrucciones de Copilot](.github/copilot-instructions.md)
-- [🤝 Guía de Contribución](CONTRIBUTING.md)
-- [📜 Código de Conducta](CODE_OF_CONDUCT.md)
-- [🔒 Política de Seguridad](SECURITY.md)
-
----
-
-## 🚀 ¿Qué sigue?
-
-Después de completar este bootcamp, estarás preparado para:
-
-- 🎓 **Bootcamp Kubernetes** - Orquestación de contenedores a escala
-- ☁️ Despliegue en cloud (AWS, GCP, Azure)
-- 🔄 Pipelines de CI/CD avanzados
+CC BY-NC-SA 4.0 — ver [LICENSE](LICENSE).
 
 ---
 
 <p align="center">
-  <strong>🐳 Bootcamp Docker - Zero to Hero</strong><br>
-  <em>De cero a experto en contenedores en 10 semanas</em>
+  <strong>🐳 Bootcamp Docker — Zero to Hero</strong><br>
+  <em>16 semanas · 160 horas</em>
 </p>
 
 <p align="center">
-  <a href="bootcamp/week-01-fundamentos_docker">Comenzar Semana 1</a> •
-  <a href="docs">Ver Documentación</a> •
-  <a href="https://github.com/ergrato-dev/bc-docker/issues">Reportar Issue</a> •
-  <a href="CONTRIBUTING.md">Contribuir</a>
-</p>
-
-<p align="center">
-  Hecho con ❤️ para la comunidad de desarrolladores
+  <a href="bootcamp/README.md">Ver Semanas</a> •
+  <a href="docs/README.md">Ver Documentación</a> •
+  <a href="https://github.com/ergrato-dev/bc-docker/issues">Reportar Issue</a>
 </p>

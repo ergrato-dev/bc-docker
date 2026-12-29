@@ -30,7 +30,7 @@ Closes #
 
 <!-- Marca con [x] las tareas completadas -->
 
-- [ ] He leído las [guías de contribución](CONTRIBUTING.md)
+- [ ] He leído las [guías de contribución](../CONTRIBUTING.md)
 - [ ] Mi código/contenido sigue el estilo del proyecto
 - [ ] He revisado mi propio contenido (spelling, grammar)
 - [ ] Los comandos Docker incluidos funcionan correctamente

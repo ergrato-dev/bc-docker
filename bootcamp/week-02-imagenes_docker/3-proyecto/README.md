@@ -74,12 +74,6 @@ Construir una imagen Docker **optimizada** para una API REST en Node.js/Express 
 │   ├── src/
 │   │   └── index.js
 │   └── .dockerignore.example
-└── solution/               # Solución completa
-    ├── Dockerfile
-    ├── .dockerignore
-    ├── package.json
-    └── src/
-        └── index.js
 ```
 
 ---
@@ -228,4 +222,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 
 | Ejercicios                        | Recursos                      |
 | --------------------------------- | ----------------------------- |
-| [💻 Ejercicios](../2-ejercicios/) | [📚 Recursos](../4-recursos/) |
+| [💻 Ejercicios](../2-practicas/) | [📚 Recursos](../4-recursos/) |

@@ -57,7 +57,7 @@ FROM scratch              # Imagen vacía (para binarios estáticos)
 
 | ✅ Hacer                     | ❌ Evitar               |
 | ---------------------------- | ----------------------- |
-| `FROM node:22-alpine`        | `FROM node:latest`      |
+| `FROM node:22-alpine`        | `FROM node:latest` ❌   |
 | `FROM python:3.12-slim`      | `FROM python`           |
 | Usar tags específicos        | Usar `latest`           |
 | Preferir `-alpine` o `-slim` | Usar imágenes completas |
@@ -241,7 +241,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # Instalar uv (gestor de paquetes recomendado, más rápido que pip)
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/uv
 
 # Instalar dependencias
 COPY requirements.txt .

@@ -249,7 +249,7 @@ CMD ["node", "server.js"]
 
 ```dockerfile
 # Build
-FROM golang:1.25 AS builder
+FROM golang:1.26.12 AS builder
 WORKDIR /app
 COPY . .
 RUN CGO_ENABLED=0 go build -o /server
@@ -265,7 +265,7 @@ ENTRYPOINT ["/server"]
 
 ```dockerfile
 # Para binarios Go completamente estáticos
-FROM golang:1.25 AS builder
+FROM golang:1.26.12 AS builder
 WORKDIR /app
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -a -ldflags='-s -w' -o /server
@@ -350,17 +350,19 @@ CMD ["node", "dist/server.js"]
 
 ## 🔍 Herramientas de Análisis
 
+> ⚠️ Montar `docker.sock`, también con `:ro`, equivale a dar root en tu máquina a ese contenedor. Hazlo solo con imágenes de confianza y versión fijada.
+
 ```bash
 # Ver historial y tamaño de capas
-docker history --human miimagen:latest
+docker history --human miimagen:1.0
 
 # Análisis detallado con dive
 docker run --rm -it \
     -v /var/run/docker.sock:/var/run/docker.sock \
-    wagoodman/dive:latest miimagen:latest
+    wagoodman/dive:v0.13.1 miimagen:1.0
 
 # Escanear vulnerabilidades
-docker scout cves miimagen:latest
+docker scout cves miimagen:1.0
 
 # Comparar tamaños
 docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}" | sort -k3 -h

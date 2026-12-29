@@ -62,9 +62,6 @@ Crearás la siguiente arquitectura:
 ├── README.md           # Este archivo
 ├── starter/            # Archivos iniciales
 │   └── README.md       # Instrucciones paso a paso
-└── solution/           # Solución completa
-    ├── README.md       # Documentación de la solución
-    └── commands.sh     # Script con todos los comandos
 ```
 
 ---
@@ -122,7 +119,6 @@ Crearás la siguiente arquitectura:
 
 1. Ve a la carpeta [starter/](starter/) para las instrucciones paso a paso
 2. Intenta completar el proyecto por tu cuenta
-3. Si te atascas, consulta [solution/](solution/) para ver la solución
 
 ---
 
@@ -139,4 +135,4 @@ Crearás la siguiente arquitectura:
 
 | ← Ejercicios                                                                           | README Semana             |
 | -------------------------------------------------------------------------------------- | ------------------------- |
-| [03 - Gestionando Contenedores](../2-ejercicios/03-gestionando-contenedores/README.md) | [Semana 01](../README.md) |
+| [03 - Gestionando Contenedores](../2-practicas/03-gestionando-contenedores/README.md) | [Semana 01](../README.md) |

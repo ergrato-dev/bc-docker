@@ -37,7 +37,7 @@ docker [opciones] <comando> [subcomando] [argumentos]
 docker pull <imagen>:<tag>
 
 # Ejemplos
-docker pull nginx                 # Descarga nginx:latest
+docker pull nginx                 # Descarga nginx:latest  ❌ no fija versión
 docker pull nginx:alpine          # Descarga versión Alpine
 docker pull ubuntu:22.04          # Descarga Ubuntu 22.04
 ```

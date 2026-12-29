@@ -46,7 +46,7 @@ week-02-imagenes_docker/
 │   ├── 03-dockerfile-avanzado.md
 │   ├── 04-build-context.md
 │   └── 05-optimizacion.md
-├── 2-ejercicios/                # Ejercicios guiados (sin solution)
+├── 2-practicas/                # Ejercicios guiados
 │   ├── README.md
 │   ├── 01-primera-imagen/
 │   ├── 02-variables-argumentos/
@@ -56,7 +56,6 @@ week-02-imagenes_docker/
 ├── 3-proyecto/                  # Proyecto semanal
 │   ├── README.md
 │   ├── starter/
-│   └── solution/
 ├── 4-recursos/                  # Material adicional
 │   ├── README.md
 │   ├── ebooks-free/
@@ -84,11 +83,11 @@ week-02-imagenes_docker/
 
 | #   | Ejercicio              | Duración | Carpeta                                                           |
 | --- | ---------------------- | -------- | ----------------------------------------------------------------- |
-| 1   | Primera Imagen         | 30 min   | [01-primera-imagen/](2-ejercicios/01-primera-imagen/)             |
-| 2   | Variables y Argumentos | 30 min   | [02-variables-argumentos/](2-ejercicios/02-variables-argumentos/) |
-| 3   | Copiando Archivos      | 30 min   | [03-copiando-archivos/](2-ejercicios/03-copiando-archivos/)       |
-| 4   | Multi-Stage Build      | 40 min   | [04-multi-stage/](2-ejercicios/04-multi-stage/)                   |
-| 5   | Optimización de Capas  | 30 min   | [05-optimizacion-capas/](2-ejercicios/05-optimizacion-capas/)     |
+| 1   | Primera Imagen         | 30 min   | [01-primera-imagen/](2-practicas/01-primera-imagen/)             |
+| 2   | Variables y Argumentos | 30 min   | [02-variables-argumentos/](2-practicas/02-variables-argumentos/) |
+| 3   | Copiando Archivos      | 30 min   | [03-copiando-archivos/](2-practicas/03-copiando-archivos/)       |
+| 4   | Multi-Stage Build      | 40 min   | [04-multi-stage/](2-practicas/04-multi-stage/)                   |
+| 5   | Optimización de Capas  | 30 min   | [05-optimizacion-capas/](2-practicas/05-optimizacion-capas/)     |
 
 ### 🚀 Proyecto Semanal
 
@@ -148,12 +147,12 @@ Crear una imagen Docker optimizada para una API REST Node.js, aplicando multi-st
 
 | ⬅️ Anterior                       | 🏠 Inicio                   | Siguiente ➡️                      |
 | --------------------------------- | --------------------------- | --------------------------------- |
-| [Semana 01](../week-01-fundamentos_docker/README.md) | [Bootcamp](../../README.md) | [Semana 03](../week-03-gestion_contenedores/README.md) |
+| [Semana 01](../week-01-fundamentos_docker/README.md) | [Bootcamp](../../README.md) | [Semana 04](../week-04-gestion_contenedores/README.md) |
 
 ---
 
 ## 📚 Recursos Adicionales
 
-- [Dockerfile Reference](https://docs.docker.com/engine/reference/dockerfile/)
+- [Dockerfile Reference](https://docs.docker.com/reference/dockerfile/)
 - [Best practices for writing Dockerfiles](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
 - [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)

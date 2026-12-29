@@ -6,7 +6,7 @@
 
 | Recurso              | URL                                                                       |
 | -------------------- | ------------------------------------------------------------------------- |
-| Dockerfile Reference | https://docs.docker.com/engine/reference/dockerfile/                      |
+| Dockerfile Reference | https://docs.docker.com/reference/dockerfile/                      |
 | Best Practices       | https://docs.docker.com/develop/develop-images/dockerfile_best-practices/ |
 | Multi-stage Builds   | https://docs.docker.com/build/building/multi-stage/                       |
 | Build Cache          | https://docs.docker.com/build/cache/                                      |

@@ -127,7 +127,7 @@ Los **tags** son nombres legibles para identificar versiones de una imagen.
 
 ```bash
 # Formato: repositorio:tag
-nginx:latest
+nginx:latest  # antipatron
 nginx:1.25
 nginx:1.25-alpine
 node:22-slim

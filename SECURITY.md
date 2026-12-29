@@ -34,7 +34,7 @@ Este es un repositorio educativo que contiene principalmente documentación y ej
 
 ## Mejores Prácticas de Seguridad
 
-Este bootcamp enseña seguridad en Docker en la **Semana 08**. Los temas incluyen:
+Este bootcamp enseña seguridad en Docker en las **semanas 11 y 12**. Los temas incluyen:
 
 - Usuarios no-root
 - Escaneo de vulnerabilidades

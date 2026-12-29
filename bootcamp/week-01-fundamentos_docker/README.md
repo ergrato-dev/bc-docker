@@ -1,9 +1,5 @@
 # 🐳 Semana 01: Fundamentos de Docker
 
-<p align="center">
-  <img src="0-assets/week-01-header.svg" alt="Semana 01 - Fundamentos de Docker" width="600">
-</p>
-
 ## 🎯 Objetivos de Aprendizaje
 
 Al finalizar esta semana, serás capaz de:
@@ -42,14 +38,13 @@ week-01-fundamentos_docker/
 │   ├── 03-arquitectura-docker.md
 │   ├── 04-instalacion.md
 │   └── 05-comandos-esenciales.md
-├── 2-ejercicios/                # Ejercicios guiados
+├── 2-practicas/                # Ejercicios guiados
 │   ├── 01-primer-contenedor/
 │   ├── 02-explorando-imagenes/
 │   └── 03-gestionando-contenedores/
 ├── 3-proyecto/                  # Proyecto semanal
 │   ├── README.md
 │   ├── starter/
-│   └── solution/
 ├── 4-recursos/                  # Material adicional
 │   ├── ebooks-free/
 │   ├── videografia/
@@ -76,9 +71,9 @@ week-01-fundamentos_docker/
 
 | #   | Ejercicio                | Duración | Carpeta                                                                   |
 | --- | ------------------------ | -------- | ------------------------------------------------------------------------- |
-| 1   | Primer Contenedor        | 30 min   | [01-primer-contenedor/](2-ejercicios/01-primer-contenedor/)               |
-| 2   | Explorando Imágenes      | 35 min   | [02-explorando-imagenes/](2-ejercicios/02-explorando-imagenes/)           |
-| 3   | Gestionando Contenedores | 40 min   | [03-gestionando-contenedores/](2-ejercicios/03-gestionando-contenedores/) |
+| 1   | Primer Contenedor        | 30 min   | [01-primer-contenedor/](2-practicas/01-primer-contenedor/)               |
+| 2   | Explorando Imágenes      | 35 min   | [02-explorando-imagenes/](2-practicas/02-explorando-imagenes/)           |
+| 3   | Gestionando Contenedores | 40 min   | [03-gestionando-contenedores/](2-practicas/03-gestionando-contenedores/) |
 
 ### 🚀 Proyecto Semanal
 
